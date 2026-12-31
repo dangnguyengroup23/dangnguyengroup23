@@ -24,7 +24,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add contrib-dark.svg contrib-light.svg
+          git add contrib-dark.svg
           if ! git diff --cached --quiet; then
             git commit -m "chore: update 3D neural grove & Tít routine"
             git push

@@ -1087,18 +1087,12 @@ def generate_pair(username, out_dir, tit_mode, year=None, local_html=None):
     suffix = f"-{year}" if year is not None else ""
 
     dark_path = os.path.join(out_dir, f"contrib{suffix}-dark.svg")
-    light_path = os.path.join(out_dir, f"contrib{suffix}-light.svg")
-
     dark_svg = build_contrib_svg(data, username, theme="dark", tit_mode=tit_mode, year_label=year_label)
-    light_svg = build_contrib_svg(data, username, theme="light", tit_mode=tit_mode, year_label=year_label)
 
     with open(dark_path, "w", encoding="utf-8") as f:
         f.write(dark_svg)
-    with open(light_path, "w", encoding="utf-8") as f:
-        f.write(light_svg)
 
     ET.parse(dark_path)
-    ET.parse(light_path)
 
     print(
         f"Updated 3D Oasis Island [{year_label}] for @{username} [Tít={tit_mode}]: "
