@@ -307,10 +307,8 @@ def build_contrib_svg(data, username, theme="dark"):
     ]
     stats_svg = []
     for idx, (lbl, val, sx, sw) in enumerate(stats):
-        beg = 0.25 + idx * 0.08
         stats_svg.append(
-            f'<g opacity="0">'
-            f'<animate attributeName="opacity" from="0" to="1" dur="0.35s" begin="{beg:.2f}s" fill="freeze"/>'
+            f'<g>'
             f'<rect x="{sx}" y="328" width="{sw}" height="42" rx="10" fill="{c["pill"]}" fill-opacity="{c["pill_op"]}" '
             f'stroke="{c["border_hi"]}" stroke-opacity="{c["border_op"]}" stroke-width="0.9"/>'
             f'<text x="{sx + 14}" y="344" class="stat-lbl" fill="{c["text_muted"]}">{escape(lbl)}</text>'
@@ -416,8 +414,7 @@ def build_contrib_svg(data, username, theme="dark"):
     <polygon points="{plinth_pts}" fill="{c['panel']}" fill-opacity="{c['panel_op']}" stroke="{c['border_hi']}" stroke-opacity="{c['border_op']}" stroke-width="1" filter="url(#cPlinthShadow)"/>
 
     <!-- 3D Isometric Monochrome Contribution Skyline (Painter's Order) -->
-    <g opacity="0">
-      <animate attributeName="opacity" from="0" to="1" dur="0.55s" begin="0.12s" fill="freeze"/>
+    <g>
       {"".join(prisms_svg)}
     </g>
 
