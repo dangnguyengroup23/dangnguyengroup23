@@ -504,6 +504,115 @@ def render_awake_roaming_tit(is_dark, pts):
     </g>'''
 
 
+def render_ocean_and_dolphins(is_dark, p_tl, p_tr, p_br, p_bl):
+    """
+    Render calm surrounding ocean water, subtle concentric isometric shoreline ripples,
+    and 3 graceful dolphins swimming smoothly around the 3D Ancient Grove Island!
+    Zero blur filters = 60 FPS smooth.
+    """
+    if is_dark:
+        sea_wave = "#5EA6C8"
+        sea_op = "0.18"
+        shore_col = "#7CC4E0"
+        shore_op = "0.22"
+        d_top = "#94B8CC"
+        d_belly = "#E2F1F8"
+        d_fin = "#6089A0"
+        d_eye = "#091118"
+        foam = "#B8DFEE"
+    else:
+        sea_wave = "#3B7FA0"
+        sea_op = "0.18"
+        shore_col = "#2E6D8C"
+        shore_op = "0.20"
+        d_top = "#4A7894"
+        d_belly = "#D8ECF5"
+        d_fin = "#2E546C"
+        d_eye = "#091118"
+        foam = "#FFFFFF"
+
+    # Expand island plinth slightly outward for 2 soft concentric isometric shoreline ripples
+    def offset_poly(pad_x, pad_y):
+        pts = [
+            (p_tl[0] - pad_x, p_tl[1] - pad_y),
+            (p_tr[0] + pad_x, p_tr[1] - pad_y),
+            (p_br[0] + pad_x, p_br[1] + pad_y),
+            (p_bl[0] - pad_x, p_bl[1] + pad_y),
+        ]
+        return " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+
+    shore1 = offset_poly(14, 7)
+    shore2 = offset_poly(30, 15)
+
+    # Gentle ambient ocean wave shimmer arcs in the water surrounding the island
+    wave_arcs = [
+        (78, 128, 42), (166, 98, 52), (344, 88, 58), (588, 92, 64), (824, 96, 56), (1056, 118, 46),
+        (54, 248, 38), (112, 294, 48), (382, 304, 54), (1088, 256, 44), (1020, 304, 46),
+    ]
+    waves_svg = []
+    for wx, wy, wl in wave_arcs:
+        waves_svg.append(
+            f'<path d="M {wx} {wy} Q {wx + wl*0.25:.1f} {wy-3:.1f} {wx + wl*0.5:.1f} {wy} T {wx + wl:.1f} {wy}" '
+            f'fill="none" stroke="{sea_wave}" stroke-opacity="{sea_op}" stroke-width="1.1" stroke-linecap="round"/>'
+        )
+
+    # Reusable sleek sculpted Dolphin facing right (+x), centered at (0, 0)
+    def dolphin_body(scale=1.0):
+        return (
+            f'<g transform="scale({scale:.2f})">'
+            # Subtle water wake ripple behind tail
+            f'<path d="M -26 2 Q -19 -1 -14 2" fill="none" stroke="{foam}" stroke-opacity="0.45" stroke-width="1.1" stroke-linecap="round"/>'
+            # Sleek arched dolphin body
+            f'<path d="M -18 2 C -12 -6, 2 -8, 13 -3 C 17 -1, 21 0, 23 1.5 C 19 3.5, 13 3.2, 6 4.0 C -4 4.8, -12 4.2, -18 2 Z" fill="{d_top}"/>'
+            # Smooth light belly curve
+            f'<path d="M -10 2.8 C -2 4.2, 9 3.6, 18 2.0 C 12 1.8, 3 1.4, -10 2.8 Z" fill="{d_belly}" fill-opacity="0.88"/>'
+            # Iconic curved dorsal fin
+            f'<path d="M -2 -5.5 C -4 -12.5, 2 -11.5, 5 -5.0 Z" fill="{d_fin}"/>'
+            # Pectoral flipper
+            f'<path d="M 5 2.5 C 2 8.2, -1 7.2, 1 2.8 Z" fill="{d_fin}"/>'
+            # Graceful forked fluke tail
+            f'<path d="M -17 2 C -23 -3.5, -24 -1.5, -20 2.2 C -24 5.5, -22 7.5, -17 2.8 Z" fill="{d_fin}"/>'
+            # Tiny expressive eye
+            f'<circle cx="14.5" cy="-0.4" r="0.95" fill="{d_eye}"/>'
+            f'</g>'
+        )
+
+    # 3 Graceful Dolphins gliding around the Island Grove (upper sea, left-front channel, right-front sea)
+    # Path 1: Upper ocean patrol gliding left -> right behind the island
+    path_1 = "M 120 116 C 340 72, 740 74, 1020 122 C 1104 138, 1112 186, 1066 218"
+    # Path 2: Front-left graceful dolphin arching across the foreground sea
+    path_2 = "M 48 258 C 142 308, 360 314, 540 296 C 420 312, 180 302, 58 232"
+    # Path 3: Right-side dolphin cruising smoothly around the eastern bay
+    path_3 = "M 1116 244 C 1076 298, 930 312, 770 304 C 890 312, 1054 294, 1118 224"
+
+    dolphins_svg = [
+        # Dolphin 1 (upper sea)
+        f'<g opacity="0">{dolphin_body(0.92)}'
+        f'<animateMotion path="{path_1}" dur="22s" repeatCount="indefinite" rotate="auto"/>'
+        f'<animate attributeName="opacity" values="0;0.92;0.92;0" keyTimes="0;0.08;0.90;1" dur="22s" repeatCount="indefinite"/>'
+        f'</g>',
+        # Dolphin 2 (front-left sea)
+        f'<g opacity="0">{dolphin_body(0.86)}'
+        f'<animateMotion path="{path_2}" dur="19s" begin="3.0s" repeatCount="indefinite" rotate="auto"/>'
+        f'<animate attributeName="opacity" values="0;0.90;0.90;0" keyTimes="0;0.08;0.90;1" dur="19s" begin="3.0s" repeatCount="indefinite"/>'
+        f'</g>',
+        # Dolphin 3 (eastern bay)
+        f'<g opacity="0">{dolphin_body(0.82)}'
+        f'<animateMotion path="{path_3}" dur="17s" begin="7.5s" repeatCount="indefinite" rotate="auto"/>'
+        f'<animate attributeName="opacity" values="0;0.88;0.88;0" keyTimes="0;0.08;0.90;1" dur="17s" begin="7.5s" repeatCount="indefinite"/>'
+        f'</g>',
+    ]
+
+    return (
+        f'<g>'
+        f'<polygon points="{shore2}" fill="none" stroke="{shore_col}" stroke-opacity="{float(shore_op)*0.55:.2f}" stroke-width="0.9" stroke-dasharray="4 6"/>'
+        f'<polygon points="{shore1}" fill="none" stroke="{shore_col}" stroke-opacity="{shore_op}" stroke-width="1.05"/>'
+        f'{"".join(waves_svg)}'
+        f'{"".join(dolphins_svg)}'
+        f'</g>'
+    )
+
+
 def build_contrib_svg(data, username, theme="dark", tit_mode="sleep"):
     is_dark = theme == "dark"
     p_cat = get_cat_palette(is_dark)
@@ -539,18 +648,20 @@ def build_contrib_svg(data, username, theme="dark", tit_mode="sleep"):
             "tile_right": "#0C0E14",
             "tile_stroke": "rgba(255,255,255,0.07)",
             "tile_active_top": "#262934",
-            "leaf": "#34D399",
+            "sea_top": "#071119",
+            "sea_bot": "#0B1B27",
+            "leaf": "#F6D98B",
             "botanical": {
-                "trunk": "#9E7A56",
-                "trunk_shd": "#5E432B",
+                "trunk": "#A67C56",
+                "trunk_shd": "#5E4129",
                 "ground_shd": "rgba(0,0,0,0.48)",
-                "net": "#6EE7B7",
+                "net": "#F6D98B",
                 "node_bg": "#0A0B0F",
                 "canopy": {
-                    1: ("#34D399", "#10B981", "#065F46", "rgba(167,243,208,0.18)"),
-                    2: ("#6EE7B7", "#10B981", "#065F46", "rgba(167,243,208,0.22)"),
-                    3: ("#A7F3D0", "#34D399", "#047857", "rgba(209,250,229,0.26)"),
-                    4: ("#D1FAE5", "#34D399", "#059669", "rgba(236,253,245,0.34)"),
+                    1: ("#78B87E", "#48885C", "#255238", "rgba(246,217,139,0.16)"),
+                    2: ("#94CC8E", "#529464", "#295A3D", "rgba(246,217,139,0.20)"),
+                    3: ("#D6CE86", "#64A66E", "#2F6644", "rgba(246,217,139,0.24)"),
+                    4: ("#F6D98B", "#78B87E", "#35724C", "rgba(254,243,199,0.34)"),
                 },
             },
         }
@@ -585,18 +696,20 @@ def build_contrib_svg(data, username, theme="dark", tit_mode="sleep"):
             "tile_right": "#D5D5DD",
             "tile_stroke": "rgba(9,9,11,0.08)",
             "tile_active_top": "#E3E3EA",
-            "leaf": "#059669",
+            "sea_top": "#EEF6FA",
+            "sea_bot": "#DCEBF3",
+            "leaf": "#C9922E",
             "botanical": {
-                "trunk": "#8B6748",
-                "trunk_shd": "#523A24",
+                "trunk": "#8D6542",
+                "trunk_shd": "#543A23",
                 "ground_shd": "rgba(9,9,11,0.14)",
-                "net": "#059669",
+                "net": "#C9922E",
                 "node_bg": "#FFFFFF",
                 "canopy": {
-                    1: ("#6EE7B7", "#34D399", "#059669", "rgba(6,78,59,0.16)"),
-                    2: ("#34D399", "#10B981", "#047857", "rgba(6,78,59,0.18)"),
-                    3: ("#10B981", "#059669", "#065F46", "rgba(6,78,59,0.22)"),
-                    4: ("#059669", "#047857", "#064E3B", "rgba(6,78,59,0.28)"),
+                    1: ("#6DA876", "#468256", "#275437", "rgba(6,78,59,0.16)"),
+                    2: ("#82BA7E", "#4E8D5E", "#2A5B3C", "rgba(6,78,59,0.18)"),
+                    3: ("#C9B45C", "#549462", "#295C3B", "rgba(6,78,59,0.22)"),
+                    4: ("#E0B854", "#4E8F5D", "#225234", "rgba(6,78,59,0.26)"),
                 },
             },
         }
@@ -683,6 +796,8 @@ def build_contrib_svg(data, username, theme="dark", tit_mode="sleep"):
             f'<text x="{mx:.1f}" y="{my:.1f}" class="axis-lbl" fill="{c["text_muted"]}">{MONTH_ABBR[dt.month - 1].upper()}</text>'
         )
 
+    ocean_svg = render_ocean_and_dolphins(is_dark, p_tl, p_tr, p_br, p_bl)
+
     # Tít — Time-of-Day Routine (10:00–18:00 GMT+7: Sleeping | 18:00–10:00 GMT+7: Roaming, Grooming & Playing!)
     if tit_mode == "sleep":
         # Cozy nap spot right on the open isometric garden tiles (zero overlap with month labels!)
@@ -737,6 +852,11 @@ def build_contrib_svg(data, username, theme="dark", tit_mode="sleep"):
       <stop offset="0%" stop-color="{c['bg0']}"/>
       <stop offset="52%" stop-color="{c['bg1']}"/>
       <stop offset="100%" stop-color="{c['bg2']}"/>
+    </linearGradient>
+
+    <linearGradient id="cSeaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="{c['sea_top']}"/>
+      <stop offset="100%" stop-color="{c['sea_bot']}"/>
     </linearGradient>
 
     <radialGradient id="cStudioLight" cx="56%" cy="44%" r="48%">
@@ -799,8 +919,13 @@ def build_contrib_svg(data, username, theme="dark", tit_mode="sleep"):
     <rect x="854" y="22" width="292" height="24" rx="12" fill="{c['pill']}" fill-opacity="{c['pill_op']}" stroke="{c['border_hi']}" stroke-opacity="{c['border_op']}" stroke-width="0.9"/>
     <text x="1000" y="37.5" text-anchor="middle" class="hdr-sub" fill="{c['text_mid']}">{data['total']:,} CONTRIBUTIONS · LAST YEAR</text>
 
-    <!-- 3D Isometric Earth Plinth -->
-    <polygon points="{plinth_pts}" fill="{c['panel']}" fill-opacity="{c['panel_op']}" stroke="{c['border_hi']}" stroke-opacity="{c['border_op']}" stroke-width="1"/>
+    <!-- Serene Ocean Basin Surrounding the 3D Island Grove (y=56..318) -->
+    <rect x="12" y="56" width="1156" height="262" fill="url(#cSeaGrad)"/>
+    <rect x="12" y="56" width="1156" height="262" fill="url(#cMicroGrid)"/>
+    {ocean_svg}
+
+    <!-- 3D Isometric Island Plinth -->
+    <polygon points="{plinth_pts}" fill="{c['panel']}" fill-opacity="0.92" stroke="{c['border_hi']}" stroke-opacity="{c['border_op']}" stroke-width="1"/>
 
     <!-- Isometric Earth Tiles -->
     <g>{"".join(tiles_svg)}</g>
