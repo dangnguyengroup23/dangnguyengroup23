@@ -17,14 +17,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Generate 3D Oasis Island & Tít Schedule SVGs (Multi-Year)
-        run: python3 scripts/update_contributions.py --username dangnguyengroup23 --out-dir . --years 2025,2024,2023 --mode auto
+      - name: Generate 3D Oasis Island & Tít Schedule SVGs
+        run: python3 scripts/update_contributions.py --username dangnguyengroup23 --out-dir . --mode auto
 
       - name: Commit updated SVGs if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add contrib*.svg
+          git add contrib-dark.svg contrib-light.svg
           if ! git diff --cached --quiet; then
             git commit -m "chore: update 3D neural grove & Tít routine"
             git push
