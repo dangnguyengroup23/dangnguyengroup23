@@ -1,4 +1,12 @@
 <p align="center">
+  <em>
+    "Thank you for stopping by. To you — the one and only version of yourself still chasing your own path — wishing you a wonderful day. Keep going, and never stop being you."
+  </em> 🤍
+</p>
+
+<br />
+
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./light.svg" />
@@ -6,33 +14,13 @@
   </picture>
 </p>
 
-<!-- Clickable Links & Quick-Copy Contact -->
 <p align="center">
-  <a href="https://github.com/dangnguyengroup23"><img src="https://img.shields.io/badge/GitHub-%40dangnguyengroup23-0D0E13?style=for-the-badge&logo=github&logoColor=FAFAFA" alt="GitHub" /></a>
-  <a href="mailto:huongdanhd2306@gmail.com"><img src="https://img.shields.io/badge/Email-huongdanhd2306%40gmail.com-0D0E13?style=for-the-badge&logo=gmail&logoColor=FAFAFA" alt="Email" /></a>
-  <a href="https://dangnguyengroup23.github.io"><img src="https://img.shields.io/badge/Homepage-dangnguyengroup23.github.io-0D0E13?style=for-the-badge&logo=vercel&logoColor=FAFAFA" alt="Homepage" /></a>
+  <a href="mailto:huongdanhd2306@gmail.com"><img src="https://img.shields.io/badge/Email-huongdanhd2306%40gmail.com-111216?style=flat-square&logo=gmail&logoColor=E4E4E7" alt="Email huongdanhd2306@gmail.com" /></a>
+  &nbsp;
+  <a href="https://github.com/dangnguyengroup23"><img src="https://img.shields.io/badge/GitHub-%40dangnguyengroup23-111216?style=flat-square&logo=github&logoColor=E4E4E7" alt="GitHub @dangnguyengroup23" /></a>
+  &nbsp;
+  <a href="https://dangnguyengroup23.github.io"><img src="https://img.shields.io/badge/Homepage-dangnguyengroup23.github.io-111216?style=flat-square&logo=safari&logoColor=E4E4E7" alt="Personal Homepage" /></a>
 </p>
-
-<p align="center">
-  <sub>
-    <b>Email:</b> <code>huongdanhd2306@gmail.com</code> &nbsp;·&nbsp;
-    <b>GitHub:</b> <a href="https://github.com/dangnguyengroup23"><code>github.com/dangnguyengroup23</code></a> &nbsp;·&nbsp;
-    <b>Web:</b> <a href="https://dangnguyengroup23.github.io"><code>dangnguyengroup23.github.io</code></a>
-  </sub>
-</p>
-
-<details>
-  <summary align="center"><sub>1-Click Copy Contact Card</sub></summary>
-
-```text
-Name     : Huong Dang (Ash)
-Role     : AI Research Scientist
-Email    : huongdanhd2306@gmail.com
-GitHub   : https://github.com/dangnguyengroup23
-Homepage : https://dangnguyengroup23.github.io
-```
-
-</details>
 
 <br />
 
