@@ -27,11 +27,13 @@ from xml.sax.saxutils import escape
 MONTH_ABBR = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 
-def fetch_contributions_html(username, local_html=None):
+def fetch_contributions_html(username, year=None, local_html=None):
     if local_html and os.path.exists(local_html):
         with open(local_html, "r", encoding="utf-8") as f:
             return f.read()
     url = f"https://github.com/users/{username}/contributions"
+    if year is not None:
+        url += f"?from={year}-01-01&to={year}-12-31"
     req = urllib.request.Request(
         url,
         headers={
@@ -72,7 +74,7 @@ def parse_contributions(html):
 
     day_entries.sort(key=lambda x: x["date"])
 
-    m_hdr = re.search(r"([\d,]+)\s+contributions?\s+in\s+the\s+last\s+year", html)
+    m_hdr = re.search(r"([\d,]+)\s+contributions?\s+in\s+(?:the\s+last\s+year|\d{4})", html)
     total = int(m_hdr.group(1).replace(",", "")) if m_hdr else sum(d["count"] for d in day_entries)
 
     active_days = sum(1 for d in day_entries if d["count"] > 0 or d["level"] > 0)
@@ -613,7 +615,114 @@ def render_ocean_and_dolphins(is_dark, p_tl, p_tr, p_br, p_bl):
     )
 
 
-def build_contrib_svg(data, username, theme="dark", tit_mode="sleep"):
+def render_oasis_island_base(is_dark, p_tl, p_tr, p_br, p_bl):
+    """
+    Sculpt a true 3D Oasis Island rising out of the ocean for Tít:
+    - Shallow turquoise lagoon aura around the island shore
+    - Gently pulsing frothy shoreline foam
+    - 3D layered stone/earth cliff underside dipping into the water
+    - Warm sandy beach terrace wrapping the isometric grove (wider cozy beach cove for Tít!)
+    - Mini swaying oasis palm accents perched at the sunny sandy corners (zero overlap with tiles!)
+    """
+    if is_dark:
+        lagoon = "#1B4B5E"
+        foam = "#8CD4E8"
+        sand_top = "#4A4132"
+        sand_lit = "#635641"
+        sand_edge = "#332C21"
+        cliff_f = "#231F1A"
+        cliff_r = "#181512"
+        palm_trunk = "#8F6A47"
+        palm_leaf = "#5AA469"
+        palm_hi = "#7EC688"
+        pebble = "#5B5347"
+    else:
+        lagoon = "#9ED5E6"
+        foam = "#FFFFFF"
+        sand_top = "#E8D7B4"
+        sand_lit = "#F4E8CE"
+        sand_edge = "#CBB58A"
+        cliff_f = "#A8916A"
+        cliff_r = "#8A7452"
+        palm_trunk = "#85603E"
+        palm_leaf = "#3E7C50"
+        palm_hi = "#5CA26C"
+        pebble = "#B9A582"
+
+    # Expanded sandy beach polygon (slightly wider in front-left for Tít's cozy beach cove!)
+    s_tl = (p_tl[0] - 20, p_tl[1] - 9)
+    s_tr = (p_tr[0] + 22, p_tr[1] - 9)
+    s_br = (p_br[0] + 20, p_br[1] + 15)
+    s_bl = (p_bl[0] - 26, p_bl[1] + 16)
+
+    # Shallow turquoise lagoon outer rim
+    l_tl = (s_tl[0] - 18, s_tl[1] - 8)
+    l_tr = (s_tr[0] + 18, s_tr[1] - 8)
+    l_br = (s_br[0] + 18, s_br[1] + 12)
+    l_bl = (s_bl[0] - 18, s_bl[1] + 12)
+
+    # 3D island cliff underside (13px deep into the water)
+    cliff_d = 13.0
+    c_bl = (s_bl[0] + 5, s_bl[1] + cliff_d)
+    c_br = (s_br[0] - 4, s_br[1] + cliff_d)
+    c_tr = (s_tr[0] - 3, s_tr[1] + cliff_d)
+
+    def pts_str(arr):
+        return " ".join(f"{x:.1f},{y:.1f}" for x, y in arr)
+
+    # Reusable miniature curved oasis palm (facing right if flip=1, left if flip=-1)
+    def mini_palm(px, py, scale=1.0, flip=1.0):
+        return (
+            f'<g transform="translate({px:.1f},{py:.1f}) scale({scale*flip:.2f},{scale:.2f})">'
+            f'<ellipse cx="0" cy="1.5" rx="7" ry="2.2" fill="{sand_edge}" fill-opacity="0.65"/>'
+            # Curved ringed palm trunk
+            f'<path d="M 0 1 Q -5 -13, 3 -26" fill="none" stroke="{palm_trunk}" stroke-width="3.0" stroke-linecap="round"/>'
+            # Gently swaying palm crown
+            f'<g>'
+            f'<animateTransform attributeName="transform" type="rotate" values="-2 3 -26; 3 3 -26; -2 3 -26" dur="5.2s" repeatCount="indefinite"/>'
+            f'<path d="M 3 -26 Q -8 -31, -14 -22 Q -6 -25, 3 -26 Z" fill="{palm_leaf}"/>'
+            f'<path d="M 3 -26 Q -4 -36, 4 -37 Q 4 -31, 3 -26 Z" fill="{palm_hi}"/>'
+            f'<path d="M 3 -26 Q 13 -34, 19 -24 Q 11 -26, 3 -26 Z" fill="{palm_hi}"/>'
+            f'<path d="M 3 -26 Q 15 -26, 16 -17 Q 9 -22, 3 -26 Z" fill="{palm_leaf}"/>'
+            f'<path d="M 3 -26 Q -5 -24, -10 -16 Q -3 -20, 3 -26 Z" fill="{palm_leaf}"/>'
+            f'</g>'
+            f'</g>'
+        )
+
+    # Cozy oasis beach cove accents on left & eastern tips (strictly outside the contribution grid!)
+    palm_left = mini_palm(s_bl[0] + 22, s_bl[1] - 4, scale=0.95, flip=1.0)
+    palm_right = mini_palm(s_tr[0] - 8, s_tr[1] + 10, scale=0.78, flip=-1.0)
+
+    return f'''
+    <g>
+      <!-- Shallow turquoise oasis lagoon halo -->
+      <polygon points="{pts_str([l_tl, l_tr, l_br, l_bl])}" fill="{lagoon}" fill-opacity="{0.42 if is_dark else 0.36}"/>
+      <!-- Gently pulsing frothy shoreline foam -->
+      <polygon points="{pts_str([l_tl, l_tr, l_br, l_bl])}" fill="none" stroke="{foam}" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="8 6">
+        <animate attributeName="stroke-opacity" values="0.16;0.34;0.16" dur="4.6s" repeatCount="indefinite"/>
+      </polygon>
+
+      <!-- 3D Sculpted Island Cliff Underside dipping into the ocean -->
+      <polygon points="{pts_str([s_bl, s_br, c_br, c_bl])}" fill="{cliff_f}"/>
+      <polygon points="{pts_str([s_br, s_tr, c_tr, c_br])}" fill="{cliff_r}"/>
+
+      <!-- Warm Sandy Oasis Beach Terrace -->
+      <polygon points="{pts_str([s_tl, s_tr, s_br, s_bl])}" fill="{sand_top}" stroke="{sand_edge}" stroke-width="1.2"/>
+      <!-- Sunlit inner beach sand highlight along front cove -->
+      <polygon points="{pts_str([(s_bl[0]+6, s_bl[1]-2), (s_br[0]-6, s_br[1]-2), (p_br[0], p_br[1]+2), (p_bl[0], p_bl[1]+2)])}" fill="{sand_lit}" fill-opacity="0.45"/>
+
+      <!-- Tiny smooth oasis beach pebbles near Tít's sunny sandbar -->
+      <ellipse cx="{s_bl[0]+44:.1f}" cy="{s_bl[1]-3:.1f}" rx="4.2" ry="1.8" fill="{pebble}" fill-opacity="0.72"/>
+      <ellipse cx="{s_bl[0]+52:.1f}" cy="{s_bl[1]-1:.1f}" rx="2.6" ry="1.2" fill="{pebble}" fill-opacity="0.62"/>
+      <ellipse cx="{s_br[0]-36:.1f}" cy="{s_br[1]-4:.1f}" rx="3.8" ry="1.6" fill="{pebble}" fill-opacity="0.68"/>
+
+      <!-- Miniature swaying Oasis Palms framing Tít's island -->
+      {palm_left}
+      {palm_right}
+    </g>'''
+
+
+def build_contrib_svg(data, username, theme="dark", tit_mode="sleep", year_label="LAST YEAR"):
     is_dark = theme == "dark"
     p_cat = get_cat_palette(is_dark)
 
@@ -650,18 +759,18 @@ def build_contrib_svg(data, username, theme="dark", tit_mode="sleep"):
             "tile_active_top": "#262934",
             "sea_top": "#071119",
             "sea_bot": "#0B1B27",
-            "leaf": "#F6D98B",
+            "leaf": "#6EB87A",
             "botanical": {
                 "trunk": "#A67C56",
                 "trunk_shd": "#5E4129",
                 "ground_shd": "rgba(0,0,0,0.48)",
-                "net": "#F6D98B",
+                "net": "#6EB87A",
                 "node_bg": "#0A0B0F",
                 "canopy": {
-                    1: ("#78B87E", "#48885C", "#255238", "rgba(246,217,139,0.16)"),
-                    2: ("#94CC8E", "#529464", "#295A3D", "rgba(246,217,139,0.20)"),
-                    3: ("#D6CE86", "#64A66E", "#2F6644", "rgba(246,217,139,0.24)"),
-                    4: ("#F6D98B", "#78B87E", "#35724C", "rgba(254,243,199,0.34)"),
+                    1: ("#6EB87A", "#448458", "#234F36", "rgba(167,243,208,0.16)"),
+                    2: ("#7EC688", "#4D8F61", "#27573B", "rgba(167,243,208,0.20)"),
+                    3: ("#94D49C", "#589D6C", "#2C6342", "rgba(209,250,229,0.24)"),
+                    4: ("#B4E4BA", "#68AE7A", "#32704B", "rgba(236,253,245,0.30)"),
                 },
             },
         }
@@ -698,18 +807,18 @@ def build_contrib_svg(data, username, theme="dark", tit_mode="sleep"):
             "tile_active_top": "#E3E3EA",
             "sea_top": "#EEF6FA",
             "sea_bot": "#DCEBF3",
-            "leaf": "#C9922E",
+            "leaf": "#2E6A44",
             "botanical": {
                 "trunk": "#8D6542",
                 "trunk_shd": "#543A23",
                 "ground_shd": "rgba(9,9,11,0.14)",
-                "net": "#C9922E",
+                "net": "#2E6A44",
                 "node_bg": "#FFFFFF",
                 "canopy": {
-                    1: ("#6DA876", "#468256", "#275437", "rgba(6,78,59,0.16)"),
-                    2: ("#82BA7E", "#4E8D5E", "#2A5B3C", "rgba(6,78,59,0.18)"),
-                    3: ("#C9B45C", "#549462", "#295C3B", "rgba(6,78,59,0.22)"),
-                    4: ("#E0B854", "#4E8F5D", "#225234", "rgba(6,78,59,0.26)"),
+                    1: ("#74B480", "#4A8A5B", "#2A583B", "rgba(6,78,59,0.16)"),
+                    2: ("#62A470", "#3E7C50", "#224D33", "rgba(6,78,59,0.18)"),
+                    3: ("#509460", "#316E44", "#1B422A", "rgba(6,78,59,0.22)"),
+                    4: ("#3E8250", "#255E38", "#133621", "rgba(6,78,59,0.26)"),
                 },
             },
         }
@@ -797,6 +906,7 @@ def build_contrib_svg(data, username, theme="dark", tit_mode="sleep"):
         )
 
     ocean_svg = render_ocean_and_dolphins(is_dark, p_tl, p_tr, p_br, p_bl)
+    oasis_base_svg = render_oasis_island_base(is_dark, p_tl, p_tr, p_br, p_bl)
 
     # Tít — Time-of-Day Routine (10:00–18:00 GMT+7: Sleeping | 18:00–10:00 GMT+7: Roaming, Grooming & Playing!)
     if tit_mode == "sleep":
@@ -846,7 +956,7 @@ def build_contrib_svg(data, username, theme="dark", tit_mode="sleep"):
         mini_tree, _ = render_neural_broad_tree(lx0 + dx_off, ly_base, lv, fake_cnt, 260, c["botanical"])
         legend_svg.append(mini_tree)
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="392" viewBox="0 0 1180 392" role="img" aria-label="GitHub 3D Monochrome Neural Grove for {escape(username)}: {data['total']:,} contributions in the last year, guarded by Tít ({tit_mode}).">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="392" viewBox="0 0 1180 392" role="img" aria-label="GitHub 3D Oasis Island Grove for {escape(username)}: {data['total']:,} contributions ({escape(year_label)}), guarded by Tít ({tit_mode}).">
   <defs>
     <linearGradient id="cBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="{c['bg0']}"/>
@@ -913,18 +1023,21 @@ def build_contrib_svg(data, username, theme="dark", tit_mode="sleep"):
     <circle cx="72" cy="34" r="4.6" fill="{c['dot_g']}" fill-opacity="0.85"/>
 
     <text x="98" y="38" class="hdr-txt" fill="{c['text_hi']}">ACTIVITY.MAP</text>
-    <text x="218" y="38" class="hdr-sub" fill="{c['text_muted']}">·  3D.ANCIENT.GROVE  ·  {escape(tit_status)}</text>
+    <text x="218" y="38" class="hdr-sub" fill="{c['text_muted']}">·  TÍT'S OASIS ISLAND  ·  {escape(tit_status)}</text>
 
     <!-- Live Yearly Total Badge -->
     <rect x="854" y="22" width="292" height="24" rx="12" fill="{c['pill']}" fill-opacity="{c['pill_op']}" stroke="{c['border_hi']}" stroke-opacity="{c['border_op']}" stroke-width="0.9"/>
-    <text x="1000" y="37.5" text-anchor="middle" class="hdr-sub" fill="{c['text_mid']}">{data['total']:,} CONTRIBUTIONS · LAST YEAR</text>
+    <text x="1000" y="37.5" text-anchor="middle" class="hdr-sub" fill="{c['text_mid']}">{data['total']:,} CONTRIBUTIONS · {escape(year_label)}</text>
 
-    <!-- Serene Ocean Basin Surrounding the 3D Island Grove (y=56..318) -->
+    <!-- Serene Ocean Basin Surrounding Tít's 3D Oasis Island (y=56..318) -->
     <rect x="12" y="56" width="1156" height="262" fill="url(#cSeaGrad)"/>
     <rect x="12" y="56" width="1156" height="262" fill="url(#cMicroGrid)"/>
     {ocean_svg}
 
-    <!-- 3D Isometric Island Plinth -->
+    <!-- 3D Oasis Sandy Beach, Cliff Underside & Swaying Palms -->
+    {oasis_base_svg}
+
+    <!-- 3D Isometric Grove Plinth -->
     <polygon points="{plinth_pts}" fill="{c['panel']}" fill-opacity="0.92" stroke="{c['border_hi']}" stroke-opacity="{c['border_op']}" stroke-width="1"/>
 
     <!-- Isometric Earth Tiles -->
@@ -967,23 +1080,17 @@ def build_contrib_svg(data, username, theme="dark", tit_mode="sleep"):
     return svg
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--username", default="dangnguyengroup23")
-    parser.add_argument("--out-dir", default=".")
-    parser.add_argument("--local-html", default=None)
-    parser.add_argument("--mode", choices=["auto", "sleep", "awake"], default="auto")
-    args = parser.parse_args()
-
-    html = fetch_contributions_html(args.username, local_html=args.local_html)
+def generate_pair(username, out_dir, tit_mode, year=None, local_html=None):
+    html = fetch_contributions_html(username, year=year, local_html=local_html)
     data = parse_contributions(html)
-    tit_mode = resolve_tit_mode(args.mode, tz_offset_hours=7)
+    year_label = str(year) if year is not None else "LAST YEAR"
+    suffix = f"-{year}" if year is not None else ""
 
-    dark_path = os.path.join(args.out_dir, "contrib-dark.svg")
-    light_path = os.path.join(args.out_dir, "contrib-light.svg")
+    dark_path = os.path.join(out_dir, f"contrib{suffix}-dark.svg")
+    light_path = os.path.join(out_dir, f"contrib{suffix}-light.svg")
 
-    dark_svg = build_contrib_svg(data, args.username, theme="dark", tit_mode=tit_mode)
-    light_svg = build_contrib_svg(data, args.username, theme="light", tit_mode=tit_mode)
+    dark_svg = build_contrib_svg(data, username, theme="dark", tit_mode=tit_mode, year_label=year_label)
+    light_svg = build_contrib_svg(data, username, theme="light", tit_mode=tit_mode, year_label=year_label)
 
     with open(dark_path, "w", encoding="utf-8") as f:
         f.write(dark_svg)
@@ -994,10 +1101,33 @@ def main():
     ET.parse(light_path)
 
     print(
-        f"Updated 3D Neural Grove for @{args.username} [Tít={tit_mode}]: "
+        f"Updated 3D Oasis Island [{year_label}] for @{username} [Tít={tit_mode}]: "
         f"{data['total']:,} contributions | {data['active_days']}/{data['total_days']} active days | "
         f"streak={data['longest_streak']}d | peak={data['peak_day']['count']} ({data['peak_day']['date']})"
     )
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--username", default="dangnguyengroup23")
+    parser.add_argument("--out-dir", default=".")
+    parser.add_argument("--local-html", default=None)
+    parser.add_argument("--local-year-dir", default=None, help="Optional dir containing contrib_{year}.html files")
+    parser.add_argument("--years", default="", help="Comma-separated calendar years to also generate, e.g. 2025,2024")
+    parser.add_argument("--mode", choices=["auto", "sleep", "awake"], default="auto")
+    args = parser.parse_args()
+
+    tit_mode = resolve_tit_mode(args.mode, tz_offset_hours=7)
+
+    # 1. Default rolling last year (contrib-dark.svg / contrib-light.svg)
+    generate_pair(args.username, args.out_dir, tit_mode, year=None, local_html=args.local_html)
+
+    # 2. Optional archive calendar years (contrib-{year}-dark.svg / contrib-{year}-light.svg)
+    years_list = [y.strip() for y in args.years.split(",") if y.strip().isdigit()]
+    for y_str in years_list:
+        yr = int(y_str)
+        local_yr = os.path.join(args.local_year_dir, f"contrib_{yr}.html") if args.local_year_dir else None
+        generate_pair(args.username, args.out_dir, tit_mode, year=yr, local_html=local_yr)
 
 
 if __name__ == "__main__":
