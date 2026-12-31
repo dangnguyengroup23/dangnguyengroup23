@@ -8,16 +8,16 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dangnguyengroup23/dangnguyengroup23/main/dark.svg?v=3" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dangnguyengroup23/dangnguyengroup23/main/light.svg?v=3" />
-    <img src="https://raw.githubusercontent.com/dangnguyengroup23/dangnguyengroup23/main/dark.svg?v=3" alt="Huong Dang (Ash) — AI Research Scientist. 3D monochrome neural ancient tree growing from seed to canopy." width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dangnguyengroup23/dangnguyengroup23/main/dark.svg?v=4" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dangnguyengroup23/dangnguyengroup23/main/light.svg?v=4" />
+    <img src="https://raw.githubusercontent.com/dangnguyengroup23/dangnguyengroup23/main/dark.svg?v=4" alt="Huong Dang (Ash) — AI Research Scientist. 3D monochrome neural ancient tree growing from seed to canopy." width="100%" />
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dangnguyengroup23/dangnguyengroup23/main/contrib-dark.svg?v=3" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dangnguyengroup23/dangnguyengroup23/main/contrib-light.svg?v=3" />
-    <img src="https://raw.githubusercontent.com/dangnguyengroup23/dangnguyengroup23/main/contrib-dark.svg?v=3" alt="Huong Dang (Ash) — 3D Monochrome Yearly Contribution Skyline" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dangnguyengroup23/dangnguyengroup23/main/contrib-dark.svg?v=4" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dangnguyengroup23/dangnguyengroup23/main/contrib-light.svg?v=4" />
+    <img src="https://raw.githubusercontent.com/dangnguyengroup23/dangnguyengroup23/main/contrib-dark.svg?v=4" alt="Huong Dang (Ash) — 3D Monochrome Growth Grove Yearly Contributions" width="100%" />
   </picture>
 </p>
