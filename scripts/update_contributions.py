@@ -510,6 +510,7 @@ def build_contrib_svg(data, username, theme="dark", tit_mode="sleep"):
 
     if is_dark:
         c = {
+            # Pure Monochrome Black & White UI Chrome + Natural Green/Brown Trees ONLY!
             "bg0": "#050507",
             "bg1": "#0A0B0F",
             "bg2": "#121318",
@@ -538,23 +539,24 @@ def build_contrib_svg(data, username, theme="dark", tit_mode="sleep"):
             "tile_right": "#0C0E14",
             "tile_stroke": "rgba(255,255,255,0.07)",
             "tile_active_top": "#262934",
-            "leaf": "#FAFAFA",
+            "leaf": "#34D399",
             "botanical": {
-                "trunk": "#8F8F9B",
-                "trunk_shd": "#4A4A54",
+                "trunk": "#9E7A56",
+                "trunk_shd": "#5E432B",
                 "ground_shd": "rgba(0,0,0,0.48)",
-                "net": "#FFFFFF",
+                "net": "#6EE7B7",
                 "node_bg": "#0A0B0F",
                 "canopy": {
-                    1: ("#C8C8D2", "#8E8E9A", "#585864", "rgba(255,255,255,0.16)"),
-                    2: ("#D8D8E0", "#9A9AA6", "#5E5E6A", "rgba(255,255,255,0.20)"),
-                    3: ("#EAEAF0", "#AEAEBA", "#6A6A76", "rgba(255,255,255,0.24)"),
-                    4: ("#FFFFFF", "#C8C8D4", "#787886", "rgba(255,255,255,0.32)"),
+                    1: ("#34D399", "#10B981", "#065F46", "rgba(167,243,208,0.18)"),
+                    2: ("#6EE7B7", "#10B981", "#065F46", "rgba(167,243,208,0.22)"),
+                    3: ("#A7F3D0", "#34D399", "#047857", "rgba(209,250,229,0.26)"),
+                    4: ("#D1FAE5", "#34D399", "#059669", "rgba(236,253,245,0.34)"),
                 },
             },
         }
     else:
         c = {
+            # Pure Monochrome White & Ink UI Chrome + Natural Green/Brown Trees ONLY!
             "bg0": "#FFFFFF",
             "bg1": "#F6F6F8",
             "bg2": "#EAEAEF",
@@ -583,18 +585,18 @@ def build_contrib_svg(data, username, theme="dark", tit_mode="sleep"):
             "tile_right": "#D5D5DD",
             "tile_stroke": "rgba(9,9,11,0.08)",
             "tile_active_top": "#E3E3EA",
-            "leaf": "#09090B",
+            "leaf": "#059669",
             "botanical": {
-                "trunk": "#686874",
-                "trunk_shd": "#3F3F48",
+                "trunk": "#8B6748",
+                "trunk_shd": "#523A24",
                 "ground_shd": "rgba(9,9,11,0.14)",
-                "net": "#09090B",
+                "net": "#059669",
                 "node_bg": "#FFFFFF",
                 "canopy": {
-                    1: ("#82828E", "#5E5E6A", "#3E3E48", "rgba(9,9,11,0.16)"),
-                    2: ("#6C6C78", "#4C4C56", "#2E2E36", "rgba(9,9,11,0.18)"),
-                    3: ("#545460", "#383842", "#1E1E24", "rgba(9,9,11,0.22)"),
-                    4: ("#3A3A44", "#22222A", "#0D0D12", "rgba(9,9,11,0.28)"),
+                    1: ("#6EE7B7", "#34D399", "#059669", "rgba(6,78,59,0.16)"),
+                    2: ("#34D399", "#10B981", "#047857", "rgba(6,78,59,0.18)"),
+                    3: ("#10B981", "#059669", "#065F46", "rgba(6,78,59,0.22)"),
+                    4: ("#059669", "#047857", "#064E3B", "rgba(6,78,59,0.28)"),
                 },
             },
         }
