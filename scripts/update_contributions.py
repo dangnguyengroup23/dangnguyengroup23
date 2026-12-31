@@ -5,15 +5,15 @@ and generate a matching 3D Monochrome Neural Grove SVG pair synchronized with VI
   - contrib-dark.svg
   - contrib-light.svg
 
-Every active day grows a miniature broad-canopy 3D Neural Tree matching VISUAL.MAP's Ancient Tree:
-  L0 -> Bare isometric earth tile
-  L1 -> Seed & Sprout (glowing seed node + delicate stem + twin buds)
-  L2 -> Young Neural Sapling (branching stem + rounded 3D monochrome dome + micro-nodes)
-  L3 -> Mature Neural Tree (sculpted trunk + broad 3D billowing dome + internal neural branches)
-  L4 -> Ancient Neural Tree (flared trunk + wide multi-lobe 3D ancient dome + glowing Seed->Canopy neural network)
+Guardian Cat — Tít (Plush Chubby British Shorthair / Mèo Anh lông ngắn béo):
+  Automatically follows a real-world Vietnam Time (UTC+7) daily schedule via GitHub Actions:
+    * 10:00 – 18:00 (GMT+7): SLEEPING MODE — curled into a chubby plush croissant loaf
+      under the grove with gentle breathing tummy, closed happy eyes, and floating z·z·Z!
+    * 18:00 – 10:00 (GMT+7): AWAKE & ACTIVE MODE — roams around the 3D Neural Grove,
+      pauses to sit and groom/lick his paw (washing his chubby cheek!), plays & hops
+      at a falling leaf, and wanders calmly around the garden perimeter!
 
-Plus Tít — the chubby British Shorthair guardian cat — patrolling peacefully along the front of the grove!
-Ultra-lightweight SMIL (zero heavy blur filters = 60 FPS smooth).
+Ultra-lightweight 60 FPS SMIL (zero heavy blur filters).
 """
 import argparse
 import datetime
@@ -106,14 +106,17 @@ def format_short_date(iso_date):
     return f"{MONTH_ABBR[dt.month - 1]} {dt.day}"
 
 
+def resolve_tit_mode(mode_arg, tz_offset_hours=7):
+    if mode_arg in ("sleep", "awake"):
+        return mode_arg
+    now_local = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=tz_offset_hours)))
+    # 10:00 AM to 6:00 PM (10 <= hour < 18) -> Sleeping! Otherwise Awake (roaming, grooming, playing)
+    return "sleep" if (10 <= now_local.hour < 18) else "awake"
+
+
 def render_neural_broad_tree(cx, cy, level, count, max_count, pal):
     """
-    Render a broad-canopy 3D Monochrome Neural Ancient Tree matching VISUAL.MAP's exact style:
-      L1: Glowing Seed + Delicate Sprout
-      L2: Young Neural Sapling (branching stem + rounded 3D monochrome dome + 3 micro-nodes)
-      L3: Mature Neural Tree (sculpted trunk + broad 3-lobe 3D dome + internal neural skeleton)
-      L4: Ancient Neural Tree (flared trunk + wide 5-lobe 3D ancient dome + Seed->Branch->Canopy neural constellation)
-    Returns (svg_markup, apex_y).
+    Broad-canopy 3D Monochrome Neural Ancient Tree synchronized with VISUAL.MAP.
     """
     ratio = math.sqrt(max(1, count) / max(1, max_count))
     trunk = pal["trunk"]
@@ -141,13 +144,10 @@ def render_neural_broad_tree(cx, cy, level, count, max_count, pal):
         apex_y = cy_c - r - 1.5
         parts = [
             f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="4.4" ry="1.5" fill="{pal["ground_shd"]}"/>',
-            # Sculpted trunk
             f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{cx:.1f}" y2="{cy_c+2:.1f}" stroke="{trunk}" stroke-width="2.0" stroke-linecap="round"/>',
-            # Broad 3D shaded rounded canopy dome (shadow underside + mid + sunlit upper-left lobe)
             f'<ellipse cx="{cx+1.6:.1f}" cy="{cy_c+0.8:.1f}" rx="{r*1.02:.1f}" ry="{r*0.76:.1f}" fill="{shd}" stroke="{stroke}" stroke-width="0.4"/>',
             f'<ellipse cx="{cx-0.6:.1f}" cy="{cy_c-0.6:.1f}" rx="{r*0.92:.1f}" ry="{r*0.72:.1f}" fill="{mid}"/>',
             f'<ellipse cx="{cx-1.8:.1f}" cy="{cy_c-2.2:.1f}" rx="{r*0.58:.1f}" ry="{r*0.46:.1f}" fill="{lit}"/>',
-            # Mini internal neural Y-network inside canopy
             f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{cx:.1f}" y2="{cy_c+1:.1f}" stroke="{net}" stroke-opacity="0.55" stroke-width="0.7"/>',
             f'<line x1="{cx:.1f}" y1="{cy_c+1:.1f}" x2="{cx-2.6:.1f}" y2="{cy_c-1.8:.1f}" stroke="{net}" stroke-opacity="0.65" stroke-width="0.7"/>',
             f'<line x1="{cx:.1f}" y1="{cy_c+1:.1f}" x2="{cx+2.6:.1f}" y2="{cy_c-1.6:.1f}" stroke="{net}" stroke-opacity="0.65" stroke-width="0.7"/>',
@@ -164,15 +164,12 @@ def render_neural_broad_tree(cx, cy, level, count, max_count, pal):
         apex_y = cy_c - r - 2.0
         parts = [
             f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="6.0" ry="2.0" fill="{pal["ground_shd"]}"/>',
-            # Flared 3D trunk
             f'<polygon points="{cx-2.0:.1f},{cy:.1f} {cx:.1f},{cy+0.7:.1f} {cx:.1f},{cy_c+3:.1f} {cx-1.1:.1f},{cy_c+3:.1f}" fill="{trunk}"/>',
             f'<polygon points="{cx:.1f},{cy+0.7:.1f} {cx+2.0:.1f},{cy:.1f} {cx+1.1:.1f},{cy_c+3:.1f} {cx:.1f},{cy_c+3:.1f}" fill="{trunk_shd}"/>',
-            # Broad 3-lobe 3D rounded Ancient Canopy matching VISUAL.MAP
             f'<ellipse cx="{cx+4.2:.1f}" cy="{cy_c+1.0:.1f}" rx="{r*0.78:.1f}" ry="{r*0.58:.1f}" fill="{shd}" stroke="{stroke}" stroke-width="0.4"/>',
             f'<ellipse cx="{cx-4.2:.1f}" cy="{cy_c+0.6:.1f}" rx="{r*0.78:.1f}" ry="{r*0.60:.1f}" fill="{mid}" stroke="{stroke}" stroke-width="0.4"/>',
             f'<ellipse cx="{cx:.1f}" cy="{cy_c-1.8:.1f}" rx="{r*0.92:.1f}" ry="{r*0.68:.1f}" fill="{mid}"/>',
             f'<ellipse cx="{cx-2.0:.1f}" cy="{cy_c-3.4:.1f}" rx="{r*0.62:.1f}" ry="{r*0.46:.1f}" fill="{lit}"/>',
-            # Crisp Seed -> Trunk -> Branch -> Canopy Neural Skeleton!
             f'<g stroke="{net}" stroke-opacity="0.72" stroke-width="0.8" fill="none">'
             f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{cx:.1f}" y2="{cy_c+1.5:.1f}"/>'
             f'<line x1="{cx:.1f}" y1="{cy_c+1.5:.1f}" x2="{cx-4.6:.1f}" y2="{cy_c-0.8:.1f}"/>'
@@ -188,25 +185,21 @@ def render_neural_broad_tree(cx, cy, level, count, max_count, pal):
         ]
         return "".join(parts), apex_y
 
-    # Level 4: Towering Broad-Canopy 3D Ancient Neural Tree (exact mini twin of VISUAL.MAP!)
     trunk_h = 26.0 + ratio * 32.0
     cy_c = cy - trunk_h
     r = 10.8
     apex_y = cy_c - r - 3.0
     parts = [
         f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="8.0" ry="2.6" fill="{pal["ground_shd"]}"/>',
-        # Gnarled flared roots + sculpted ancient trunk
         f'<line x1="{cx:.1f}" y1="{cy-1:.1f}" x2="{cx-5.5:.1f}" y2="{cy+1.0:.1f}" stroke="{trunk}" stroke-width="1.4" stroke-linecap="round"/>',
         f'<line x1="{cx:.1f}" y1="{cy-1:.1f}" x2="{cx+5.5:.1f}" y2="{cy+1.0:.1f}" stroke="{trunk_shd}" stroke-width="1.4" stroke-linecap="round"/>',
         f'<polygon points="{cx-2.7:.1f},{cy:.1f} {cx:.1f},{cy+0.9:.1f} {cx:.1f},{cy_c+4:.1f} {cx-1.4:.1f},{cy_c+4:.1f}" fill="{trunk}"/>',
         f'<polygon points="{cx:.1f},{cy+0.9:.1f} {cx+2.7:.1f},{cy:.1f} {cx+1.4:.1f},{cy_c+4:.1f} {cx:.1f},{cy_c+4:.1f}" fill="{trunk_shd}"/>',
-        # Lush 5-lobe 3D volumetric monochrome ancient umbrella canopy
         f'<ellipse cx="{cx+6.4:.1f}" cy="{cy_c+1.6:.1f}" rx="{r*0.74:.1f}" ry="{r*0.52:.1f}" fill="{shd}" stroke="{stroke}" stroke-width="0.45"/>',
         f'<ellipse cx="{cx-6.4:.1f}" cy="{cy_c+1.2:.1f}" rx="{r*0.74:.1f}" ry="{r*0.54:.1f}" fill="{mid}" stroke="{stroke}" stroke-width="0.45"/>',
         f'<ellipse cx="{cx+3.0:.1f}" cy="{cy_c-1.8:.1f}" rx="{r*0.80:.1f}" ry="{r*0.62:.1f}" fill="{shd}"/>',
         f'<ellipse cx="{cx-1.2:.1f}" cy="{cy_c-2.6:.1f}" rx="{r*0.92:.1f}" ry="{r*0.68:.1f}" fill="{mid}"/>',
         f'<ellipse cx="{cx-2.6:.1f}" cy="{cy_c-4.6:.1f}" rx="{r*0.64:.1f}" ry="{r*0.48:.1f}" fill="{lit}"/>',
-        # Full internal Neural Network matching VISUAL.MAP (Seed -> Trunk -> Boughs -> Canopy Constellation!)
         f'<g stroke="{net}" stroke-opacity="0.80" stroke-width="0.9" fill="none">'
         f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{cx:.1f}" y2="{cy_c+2.2:.1f}"/>'
         f'<line x1="{cx:.1f}" y1="{cy_c+2.2:.1f}" x2="{cx-6.8:.1f}" y2="{cy_c+0.2:.1f}"/>'
@@ -229,93 +222,330 @@ def render_neural_broad_tree(cx, cy, level, count, max_count, pal):
     return "".join(parts), apex_y
 
 
-def render_patrolling_tit_cat(is_dark, x_start, y_start, x_end, y_end, dur=24.0):
-    """
-    Render Tít — the chubby British Shorthair guardian cat — patrolling calmly along the
-    front walkway of the 3D Neural Grove, facing the direction he walks!
-    """
+def get_cat_palette(is_dark):
     if is_dark:
-        coat_hi, coat_mid, coat_shd = "#D4D4DC", "#9E9EA8", "#64646E"
-        belly, ear_in, eye_col, eye_hi, outline = "#F4F4F6", "#787882", "#111216", "#FFFFFF", "#FAFAFA"
-        shd_col, lbl_col, lbl_bg, lbl_bd = "rgba(0,0,0,0.55)", "#E4E4E7", "#15171F", "rgba(255,255,255,0.24)"
-    else:
-        coat_hi, coat_mid, coat_shd = "#A8A8B3", "#7C7C88", "#4E4E58"
-        belly, ear_in, eye_col, eye_hi, outline = "#E4E4EA", "#5A5A64", "#09090B", "#FFFFFF", "#27272A"
-        shd_col, lbl_col, lbl_bg, lbl_bd = "rgba(9,9,11,0.18)", "#18181B", "#FFFFFF", "rgba(9,9,11,0.20)"
+        return {
+            "coat_top": "#E0E0E8",
+            "coat_mid": "#B4B4C0",
+            "coat_shd": "#787886",
+            "belly": "#FAFAFC",
+            "ear_in": "#90909E",
+            "blush": "#FFFFFF",
+            "blush_op": "0.18",
+            "eye": "#101116",
+            "eye_hi": "#FFFFFF",
+            "outline": "#FAFAFA",
+            "out_op": "0.34",
+            "shd": "rgba(0,0,0,0.52)",
+            "lbl_col": "#F4F4F6",
+            "lbl_bg": "#15171F",
+            "lbl_bd": "rgba(255,255,255,0.24)",
+            "zzz": "#D4D4DC",
+        }
+    return {
+        "coat_top": "#C4C4CE",
+        "coat_mid": "#9696A4",
+        "coat_shd": "#646472",
+        "belly": "#F4F4F8",
+        "ear_in": "#7A7A88",
+        "blush": "#09090B",
+        "blush_op": "0.09",
+        "eye": "#09090B",
+        "eye_hi": "#FFFFFF",
+        "outline": "#18181B",
+        "out_op": "0.32",
+        "shd": "rgba(9,9,11,0.16)",
+        "lbl_col": "#18181B",
+        "lbl_bg": "#FFFFFF",
+        "lbl_bd": "rgba(9,9,11,0.22)",
+        "zzz": "#52525B",
+    }
 
-    p1 = f"{x_start:.1f} {y_start:.1f}"
-    p2 = f"{x_end:.1f} {y_end:.1f}"
-    kt = "0;0.44;0.50;0.94;1"
-    pos_vals = f"{p1};{p2};{p2};{p1};{p1}"
-    flip_vals = "1 1;1 1;-1 1;-1 1;1 1"
+
+def render_sleeping_tit(is_dark, cx, cy):
+    """
+    10:00 AM – 6:00 PM (GMT+7): Tít curled up into an irresistibly cute, chubby
+    British Shorthair plush loaf napping peacefully beside the Neural Grove!
+    """
+    p = get_cat_palette(is_dark)
+    return f'''
+    <g transform="translate({cx:.1f}, {cy:.1f})">
+      <!-- Cozy monochrome sleeping cushion / soft shadow -->
+      <ellipse cx="0" cy="4" rx="26" ry="7.2" fill="{p['shd']}"/>
+      <ellipse cx="0" cy="2.5" rx="23" ry="5.5" fill="none" stroke="{p['outline']}" stroke-opacity="0.16" stroke-width="0.8" stroke-dasharray="2 3"/>
+
+      <!-- Floating TÍT · Zzz badge -->
+      <rect x="-25" y="-42" width="50" height="14" rx="7" fill="{p['lbl_bg']}" fill-opacity="0.90" stroke="{p['lbl_bd']}" stroke-width="0.75"/>
+      <text x="0" y="-32.3" text-anchor="middle" class="cat-lbl" fill="{p['lbl_col']}">TÍT · Zzz</text>
+
+      <!-- Gentle breathing loaf animation -->
+      <g>
+        <animateTransform attributeName="transform" type="scale" values="1 1; 1.035 0.965; 1 1" dur="4.2s" repeatCount="indefinite"/>
+
+        <!-- Plush tail curled cozily around chubby body -->
+        <path d="M -18 -4 C -24 -12, -14 -20, -2 -18" fill="none" stroke="{p['coat_shd']}" stroke-width="5.2" stroke-linecap="round"/>
+        <path d="M -18 -4 C -24 -12, -14 -20, -2 -18" fill="none" stroke="{p['coat_top']}" stroke-width="2.6" stroke-linecap="round"/>
+        <!-- Curled tail tip resting neatly in front -->
+        <path d="M -18 -2 C -14 4, -2 5, 6 2" fill="none" stroke="{p['coat_mid']}" stroke-width="4.4" stroke-linecap="round"/>
+        <path d="M -18 -2 C -14 4, -2 5, 6 2" fill="none" stroke="{p['coat_top']}" stroke-width="2.0" stroke-linecap="round"/>
+
+        <!-- Big squishy round British Shorthair sleeping loaf body -->
+        <ellipse cx="-3" cy="-8.5" rx="18.5" ry="12.2" fill="url(#titCoatGrad)" stroke="{p['outline']}" stroke-opacity="{p['out_op']}" stroke-width="0.75"/>
+        <!-- Soft top highlight on chubby plush back -->
+        <ellipse cx="-4.5" cy="-12.5" rx="13.5" ry="6.2" fill="{p['coat_top']}" fill-opacity="0.65"/>
+
+        <!-- Tucked round marshmallow paws under chin -->
+        <ellipse cx="10.5" cy="0.5" rx="4.6" ry="2.8" fill="{p['belly']}" stroke="{p['coat_shd']}" stroke-width="0.55"/>
+        <ellipse cx="17.0" cy="-0.2" rx="4.2" ry="2.6" fill="{p['belly']}" stroke="{p['coat_shd']}" stroke-width="0.55"/>
+
+        <!-- Small rounded wide-set British Shorthair ears -->
+        <path d="M 4.5 -18.5 L 2.5 -26.2 L 10.5 -21.5 Z" fill="{p['coat_mid']}" stroke="{p['outline']}" stroke-opacity="{p['out_op']}" stroke-width="0.65"/>
+        <path d="M 5.0 -19.5 L 3.8 -24.2 L 8.8 -21.2 Z" fill="{p['ear_in']}"/>
+        <path d="M 16.0 -20.8 L 21.8 -25.2 L 20.4 -17.4 Z" fill="{p['coat_top']}" stroke="{p['outline']}" stroke-opacity="{p['out_op']}" stroke-width="0.65"/>
+        <path d="M 16.8 -20.2 L 20.4 -23.4 L 19.5 -18.2 Z" fill="{p['ear_in']}"/>
+
+        <!-- Big chubby round teddy-bear head resting sweetly on paws -->
+        <ellipse cx="12.5" cy="-11.8" rx="12.4" ry="10.2" fill="url(#titCoatGrad)" stroke="{p['outline']}" stroke-opacity="{p['out_op']}" stroke-width="0.75"/>
+        <!-- Plush lower cheeks / jowls -->
+        <ellipse cx="13.0" cy="-8.6" rx="11.2" ry="5.8" fill="{p['belly']}" fill-opacity="0.52"/>
+        <!-- Soft cheek blush ovals -->
+        <ellipse cx="6.2" cy="-9.2" rx="2.6" ry="1.3" fill="{p['blush']}" fill-opacity="{p['blush_op']}"/>
+        <ellipse cx="19.6" cy="-9.2" rx="2.6" ry="1.3" fill="{p['blush']}" fill-opacity="{p['blush_op']}"/>
+
+        <!-- Happy peaceful closed sleeping eyes (curved smiles!) -->
+        <path d="M 6.8 -12.6 Q 9.2 -10.2 11.6 -12.6" fill="none" stroke="{p['eye']}" stroke-width="1.35" stroke-linecap="round"/>
+        <path d="M 14.4 -12.6 Q 16.8 -10.2 19.2 -12.6" fill="none" stroke="{p['eye']}" stroke-width="1.35" stroke-linecap="round"/>
+
+        <!-- Tiny cute button nose & serene sleeping mouth -->
+        <ellipse cx="13.0" cy="-9.6" rx="1.2" ry="0.85" fill="{p['eye']}"/>
+        <path d="M 11.4 -8.2 Q 12.2 -7.4 13.0 -8.2 Q 13.8 -7.4 14.6 -8.2" fill="none" stroke="{p['eye']}" stroke-width="0.85" stroke-linecap="round"/>
+
+        <!-- Delicate whiskers -->
+        <g stroke="{p['outline']}" stroke-opacity="0.42" stroke-width="0.55">
+          <line x1="4.8" y1="-10.2" x2="0.4" y2="-10.8"/>
+          <line x1="4.8" y1="-8.6" x2="0.6" y2="-8.2"/>
+          <line x1="21.0" y1="-10.2" x2="25.4" y2="-10.8"/>
+          <line x1="21.0" y1="-8.6" x2="25.2" y2="-8.2"/>
+        </g>
+      </g>
+
+      <!-- Floating peaceful Z · z · Z rising gently (lightweight 60 FPS SMIL) -->
+      <text x="24" y="-18" class="zzz-s" fill="{p['zzz']}" opacity="0">z
+        <animate attributeName="y" values="-18;-38" dur="3.6s" repeatCount="indefinite"/>
+        <animate attributeName="x" values="24;30" dur="3.6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.85;0" keyTimes="0;0.3;1" dur="3.6s" repeatCount="indefinite"/>
+      </text>
+      <text x="28" y="-22" class="zzz-m" fill="{p['zzz']}" opacity="0">z
+        <animate attributeName="y" values="-22;-48" dur="3.6s" begin="1.2s" repeatCount="indefinite"/>
+        <animate attributeName="x" values="28;37" dur="3.6s" begin="1.2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.80;0" keyTimes="0;0.3;1" dur="3.6s" begin="1.2s" repeatCount="indefinite"/>
+      </text>
+      <text x="33" y="-26" class="zzz-l" fill="{p['zzz']}" opacity="0">Z
+        <animate attributeName="y" values="-26;-58" dur="3.6s" begin="2.4s" repeatCount="indefinite"/>
+        <animate attributeName="x" values="33;44" dur="3.6s" begin="2.4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.75;0" keyTimes="0;0.3;1" dur="3.6s" begin="2.4s" repeatCount="indefinite"/>
+      </text>
+    </g>'''
+
+
+def render_awake_roaming_tit(is_dark, pts):
+    """
+    6:00 PM – 10:00 AM (GMT+7): Tít is AWAKE!
+    Loops around the 3D Neural Grove with 3 adorable living behaviors:
+      1) Waddling / strolling around the grove perimeter (facing the exact direction he walks)
+      2) Stopping to SIT UP & GROOM (lifting his chubby marshmallow paw to lick & wash his round cheek!)
+      3) Playfully HOPPING after a floating leaf before strolling onward!
+    All 100% pure lightweight 60 FPS SMIL.
+    """
+    p = get_cat_palette(is_dark)
+    dur = 30.0
+    # 5 waypoints looping around the front & sides of the Neural Grove
+    # t=0.00..0.24: Walk from left (A) -> mid-left (B)
+    # t=0.24..0.42: STOP at (B) -> SIT & GROOM (lick paw & wash face!)
+    # t=0.42..0.64: Walk from (B) -> right near the tall trees (C)
+    # t=0.64..0.76: STOP at (C) -> PLAYFUL HOP chasing a falling leaf!
+    # t=0.76..0.96: Turn left & stroll leisurely back from (C) -> (A)
+    # t=0.96..1.00: Brief turn pause at (A)
+    a, b, c_pt, d_pt = pts["A"], pts["B"], pts["C"], pts["D"]
+    kt = "0;0.20;0.36;0.54;0.66;0.82;0.96;1"
+    pos_vals = (
+        f"{a[0]:.1f} {a[1]:.1f};"
+        f"{b[0]:.1f} {b[1]:.1f};"
+        f"{b[0]:.1f} {b[1]:.1f};"
+        f"{c_pt[0]:.1f} {c_pt[1]:.1f};"
+        f"{c_pt[0]:.1f} {c_pt[1]:.1f};"
+        f"{d_pt[0]:.1f} {d_pt[1]:.1f};"
+        f"{a[0]:.1f} {a[1]:.1f};"
+        f"{a[0]:.1f} {a[1]:.1f}"
+    )
+    flip_vals = "1 1;1 1;1 1;1 1;-1 1;-1 1;-1 1;1 1"
+
+    # Exclusive visibility windows for the 3 poses (Walking / Grooming / Playing)
+    walk_kt = "0;0.198;0.20;0.358;0.36;0.538;0.54;0.658;0.66;1"
+    walk_op = "1;1;0;0;1;1;0;0;1;1"
+
+    groom_kt = "0;0.198;0.20;0.358;0.36;1"
+    groom_op = "0;0;1;1;0;0"
+
+    play_kt = "0;0.538;0.54;0.658;0.66;1"
+    play_op = "0;0;1;1;0;0"
 
     return f'''
     <g>
       <animateTransform attributeName="transform" type="translate" values="{pos_vals}" keyTimes="{kt}" dur="{dur:.1f}s" repeatCount="indefinite"/>
-      <!-- Unflipped name badge -->
-      <rect x="-15" y="-41" width="30" height="13" rx="6.5" fill="{lbl_bg}" fill-opacity="0.90" stroke="{lbl_bd}" stroke-width="0.7"/>
-      <text x="0" y="-31.8" text-anchor="middle" class="cat-lbl" fill="{lbl_col}">TÍT</text>
-      <ellipse cx="0" cy="2" rx="16.5" ry="4.0" fill="{shd_col}"/>
+
+      <!-- Unflipped floating TÍT badge with subtle live activity label -->
+      <rect x="-16" y="-46" width="32" height="13.5" rx="6.75" fill="{p['lbl_bg']}" fill-opacity="0.90" stroke="{p['lbl_bd']}" stroke-width="0.75"/>
+      <text x="0" y="-36.5" text-anchor="middle" class="cat-lbl" fill="{p['lbl_col']}">TÍT</text>
+
+      <!-- Soft ground shadow -->
+      <ellipse cx="0" cy="2.5" rx="18" ry="4.6" fill="{p['shd']}"/>
 
       <g>
         <animateTransform attributeName="transform" type="scale" values="{flip_vals}" keyTimes="{kt}" calcMode="discrete" dur="{dur:.1f}s" repeatCount="indefinite"/>
-        <g>
-          <animateTransform attributeName="transform" type="translate" values="0 0; 0 -1.5; 0 0" dur="0.78s" repeatCount="indefinite"/>
-          <!-- Plush tail -->
-          <path d="M -13 -9 C -21 -12, -23 -21, -17 -23 C -14 -24, -13 -20, -15 -18" fill="none" stroke="{coat_shd}" stroke-width="4.2" stroke-linecap="round">
-            <animateTransform attributeName="transform" type="rotate" values="-6 -13 -9; 8 -13 -9; -6 -13 -9" dur="2.2s" repeatCount="indefinite"/>
-          </path>
-          <path d="M -13 -9 C -21 -12, -23 -21, -17 -23 C -14 -24, -13 -20, -15 -18" fill="none" stroke="{coat_hi}" stroke-width="2.0" stroke-linecap="round">
-            <animateTransform attributeName="transform" type="rotate" values="-6 -13 -9; 8 -13 -9; -6 -13 -9" dur="2.2s" repeatCount="indefinite"/>
-          </path>
-          <!-- Stubby legs -->
-          <ellipse cx="-8" cy="-1.5" rx="3.2" ry="3.6" fill="{coat_shd}">
-            <animate attributeName="cx" values="-9;-6;-9" dur="0.78s" repeatCount="indefinite"/>
-          </ellipse>
-          <ellipse cx="6" cy="-1.5" rx="3.2" ry="3.6" fill="{coat_shd}">
-            <animate attributeName="cx" values="7;4;7" dur="0.78s" repeatCount="indefinite"/>
-          </ellipse>
-          <!-- Chubby British Shorthair round body -->
-          <ellipse cx="-1" cy="-10.8" rx="15.0" ry="10.8" fill="{coat_mid}" stroke="{outline}" stroke-opacity="0.28" stroke-width="0.7"/>
-          <ellipse cx="-1.5" cy="-13.2" rx="12.8" ry="7.2" fill="{coat_hi}"/>
-          <ellipse cx="4.8" cy="-7.4" rx="7.8" ry="5.6" fill="{belly}" fill-opacity="0.82"/>
-          <!-- Front stubby paws -->
-          <ellipse cx="-4.8" cy="-0.8" rx="3.4" ry="3.6" fill="{coat_hi}" stroke="{coat_shd}" stroke-width="0.5">
-            <animate attributeName="cx" values="-3.8;-6.8;-3.8" dur="0.78s" repeatCount="indefinite"/>
-          </ellipse>
-          <ellipse cx="8.2" cy="-0.8" rx="3.4" ry="3.6" fill="{coat_hi}" stroke="{coat_shd}" stroke-width="0.5">
-            <animate attributeName="cx" values="7.2;10.2;7.2" dur="0.78s" repeatCount="indefinite"/>
-          </ellipse>
-          <!-- Small wide-set ears -->
-          <path d="M 4.4 -24 L 2.2 -31 L 9.2 -26.8 Z" fill="{coat_mid}" stroke="{outline}" stroke-opacity="0.28" stroke-width="0.6"/>
-          <path d="M 4.7 -24.8 L 3.4 -29.1 L 7.8 -26.6 Z" fill="{ear_in}"/>
-          <path d="M 14.2 -26.6 L 19.2 -30.6 L 18.0 -23.5 Z" fill="{coat_hi}" stroke="{outline}" stroke-opacity="0.28" stroke-width="0.6"/>
-          <path d="M 15.0 -26.2 L 18.0 -28.9 L 17.3 -24.3 Z" fill="{ear_in}"/>
-          <!-- Big round teddy-bear British Shorthair head -->
-          <ellipse cx="11.2" cy="-18.8" rx="10.8" ry="9.2" fill="{coat_hi}" stroke="{outline}" stroke-opacity="0.30" stroke-width="0.7"/>
-          <ellipse cx="11.8" cy="-16.2" rx="9.8" ry="5.2" fill="{belly}" fill-opacity="0.45"/>
-          <!-- Expressive round eyes -->
-          <circle cx="9.0" cy="-19.8" r="2.0" fill="{eye_col}"/>
-          <circle cx="8.4" cy="-20.4" r="0.68" fill="{eye_hi}"/>
-          <circle cx="16.0" cy="-19.8" r="2.0" fill="{eye_col}"/>
-          <circle cx="15.4" cy="-20.4" r="0.68" fill="{eye_hi}"/>
-          <!-- Tiny nose & :3 smile -->
-          <polygon points="12.4,-17.5 13.8,-17.5 13.1,-16.6" fill="{eye_col}"/>
-          <path d="M 11.1 -15.9 Q 12.1 -14.9 13.1 -15.9 Q 14.1 -14.9 15.1 -15.9" fill="none" stroke="{eye_col}" stroke-width="0.82" stroke-linecap="round"/>
-          <!-- Whiskers -->
-          <g stroke="{outline}" stroke-opacity="0.45" stroke-width="0.52">
-            <line x1="6.4" y1="-16.9" x2="2.2" y2="-17.5"/>
-            <line x1="6.4" y1="-15.5" x2="2.4" y2="-15.1"/>
-            <line x1="19.1" y1="-16.9" x2="23.2" y2="-17.5"/>
-            <line x1="19.1" y1="-15.5" x2="23.0" y2="-15.1"/>
+
+        <!-- ============================================================== -->
+        <!-- POSE 1: WADDLING / STROLLING AROUND THE GROVE                  -->
+        <!-- ============================================================== -->
+        <g opacity="1">
+          <animate attributeName="opacity" values="{walk_op}" keyTimes="{walk_kt}" calcMode="discrete" dur="{dur:.1f}s" repeatCount="indefinite"/>
+          <g>
+            <animateTransform attributeName="transform" type="translate" values="0 0; 0 -1.8; 0 0" dur="0.72s" repeatCount="indefinite"/>
+            <!-- Plush swaying British Shorthair tail -->
+            <path d="M -14 -10 C -23 -13, -25 -23, -18 -25 C -15 -26, -14 -22, -16 -20" fill="none" stroke="{p['coat_shd']}" stroke-width="4.8" stroke-linecap="round">
+              <animateTransform attributeName="transform" type="rotate" values="-7 -14 -10; 9 -14 -10; -7 -14 -10" dur="2.1s" repeatCount="indefinite"/>
+            </path>
+            <path d="M -14 -10 C -23 -13, -25 -23, -18 -25 C -15 -26, -14 -22, -16 -20" fill="none" stroke="{p['coat_top']}" stroke-width="2.3" stroke-linecap="round">
+              <animateTransform attributeName="transform" type="rotate" values="-7 -14 -10; 9 -14 -10; -7 -14 -10" dur="2.1s" repeatCount="indefinite"/>
+            </path>
+            <!-- Back-side stubby legs -->
+            <ellipse cx="-8.5" cy="-1.2" rx="3.5" ry="3.8" fill="{p['coat_shd']}">
+              <animate attributeName="cx" values="-9.5;-6.5;-9.5" dur="0.72s" repeatCount="indefinite"/>
+            </ellipse>
+            <ellipse cx="6.2" cy="-1.2" rx="3.5" ry="3.8" fill="{p['coat_shd']}">
+              <animate attributeName="cx" values="7.2;4.2;7.2" dur="0.72s" repeatCount="indefinite"/>
+            </ellipse>
+            <!-- Extra-chubby round British Shorthair body -->
+            <ellipse cx="-1" cy="-11.5" rx="16.5" ry="12.0" fill="url(#titCoatGrad)" stroke="{p['outline']}" stroke-opacity="{p['out_op']}" stroke-width="0.75"/>
+            <ellipse cx="-2" cy="-14.5" rx="13.5" ry="7.2" fill="{p['coat_top']}" fill-opacity="0.65"/>
+            <ellipse cx="5.5" cy="-7.6" rx="8.8" ry="6.2" fill="{p['belly']}" fill-opacity="0.82"/>
+            <!-- Front marshmallow paws -->
+            <ellipse cx="-4.8" cy="-0.6" rx="3.8" ry="3.8" fill="{p['belly']}" stroke="{p['coat_shd']}" stroke-width="0.55">
+              <animate attributeName="cx" values="-3.8;-6.8;-3.8" dur="0.72s" repeatCount="indefinite"/>
+            </ellipse>
+            <ellipse cx="8.6" cy="-0.6" rx="3.8" ry="3.8" fill="{p['belly']}" stroke="{p['coat_shd']}" stroke-width="0.55">
+              <animate attributeName="cx" values="7.6;10.6;7.6" dur="0.72s" repeatCount="indefinite"/>
+            </ellipse>
+            <!-- Wide-set small rounded ears -->
+            <path d="M 4.5 -25.8 L 2.2 -33.2 L 10.0 -28.6 Z" fill="{p['coat_mid']}" stroke="{p['outline']}" stroke-opacity="{p['out_op']}" stroke-width="0.65"/>
+            <path d="M 4.9 -26.8 L 3.5 -31.2 L 8.5 -28.4 Z" fill="{p['ear_in']}"/>
+            <path d="M 15.2 -28.4 L 20.8 -32.6 L 19.6 -25.0 Z" fill="{p['coat_top']}" stroke="{p['outline']}" stroke-opacity="{p['out_op']}" stroke-width="0.65"/>
+            <path d="M 16.0 -27.8 L 19.4 -30.8 L 18.7 -25.8 Z" fill="{p['ear_in']}"/>
+            <!-- Super round plush teddy-bear head -->
+            <ellipse cx="12.0" cy="-20.0" rx="12.2" ry="10.2" fill="url(#titCoatGrad)" stroke="{p['outline']}" stroke-opacity="{p['out_op']}" stroke-width="0.75"/>
+            <ellipse cx="12.6" cy="-16.8" rx="11.0" ry="5.8" fill="{p['belly']}" fill-opacity="0.50"/>
+            <!-- Soft cute cheek blushes -->
+            <ellipse cx="6.0" cy="-17.5" rx="2.4" ry="1.2" fill="{p['blush']}" fill-opacity="{p['blush_op']}"/>
+            <ellipse cx="19.2" cy="-17.5" rx="2.4" ry="1.2" fill="{p['blush']}" fill-opacity="{p['blush_op']}"/>
+            <!-- Big glossy round British Shorthair eyes -->
+            <circle cx="9.2" cy="-21.0" r="2.4" fill="{p['eye']}"/>
+            <circle cx="8.4" cy="-21.8" r="0.85" fill="{p['eye_hi']}"/>
+            <circle cx="10.0" cy="-20.2" r="0.38" fill="{p['eye_hi']}"/>
+            <circle cx="16.8" cy="-21.0" r="2.4" fill="{p['eye']}"/>
+            <circle cx="16.0" cy="-21.8" r="0.85" fill="{p['eye_hi']}"/>
+            <circle cx="17.6" cy="-20.2" r="0.38" fill="{p['eye_hi']}"/>
+            <!-- Cute tiny nose & :3 smile -->
+            <ellipse cx="13.0" cy="-18.3" rx="1.15" ry="0.82" fill="{p['eye']}"/>
+            <path d="M 11.4 -16.9 Q 12.2 -16.0 13.0 -16.9 Q 13.8 -16.0 14.6 -16.9" fill="none" stroke="{p['eye']}" stroke-width="0.85" stroke-linecap="round"/>
+            <g stroke="{p['outline']}" stroke-opacity="0.44" stroke-width="0.55">
+              <line x1="5.4" y1="-18.2" x2="1.2" y2="-18.8"/>
+              <line x1="5.4" y1="-16.6" x2="1.4" y2="-16.2"/>
+              <line x1="20.2" y1="-18.2" x2="24.4" y2="-18.8"/>
+              <line x1="20.2" y1="-16.6" x2="24.2" y2="-16.2"/>
+            </g>
           </g>
+        </g>
+
+        <!-- ============================================================== -->
+        <!-- POSE 2: SITTING CHONK & GROOMING / LICKING PAW (VỆ SINH!)      -->
+        <!-- ============================================================== -->
+        <g opacity="0">
+          <animate attributeName="opacity" values="{groom_op}" keyTimes="{groom_kt}" calcMode="discrete" dur="{dur:.1f}s" repeatCount="indefinite"/>
+          <!-- Curled resting tail -->
+          <path d="M -12 -3 C -22 -2, -23 -13, -15 -14" fill="none" stroke="{p['coat_shd']}" stroke-width="4.8" stroke-linecap="round"/>
+          <path d="M -12 -3 C -22 -2, -23 -13, -15 -14" fill="none" stroke="{p['coat_top']}" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Sitting pear-shaped chubby British Shorthair body -->
+          <ellipse cx="-1" cy="-11.5" rx="15.2" ry="13.5" fill="url(#titCoatGrad)" stroke="{p['outline']}" stroke-opacity="{p['out_op']}" stroke-width="0.75"/>
+          <ellipse cx="3" cy="-8.5" rx="9.5" ry="9.2" fill="{p['belly']}" fill-opacity="0.75"/>
+          <!-- Planted chubby sitting paws -->
+          <ellipse cx="-5.5" cy="0.5" rx="4.2" ry="2.8" fill="{p['belly']}" stroke="{p['coat_shd']}" stroke-width="0.55"/>
+          <ellipse cx="4.5" cy="0.8" rx="4.0" ry="2.6" fill="{p['belly']}" stroke="{p['coat_shd']}" stroke-width="0.55"/>
+
+          <!-- Gently nodding head while grooming -->
+          <g>
+            <animateTransform attributeName="transform" type="rotate" values="0 2 -23; 9 2 -23; 0 2 -23" dur="1.1s" repeatCount="indefinite"/>
+            <path d="M -5.2 -29.8 L -7.4 -37.2 L 0.4 -32.6 Z" fill="{p['coat_mid']}" stroke="{p['outline']}" stroke-opacity="{p['out_op']}" stroke-width="0.65"/>
+            <path d="M -4.8 -30.8 L -6.0 -35.0 L -1.0 -32.4 Z" fill="{p['ear_in']}"/>
+            <path d="M 5.4 -32.4 L 11.2 -36.6 L 9.8 -29.0 Z" fill="{p['coat_top']}" stroke="{p['outline']}" stroke-opacity="{p['out_op']}" stroke-width="0.65"/>
+            <path d="M 6.2 -31.8 L 9.6 -34.8 L 8.9 -29.8 Z" fill="{p['ear_in']}"/>
+            <ellipse cx="2.2" cy="-24.0" rx="12.2" ry="10.2" fill="url(#titCoatGrad)" stroke="{p['outline']}" stroke-opacity="{p['out_op']}" stroke-width="0.75"/>
+            <ellipse cx="2.6" cy="-20.8" rx="10.8" ry="5.6" fill="{p['belly']}" fill-opacity="0.52"/>
+            <!-- Happy closed eyes while washing face (^ ^) -->
+            <path d="M -3.2 -24.6 Q -1.0 -26.8 1.2 -24.6" fill="none" stroke="{p['eye']}" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M 4.4 -24.6 Q 6.6 -26.8 8.8 -24.6" fill="none" stroke="{p['eye']}" stroke-width="1.3" stroke-linecap="round"/>
+            <ellipse cx="2.8" cy="-22.2" rx="1.15" ry="0.8" fill="{p['eye']}"/>
+            <!-- Cute little tongue licking paw! -->
+            <ellipse cx="4.8" cy="-20.2" rx="1.8" ry="1.3" fill="{p['coat_top']}" stroke="{p['eye']}" stroke-width="0.6"/>
+          </g>
+
+          <!-- Animated grooming front paw sweeping across cheek! -->
+          <g>
+            <animateTransform attributeName="transform" type="rotate" values="-18 9 -14; 24 9 -14; -18 9 -14" dur="1.1s" repeatCount="indefinite"/>
+            <ellipse cx="10.5" cy="-19.5" rx="4.2" ry="3.2" fill="{p['belly']}" stroke="{p['coat_shd']}" stroke-width="0.6"/>
+          </g>
+        </g>
+
+        <!-- ============================================================== -->
+        <!-- POSE 3: PLAYFUL LITTLE BOUNCE / CHASING A FLOATING LEAF!       -->
+        <!-- ============================================================== -->
+        <g opacity="0">
+          <animate attributeName="opacity" values="{play_op}" keyTimes="{play_kt}" calcMode="discrete" dur="{dur:.1f}s" repeatCount="indefinite"/>
+          <g>
+            <animateTransform attributeName="transform" type="translate" values="0 0; 0 -7.5; 0 0" dur="0.95s" repeatCount="indefinite"/>
+            <!-- Excited upright tail -->
+            <path d="M -13 -12 C -21 -22, -16 -30, -10 -28" fill="none" stroke="{p['coat_shd']}" stroke-width="4.6" stroke-linecap="round"/>
+            <path d="M -13 -12 C -21 -22, -16 -30, -10 -28" fill="none" stroke="{p['coat_top']}" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Bouncing chonky body -->
+            <ellipse cx="-1" cy="-12.5" rx="15.8" ry="11.6" transform="rotate(-10 -1 -12.5)" fill="url(#titCoatGrad)" stroke="{p['outline']}" stroke-opacity="{p['out_op']}" stroke-width="0.75"/>
+            <ellipse cx="4.5" cy="-9.0" rx="8.5" ry="6.2" fill="{p['belly']}" fill-opacity="0.80"/>
+            <!-- Back paws kicking & front paw batting up! -->
+            <ellipse cx="-8.5" cy="-1.2" rx="3.8" ry="3.4" fill="{p['belly']}" stroke="{p['coat_shd']}" stroke-width="0.55"/>
+            <ellipse cx="14.5" cy="-14.5" rx="3.8" ry="3.0" transform="rotate(-32 14.5 -14.5)" fill="{p['belly']}" stroke="{p['coat_shd']}" stroke-width="0.55"/>
+            <!-- Excited round head looking up at tiny floating leaf -->
+            <path d="M 4.5 -27.2 L 2.4 -34.6 L 10.2 -30.0 Z" fill="{p['coat_mid']}" stroke="{p['outline']}" stroke-opacity="{p['out_op']}" stroke-width="0.65"/>
+            <path d="M 15.2 -29.8 L 20.8 -34.0 L 19.6 -26.4 Z" fill="{p['coat_top']}" stroke="{p['outline']}" stroke-opacity="{p['out_op']}" stroke-width="0.65"/>
+            <ellipse cx="12.0" cy="-21.4" rx="12.0" ry="10.0" fill="url(#titCoatGrad)" stroke="{p['outline']}" stroke-opacity="{p['out_op']}" stroke-width="0.75"/>
+            <ellipse cx="12.6" cy="-18.4" rx="10.8" ry="5.5" fill="{p['belly']}" fill-opacity="0.50"/>
+            <!-- Wide sparkling playful eyes -->
+            <circle cx="9.2" cy="-22.6" r="2.6" fill="{p['eye']}"/>
+            <circle cx="8.4" cy="-23.5" r="0.95" fill="{p['eye_hi']}"/>
+            <circle cx="16.8" cy="-22.6" r="2.6" fill="{p['eye']}"/>
+            <circle cx="16.0" cy="-23.5" r="0.95" fill="{p['eye_hi']}"/>
+            <ellipse cx="13.0" cy="-19.8" rx="1.15" ry="0.82" fill="{p['eye']}"/>
+            <path d="M 11.4 -18.4 Q 12.2 -17.4 13.0 -18.4 Q 13.8 -17.4 14.6 -18.4" fill="none" stroke="{p['eye']}" stroke-width="0.85" stroke-linecap="round"/>
+          </g>
+          <!-- Tiny floating leaf Tít is batting at! -->
+          <ellipse cx="26" cy="-28" rx="3.2" ry="1.5" transform="rotate(-24 26 -28)" fill="{p['outline']}" fill-opacity="0.85">
+            <animate attributeName="cy" values="-28;-34;-28" dur="0.95s" repeatCount="indefinite"/>
+          </ellipse>
         </g>
       </g>
     </g>'''
 
 
-def build_contrib_svg(data, username, theme="dark"):
+def build_contrib_svg(data, username, theme="dark", tit_mode="sleep"):
     is_dark = theme == "dark"
+    p_cat = get_cat_palette(is_dark)
 
     if is_dark:
         c = {
@@ -412,7 +642,6 @@ def build_contrib_svg(data, username, theme="dark"):
     max_week = max((d["week"] for d in days), default=52)
     max_count = max(1, max((d["count"] for d in days), default=1))
 
-    # Panoramic 3D Isometric Earth Grid centered cleanly in 1180x392
     wx, wy = 17.6, 1.55
     dx, dy = -11.5, 9.6
 
@@ -424,7 +653,6 @@ def build_contrib_svg(data, username, theme="dark"):
     ux, uy = wx * 0.82, wy * 0.82
     vx, vy = dx * 0.82, dy * 0.82
 
-    # Base Ground Plinth
     p_tl = (base_x0 - 8, base_y0 - 4)
     p_tr = (base_x0 + (max_week + 1) * wx + 6, base_y0 + (max_week + 1) * wy - 2)
     p_br = (p_tr[0] + 7 * dx, p_tr[1] + 7 * dy + 6)
@@ -492,22 +720,28 @@ def build_contrib_svg(data, username, theme="dark"):
             f'<text x="{mx:.1f}" y="{my:.1f}" class="axis-lbl" fill="{c["text_muted"]}">{MONTH_ABBR[dt.month - 1].upper()}</text>'
         )
 
-    # Tít patrolling calmly along the front walkway of the 3D Neural Grove!
-    cat_patrol_svg = render_patrolling_tit_cat(
-        is_dark,
-        x_start=p_bl[0] + 64.0,
-        y_start=p_bl[1] + 22.0,
-        x_end=p_br[0] - 88.0,
-        y_end=p_br[1] + 10.0,
-        dur=24.0,
-    )
+    # Tít — Time-of-Day Routine (10:00–18:00 GMT+7: Sleeping | 18:00–10:00 GMT+7: Roaming, Grooming & Playing!)
+    if tit_mode == "sleep":
+        # Cozy nap spot right on the open isometric garden tiles (zero overlap with month labels!)
+        tit_svg = render_sleeping_tit(is_dark, cx=p_bl[0] + 245.0, cy=p_bl[1] - 10.0)
+        tit_status = "TÍT: NAPPING (10:00–18:00)"
+    else:
+        # Full 4-point roaming loop around the 3D Neural Grove (front-left -> mid-garden groom -> grove edge play -> upper garden -> back)
+        tit_svg = render_awake_roaming_tit(
+            is_dark,
+            pts={
+                "A": (p_bl[0] + 108.0, p_bl[1] - 14.0),
+                "B": (p_bl[0] + 345.0, p_bl[1] + 6.0),
+                "C": (p_br[0] - 255.0, p_br[1] - 12.0),
+                "D": (p_tl[0] + 350.0, p_tl[1] + 42.0),
+            },
+        )
+        tit_status = "TÍT: ROAMING & GROOMING"
 
-    # 2 gentle drifting monochrome leaves from the tallest ancient tree
     pk_x, pk_y = peak_top
     leaf_path_1 = f"M {pk_x:.1f} {pk_y + 6:.1f} C {pk_x - 28:.1f} {pk_y + 28:.1f}, {pk_x + 18:.1f} {pk_y + 56:.1f}, {pk_x - 16:.1f} {min(296.0, pk_y + 84):.1f}"
     leaf_path_2 = f"M {pk_x + 8:.1f} {pk_y + 12:.1f} C {pk_x + 34:.1f} {pk_y + 34:.1f}, {pk_x - 10:.1f} {pk_y + 60:.1f}, {pk_x + 22:.1f} {min(296.0, pk_y + 88):.1f}"
 
-    # Real Data Telemetry Pills
     peak_label = f'{data["peak_day"]["count"]} ({format_short_date(data["peak_day"]["date"])})' if data["peak_day"]["count"] > 0 else "0"
     stats = [
         ("YEARLY TOTAL", f'{data["total"]:,}', 36, 198),
@@ -526,7 +760,6 @@ def build_contrib_svg(data, username, theme="dark"):
             f'</g>'
         )
 
-    # Synchronized Broad-Canopy Neural Tree Legend (SEED -> GROVE)
     legend_svg = []
     lx0 = 954.0
     ly_base = 363.0
@@ -535,7 +768,7 @@ def build_contrib_svg(data, username, theme="dark"):
         mini_tree, _ = render_neural_broad_tree(lx0 + dx_off, ly_base, lv, fake_cnt, 260, c["botanical"])
         legend_svg.append(mini_tree)
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="392" viewBox="0 0 1180 392" role="img" aria-label="GitHub 3D Monochrome Neural Grove for {escape(username)}: {data['total']:,} contributions in the last year, guarded by Tít.">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="392" viewBox="0 0 1180 392" role="img" aria-label="GitHub 3D Monochrome Neural Grove for {escape(username)}: {data['total']:,} contributions in the last year, guarded by Tít ({tit_mode}).">
   <defs>
     <linearGradient id="cBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="{c['bg0']}"/>
@@ -547,6 +780,13 @@ def build_contrib_svg(data, username, theme="dark"):
       <stop offset="0%" stop-color="{c['glow']}" stop-opacity="{c['glow_op']}"/>
       <stop offset="100%" stop-color="{c['bg0']}" stop-opacity="0"/>
     </radialGradient>
+
+    <!-- Soft Plush British Shorthair Silver-Grey Studio Coat Gradient -->
+    <linearGradient id="titCoatGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="{p_cat['coat_top']}"/>
+      <stop offset="62%" stop-color="{p_cat['coat_mid']}"/>
+      <stop offset="100%" stop-color="{p_cat['coat_shd']}"/>
+    </linearGradient>
 
     <linearGradient id="cBorder" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="{c['border_hi']}" stop-opacity="0.08"/>
@@ -570,7 +810,10 @@ def build_contrib_svg(data, username, theme="dark"):
     .stat-lbl {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 9px; font-weight: 600; letter-spacing: 0.12em; }}
     .stat-val {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13.5px; font-weight: 700; }}
     .leg-txt {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 8.8px; letter-spacing: 0.10em; }}
-    .cat-lbl {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 7.8px; font-weight: 700; letter-spacing: 0.12em; }}
+    .cat-lbl {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 7.5px; font-weight: 700; letter-spacing: 0.10em; }}
+    .zzz-s {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 8px; font-weight: 600; }}
+    .zzz-m {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10px; font-weight: 600; }}
+    .zzz-l {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; font-weight: 700; }}
   </style>
 
   <g clip-path="url(#cOuterClip)">
@@ -587,7 +830,7 @@ def build_contrib_svg(data, username, theme="dark"):
     <circle cx="72" cy="34" r="4.6" fill="{c['dot_g']}" fill-opacity="0.85"/>
 
     <text x="98" y="38" class="hdr-txt" fill="{c['text_hi']}">ACTIVITY.MAP</text>
-    <text x="218" y="38" class="hdr-sub" fill="{c['text_muted']}">·  3D.NEURAL.GROVE  ·  GUARDIAN: TÍT</text>
+    <text x="218" y="38" class="hdr-sub" fill="{c['text_muted']}">·  3D.NEURAL.GROVE  ·  {escape(tit_status)}</text>
 
     <!-- Live Yearly Total Badge -->
     <rect x="854" y="22" width="292" height="24" rx="12" fill="{c['pill']}" fill-opacity="{c['pill_op']}" stroke="{c['border_hi']}" stroke-opacity="{c['border_op']}" stroke-width="0.9"/>
@@ -605,8 +848,8 @@ def build_contrib_svg(data, username, theme="dark"):
     <!-- Month Markers -->
     {"".join(month_labels_svg)}
 
-    <!-- Tít (Chubby British Shorthair) Patrolling the Neural Grove -->
-    {cat_patrol_svg}
+    <!-- Tít (Chubby Plush British Shorthair) — Napping (10:00-18:00) or Roaming/Grooming/Playing (18:00-10:00) -->
+    {tit_svg}
 
     <!-- 2 Gentle Drifting Monochrome Leaves -->
     <ellipse rx="2.2" ry="1.0" fill="{c['leaf']}" opacity="0">
@@ -641,16 +884,18 @@ def main():
     parser.add_argument("--username", default="dangnguyengroup23")
     parser.add_argument("--out-dir", default=".")
     parser.add_argument("--local-html", default=None)
+    parser.add_argument("--mode", choices=["auto", "sleep", "awake"], default="auto")
     args = parser.parse_args()
 
     html = fetch_contributions_html(args.username, local_html=args.local_html)
     data = parse_contributions(html)
+    tit_mode = resolve_tit_mode(args.mode, tz_offset_hours=7)
 
     dark_path = os.path.join(args.out_dir, "contrib-dark.svg")
     light_path = os.path.join(args.out_dir, "contrib-light.svg")
 
-    dark_svg = build_contrib_svg(data, args.username, theme="dark")
-    light_svg = build_contrib_svg(data, args.username, theme="light")
+    dark_svg = build_contrib_svg(data, args.username, theme="dark", tit_mode=tit_mode)
+    light_svg = build_contrib_svg(data, args.username, theme="light", tit_mode=tit_mode)
 
     with open(dark_path, "w", encoding="utf-8") as f:
         f.write(dark_svg)
@@ -661,7 +906,7 @@ def main():
     ET.parse(light_path)
 
     print(
-        f"Updated 3D Monochrome Neural Grove + Guardian Tít for @{args.username}: "
+        f"Updated 3D Neural Grove for @{args.username} [Tít={tit_mode}]: "
         f"{data['total']:,} contributions | {data['active_days']}/{data['total_days']} active days | "
         f"streak={data['longest_streak']}d | peak={data['peak_day']['count']} ({data['peak_day']['date']})"
     )

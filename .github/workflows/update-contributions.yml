@@ -1,8 +1,10 @@
-name: Update 3D Contribution Skyline
+name: Update 3D Neural Grove & Tít Routine
 
 on:
   schedule:
-    - cron: "0 */12 * * *"
+    # 03:00 UTC = 10:00 GMT+7 (Tít naps 10:00-18:00)
+    # 11:00 UTC = 18:00 GMT+7 (Tít wakes up to roam, groom & play 18:00-10:00)
+    - cron: "0 3,11 * * *"
   workflow_dispatch:
 
 permissions:
@@ -15,8 +17,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Generate 3D Monochrome Contribution Skyline SVGs
-        run: python3 scripts/update_contributions.py --username dangnguyengroup23 --out-dir .
+      - name: Generate 3D Monochrome Neural Grove & Tít Schedule SVGs
+        run: python3 scripts/update_contributions.py --username dangnguyengroup23 --out-dir . --mode auto
 
       - name: Commit updated SVGs if changed
         run: |
@@ -24,6 +26,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add contrib-dark.svg contrib-light.svg
           if ! git diff --cached --quiet; then
-            git commit -m "chore: update 3D monochrome contribution skyline"
+            git commit -m "chore: update 3D neural grove & Tít routine"
             git push
           fi
