@@ -6,6 +6,14 @@
   </picture>
 </p>
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./contrib-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./contrib-light.svg" />
+    <img src="./contrib-dark.svg" alt="Huong Dang (Ash) — 3D Monochrome Yearly Contribution Skyline" width="100%" />
+  </picture>
+</p>
+
 ---
 
 ### About Me
