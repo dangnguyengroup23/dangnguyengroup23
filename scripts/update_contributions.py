@@ -116,51 +116,42 @@ def resolve_tit_mode(mode_arg, tz_offset_hours=7):
 
 def render_neural_broad_tree(cx, cy, level, count, max_count, pal):
     """
-    Broad-canopy 3D Monochrome Neural Ancient Tree synchronized with VISUAL.MAP.
+    Pure sculpted 3D Monochrome Broad-Canopy Ancient Tree (clean botanical dome,
+    zero neural lines/dots inside) matching VISUAL.MAP's rounded ancient tree silhouette.
     """
     ratio = math.sqrt(max(1, count) / max(1, max_count))
     trunk = pal["trunk"]
     trunk_shd = pal["trunk_shd"]
     lit, mid, shd, stroke = pal["canopy"][level]
-    net = pal["net"]
-    node_bg = pal["node_bg"]
 
     if level <= 1:
         h = 9.0 + ratio * 9.0
         top_y = cy - h
         parts = [
-            f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.7" fill="{net}"/>',
-            f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{cx:.1f}" y2="{top_y:.1f}" stroke="{trunk}" stroke-width="1.15" stroke-linecap="round"/>',
-            f'<circle cx="{cx-2.4:.1f}" cy="{top_y+2.2:.1f}" r="2.0" fill="{lit}" stroke="{stroke}" stroke-width="0.4"/>',
-            f'<circle cx="{cx+2.4:.1f}" cy="{top_y+2.8:.1f}" r="1.8" fill="{shd}" stroke="{stroke}" stroke-width="0.4"/>',
-            f'<circle cx="{cx:.1f}" cy="{top_y:.1f}" r="1.3" fill="{net}"/>',
+            f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{cx:.1f}" y2="{top_y:.1f}" stroke="{trunk}" stroke-width="1.2" stroke-linecap="round"/>',
+            f'<ellipse cx="{cx-2.6:.1f}" cy="{top_y+2.2:.1f}" rx="2.9" ry="1.4" transform="rotate(-26 {cx-2.6:.1f} {top_y+2.2:.1f})" fill="{lit}"/>',
+            f'<ellipse cx="{cx+2.6:.1f}" cy="{top_y+2.8:.1f}" rx="2.5" ry="1.2" transform="rotate(24 {cx+2.6:.1f} {top_y+2.8:.1f})" fill="{shd}"/>',
         ]
         return "".join(parts), top_y
 
     if level == 2:
         trunk_h = 12.0 + ratio * 12.0
         cy_c = cy - trunk_h
-        r = 6.2
+        r = 6.4
         apex_y = cy_c - r - 1.5
         parts = [
             f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="4.4" ry="1.5" fill="{pal["ground_shd"]}"/>',
-            f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{cx:.1f}" y2="{cy_c+2:.1f}" stroke="{trunk}" stroke-width="2.0" stroke-linecap="round"/>',
-            f'<ellipse cx="{cx+1.6:.1f}" cy="{cy_c+0.8:.1f}" rx="{r*1.02:.1f}" ry="{r*0.76:.1f}" fill="{shd}" stroke="{stroke}" stroke-width="0.4"/>',
+            f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{cx:.1f}" y2="{cy_c+2:.1f}" stroke="{trunk}" stroke-width="2.1" stroke-linecap="round"/>',
+            f'<ellipse cx="{cx+1.6:.1f}" cy="{cy_c+0.8:.1f}" rx="{r*1.02:.1f}" ry="{r*0.78:.1f}" fill="{shd}" stroke="{stroke}" stroke-width="0.4"/>',
             f'<ellipse cx="{cx-0.6:.1f}" cy="{cy_c-0.6:.1f}" rx="{r*0.92:.1f}" ry="{r*0.72:.1f}" fill="{mid}"/>',
-            f'<ellipse cx="{cx-1.8:.1f}" cy="{cy_c-2.2:.1f}" rx="{r*0.58:.1f}" ry="{r*0.46:.1f}" fill="{lit}"/>',
-            f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{cx:.1f}" y2="{cy_c+1:.1f}" stroke="{net}" stroke-opacity="0.55" stroke-width="0.7"/>',
-            f'<line x1="{cx:.1f}" y1="{cy_c+1:.1f}" x2="{cx-2.6:.1f}" y2="{cy_c-1.8:.1f}" stroke="{net}" stroke-opacity="0.65" stroke-width="0.7"/>',
-            f'<line x1="{cx:.1f}" y1="{cy_c+1:.1f}" x2="{cx+2.6:.1f}" y2="{cy_c-1.6:.1f}" stroke="{net}" stroke-opacity="0.65" stroke-width="0.7"/>',
-            f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.4" fill="{net}"/>',
-            f'<circle cx="{cx-2.6:.1f}" cy="{cy_c-1.8:.1f}" r="1.2" fill="{net}"/>',
-            f'<circle cx="{cx+2.6:.1f}" cy="{cy_c-1.6:.1f}" r="1.2" fill="{net}"/>',
+            f'<ellipse cx="{cx-2.0:.1f}" cy="{cy_c-2.2:.1f}" rx="{r*0.60:.1f}" ry="{r*0.48:.1f}" fill="{lit}"/>',
         ]
         return "".join(parts), apex_y
 
     if level == 3:
         trunk_h = 18.0 + ratio * 20.0
         cy_c = cy - trunk_h
-        r = 8.4
+        r = 8.6
         apex_y = cy_c - r - 2.0
         parts = [
             f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="6.0" ry="2.0" fill="{pal["ground_shd"]}"/>',
@@ -169,25 +160,13 @@ def render_neural_broad_tree(cx, cy, level, count, max_count, pal):
             f'<ellipse cx="{cx+4.2:.1f}" cy="{cy_c+1.0:.1f}" rx="{r*0.78:.1f}" ry="{r*0.58:.1f}" fill="{shd}" stroke="{stroke}" stroke-width="0.4"/>',
             f'<ellipse cx="{cx-4.2:.1f}" cy="{cy_c+0.6:.1f}" rx="{r*0.78:.1f}" ry="{r*0.60:.1f}" fill="{mid}" stroke="{stroke}" stroke-width="0.4"/>',
             f'<ellipse cx="{cx:.1f}" cy="{cy_c-1.8:.1f}" rx="{r*0.92:.1f}" ry="{r*0.68:.1f}" fill="{mid}"/>',
-            f'<ellipse cx="{cx-2.0:.1f}" cy="{cy_c-3.4:.1f}" rx="{r*0.62:.1f}" ry="{r*0.46:.1f}" fill="{lit}"/>',
-            f'<g stroke="{net}" stroke-opacity="0.72" stroke-width="0.8" fill="none">'
-            f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{cx:.1f}" y2="{cy_c+1.5:.1f}"/>'
-            f'<line x1="{cx:.1f}" y1="{cy_c+1.5:.1f}" x2="{cx-4.6:.1f}" y2="{cy_c-0.8:.1f}"/>'
-            f'<line x1="{cx:.1f}" y1="{cy_c+1.5:.1f}" x2="{cx+4.6:.1f}" y2="{cy_c-0.8:.1f}"/>'
-            f'<line x1="{cx:.1f}" y1="{cy_c+1.5:.1f}" x2="{cx:.1f}" y2="{cy_c-4.6:.1f}"/>'
-            f'<line x1="{cx-4.6:.1f}" y1="{cy_c-0.8:.1f}" x2="{cx:.1f}" y2="{cy_c-4.6:.1f}" stroke-opacity="0.42"/>'
-            f'<line x1="{cx+4.6:.1f}" y1="{cy_c-0.8:.1f}" x2="{cx:.1f}" y2="{cy_c-4.6:.1f}" stroke-opacity="0.42"/>'
-            f'</g>',
-            f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.6" fill="{net}"/>',
-            f'<circle cx="{cx-4.6:.1f}" cy="{cy_c-0.8:.1f}" r="1.4" fill="{node_bg}" stroke="{net}" stroke-width="0.9"/>',
-            f'<circle cx="{cx+4.6:.1f}" cy="{cy_c-0.8:.1f}" r="1.4" fill="{node_bg}" stroke="{net}" stroke-width="0.9"/>',
-            f'<circle cx="{cx:.1f}" cy="{cy_c-4.6:.1f}" r="1.6" fill="{net}"/>',
+            f'<ellipse cx="{cx-2.2:.1f}" cy="{cy_c-3.4:.1f}" rx="{r*0.64:.1f}" ry="{r*0.48:.1f}" fill="{lit}"/>',
         ]
         return "".join(parts), apex_y
 
     trunk_h = 26.0 + ratio * 32.0
     cy_c = cy - trunk_h
-    r = 10.8
+    r = 11.0
     apex_y = cy_c - r - 3.0
     parts = [
         f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="8.0" ry="2.6" fill="{pal["ground_shd"]}"/>',
@@ -199,25 +178,7 @@ def render_neural_broad_tree(cx, cy, level, count, max_count, pal):
         f'<ellipse cx="{cx-6.4:.1f}" cy="{cy_c+1.2:.1f}" rx="{r*0.74:.1f}" ry="{r*0.54:.1f}" fill="{mid}" stroke="{stroke}" stroke-width="0.45"/>',
         f'<ellipse cx="{cx+3.0:.1f}" cy="{cy_c-1.8:.1f}" rx="{r*0.80:.1f}" ry="{r*0.62:.1f}" fill="{shd}"/>',
         f'<ellipse cx="{cx-1.2:.1f}" cy="{cy_c-2.6:.1f}" rx="{r*0.92:.1f}" ry="{r*0.68:.1f}" fill="{mid}"/>',
-        f'<ellipse cx="{cx-2.6:.1f}" cy="{cy_c-4.6:.1f}" rx="{r*0.64:.1f}" ry="{r*0.48:.1f}" fill="{lit}"/>',
-        f'<g stroke="{net}" stroke-opacity="0.80" stroke-width="0.9" fill="none">'
-        f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{cx:.1f}" y2="{cy_c+2.2:.1f}"/>'
-        f'<line x1="{cx:.1f}" y1="{cy_c+2.2:.1f}" x2="{cx-6.8:.1f}" y2="{cy_c+0.2:.1f}"/>'
-        f'<line x1="{cx:.1f}" y1="{cy_c+2.2:.1f}" x2="{cx+6.8:.1f}" y2="{cy_c+0.2:.1f}"/>'
-        f'<line x1="{cx:.1f}" y1="{cy_c+2.2:.1f}" x2="{cx-3.2:.1f}" y2="{cy_c-4.4:.1f}"/>'
-        f'<line x1="{cx:.1f}" y1="{cy_c+2.2:.1f}" x2="{cx+3.2:.1f}" y2="{cy_c-4.4:.1f}"/>'
-        f'<line x1="{cx-6.8:.1f}" y1="{cy_c+0.2:.1f}" x2="{cx-3.2:.1f}" y2="{cy_c-4.4:.1f}" stroke-opacity="0.5"/>'
-        f'<line x1="{cx+6.8:.1f}" y1="{cy_c+0.2:.1f}" x2="{cx+3.2:.1f}" y2="{cy_c-4.4:.1f}" stroke-opacity="0.5"/>'
-        f'<line x1="{cx-3.2:.1f}" y1="{cy_c-4.4:.1f}" x2="{cx:.1f}" y2="{cy_c-7.6:.1f}"/>'
-        f'<line x1="{cx+3.2:.1f}" y1="{cy_c-4.4:.1f}" x2="{cx:.1f}" y2="{cy_c-7.6:.1f}"/>'
-        f'</g>',
-        f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="2.0" fill="{net}"/>',
-        f'<circle cx="{cx:.1f}" cy="{cy_c+2.2:.1f}" r="1.5" fill="{node_bg}" stroke="{net}" stroke-width="0.95"/>',
-        f'<circle cx="{cx-6.8:.1f}" cy="{cy_c+0.2:.1f}" r="1.5" fill="{node_bg}" stroke="{net}" stroke-width="0.95"/>',
-        f'<circle cx="{cx+6.8:.1f}" cy="{cy_c+0.2:.1f}" r="1.5" fill="{node_bg}" stroke="{net}" stroke-width="0.95"/>',
-        f'<circle cx="{cx-3.2:.1f}" cy="{cy_c-4.4:.1f}" r="1.5" fill="{node_bg}" stroke="{net}" stroke-width="0.95"/>',
-        f'<circle cx="{cx+3.2:.1f}" cy="{cy_c-4.4:.1f}" r="1.5" fill="{node_bg}" stroke="{net}" stroke-width="0.95"/>',
-        f'<circle cx="{cx:.1f}" cy="{cy_c-7.6:.1f}" r="2.0" fill="{net}"/>',
+        f'<ellipse cx="{cx-2.6:.1f}" cy="{cy_c-4.6:.1f}" rx="{r*0.66:.1f}" ry="{r*0.50:.1f}" fill="{lit}"/>',
     ]
     return "".join(parts), apex_y
 
@@ -585,10 +546,10 @@ def build_contrib_svg(data, username, theme="dark", tit_mode="sleep"):
                 "net": "#FFFFFF",
                 "node_bg": "#0A0B0F",
                 "canopy": {
-                    1: ("#A1A1AA", "#71717A", "#4A4A54", "rgba(255,255,255,0.16)"),
-                    2: ("#A1A1AC", "#72727E", "#484852", "rgba(255,255,255,0.20)"),
-                    3: ("#B8B8C2", "#7E7E8A", "#4C4C56", "rgba(255,255,255,0.24)"),
-                    4: ("#D4D4DC", "#8E8E9B", "#52525E", "rgba(255,255,255,0.32)"),
+                    1: ("#C8C8D2", "#8E8E9A", "#585864", "rgba(255,255,255,0.16)"),
+                    2: ("#D8D8E0", "#9A9AA6", "#5E5E6A", "rgba(255,255,255,0.20)"),
+                    3: ("#EAEAF0", "#AEAEBA", "#6A6A76", "rgba(255,255,255,0.24)"),
+                    4: ("#FFFFFF", "#C8C8D4", "#787886", "rgba(255,255,255,0.32)"),
                 },
             },
         }
@@ -630,10 +591,10 @@ def build_contrib_svg(data, username, theme="dark", tit_mode="sleep"):
                 "net": "#09090B",
                 "node_bg": "#FFFFFF",
                 "canopy": {
-                    1: ("#9A9AA4", "#767680", "#565660", "rgba(9,9,11,0.16)"),
-                    2: ("#B4B4BE", "#8C8C96", "#666670", "rgba(9,9,11,0.18)"),
-                    3: ("#C8C8D0", "#9E9EA8", "#72727C", "rgba(9,9,11,0.22)"),
-                    4: ("#DCDCE3", "#B0B0BA", "#7E7E8A", "rgba(9,9,11,0.28)"),
+                    1: ("#82828E", "#5E5E6A", "#3E3E48", "rgba(9,9,11,0.16)"),
+                    2: ("#6C6C78", "#4C4C56", "#2E2E36", "rgba(9,9,11,0.18)"),
+                    3: ("#545460", "#383842", "#1E1E24", "rgba(9,9,11,0.22)"),
+                    4: ("#3A3A44", "#22222A", "#0D0D12", "rgba(9,9,11,0.28)"),
                 },
             },
         }
@@ -830,7 +791,7 @@ def build_contrib_svg(data, username, theme="dark", tit_mode="sleep"):
     <circle cx="72" cy="34" r="4.6" fill="{c['dot_g']}" fill-opacity="0.85"/>
 
     <text x="98" y="38" class="hdr-txt" fill="{c['text_hi']}">ACTIVITY.MAP</text>
-    <text x="218" y="38" class="hdr-sub" fill="{c['text_muted']}">·  3D.NEURAL.GROVE  ·  {escape(tit_status)}</text>
+    <text x="218" y="38" class="hdr-sub" fill="{c['text_muted']}">·  3D.ANCIENT.GROVE  ·  {escape(tit_status)}</text>
 
     <!-- Live Yearly Total Badge -->
     <rect x="854" y="22" width="292" height="24" rx="12" fill="{c['pill']}" fill-opacity="{c['pill_op']}" stroke="{c['border_hi']}" stroke-opacity="{c['border_op']}" stroke-width="0.9"/>
