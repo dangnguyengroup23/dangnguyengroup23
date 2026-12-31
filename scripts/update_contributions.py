@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
 """
 Fetch live GitHub yearly contributions for a user (zero external dependencies)
-and generate a matching 3D Monochrome Botanical Growth Grove SVG pair:
+and generate a matching 3D Monochrome Neural Grove SVG pair synchronized with VISUAL.MAP:
   - contrib-dark.svg
   - contrib-light.svg
 
-Every active day grows a 3D monochrome botanical form on its isometric earth tile:
+Every active day grows a miniature broad-canopy 3D Neural Tree matching VISUAL.MAP's Ancient Tree:
   L0 -> Bare isometric earth tile
-  L1 -> Sprout (seed + delicate stem + tiny leaf bud)
-  L2 -> Young Sapling (slender trunk + 3D faceted monochrome crown)
-  L3 -> Mature Tree (sculpted trunk + 2-tier 3D shaded monochrome canopy)
-  L4 -> Ancient Neural Tree (tall trunk + 3-tier monumental 3D canopy + crown node)
+  L1 -> Seed & Sprout (glowing seed node + delicate stem + twin buds)
+  L2 -> Young Neural Sapling (branching stem + rounded 3D monochrome dome + micro-nodes)
+  L3 -> Mature Neural Tree (sculpted trunk + broad 3D billowing dome + internal neural branches)
+  L4 -> Ancient Neural Tree (flared trunk + wide multi-lobe 3D ancient dome + glowing Seed->Canopy neural network)
 
-Ultra-lightweight SMIL (zero heavy blur filters on animated nodes = 60 FPS smooth).
+Plus Tít — the chubby British Shorthair guardian cat — patrolling peacefully along the front of the grove!
+Ultra-lightweight SMIL (zero heavy blur filters = 60 FPS smooth).
 """
 import argparse
 import datetime
@@ -105,102 +106,212 @@ def format_short_date(iso_date):
     return f"{MONTH_ABBR[dt.month - 1]} {dt.day}"
 
 
-def render_3d_tree_canopy_tier(cx, cy, rw, rh, col_lit, col_mid, col_shd, stroke_col):
+def render_neural_broad_tree(cx, cy, level, count, max_count, pal):
     """
-    Render one sculpted 3D faceted monochrome canopy tier (left-lit facet + right-shadow facet
-    + crisp top highlight diamond) so every tree reads unmistakably as 3D botanical architecture!
-    """
-    apex_x, apex_y = cx, cy - rh
-    left_x, left_y = cx - rw, cy + rh * 0.12
-    mid_x, mid_y = cx, cy + rh * 0.42
-    right_x, right_y = cx + rw, cy + rh * 0.12
-    # Left sunlit slope
-    left_face = f"{apex_x:.1f},{apex_y:.1f} {left_x:.1f},{left_y:.1f} {mid_x:.1f},{mid_y:.1f}"
-    # Right shadowed slope
-    right_face = f"{apex_x:.1f},{apex_y:.1f} {mid_x:.1f},{mid_y:.1f} {right_x:.1f},{right_y:.1f}"
-    return (
-        f'<polygon points="{left_face}" fill="{col_lit}" stroke="{stroke_col}" stroke-width="0.45"/>'
-        f'<polygon points="{right_face}" fill="{col_shd}" stroke="{stroke_col}" stroke-width="0.45"/>'
-    )
-
-
-def render_botanical_tree(cx, cy, level, count, max_count, pal):
-    """
-    Render a stylized 3D Monochrome Tree growing out of (cx, cy) based on contribution intensity:
-      L1: Delicate Sprout (seed + curved stem + 2 tiny monochrome leaves)
-      L2: Young Sapling (slender trunk + single sculpted 3D faceted crown)
-      L3: Mature Tree (trunk + 2-tier overlapping 3D monochrome canopy)
-      L4: Ancient Neural Tree (tall sculpted trunk + 3-tier monumental canopy + radiant apex node)
+    Render a broad-canopy 3D Monochrome Neural Ancient Tree matching VISUAL.MAP's exact style:
+      L1: Glowing Seed + Delicate Sprout
+      L2: Young Neural Sapling (branching stem + rounded 3D monochrome dome + 3 micro-nodes)
+      L3: Mature Neural Tree (sculpted trunk + broad 3-lobe 3D dome + internal neural skeleton)
+      L4: Ancient Neural Tree (flared trunk + wide 5-lobe 3D ancient dome + Seed->Branch->Canopy neural constellation)
     Returns (svg_markup, apex_y).
     """
     ratio = math.sqrt(max(1, count) / max(1, max_count))
-    trunk_col = pal["trunk"]
+    trunk = pal["trunk"]
     trunk_shd = pal["trunk_shd"]
     lit, mid, shd, stroke = pal["canopy"][level]
+    net = pal["net"]
+    node_bg = pal["node_bg"]
 
     if level <= 1:
-        # Delicate Sprout growing from a monochrome Seed
-        h = 9.0 + ratio * 10.0
-        apex_y = cy - h
+        h = 9.0 + ratio * 9.0
+        top_y = cy - h
         parts = [
-            f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.5" fill="{lit}"/>',
-            f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{cx:.1f}" y2="{apex_y:.1f}" stroke="{trunk_col}" stroke-width="1.15" stroke-linecap="round"/>',
-            f'<ellipse cx="{cx-2.8:.1f}" cy="{apex_y+2.2:.1f}" rx="3.1" ry="1.4" transform="rotate(-28 {cx-2.8:.1f} {apex_y+2.2:.1f})" fill="{lit}"/>',
-            f'<ellipse cx="{cx+2.6:.1f}" cy="{apex_y+3.0:.1f}" rx="2.7" ry="1.2" transform="rotate(26 {cx+2.6:.1f} {apex_y+3.0:.1f})" fill="{shd}"/>',
+            f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.7" fill="{net}"/>',
+            f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{cx:.1f}" y2="{top_y:.1f}" stroke="{trunk}" stroke-width="1.15" stroke-linecap="round"/>',
+            f'<circle cx="{cx-2.4:.1f}" cy="{top_y+2.2:.1f}" r="2.0" fill="{lit}" stroke="{stroke}" stroke-width="0.4"/>',
+            f'<circle cx="{cx+2.4:.1f}" cy="{top_y+2.8:.1f}" r="1.8" fill="{shd}" stroke="{stroke}" stroke-width="0.4"/>',
+            f'<circle cx="{cx:.1f}" cy="{top_y:.1f}" r="1.3" fill="{net}"/>',
         ]
-        return "".join(parts), apex_y
+        return "".join(parts), top_y
 
     if level == 2:
-        # Young 3D Sapling (trunk + 1 crisp sculpted 3D crown)
-        trunk_h = 11.0 + ratio * 12.0
-        rw, rh = 6.2, 11.5
-        crown_y = cy - trunk_h
-        apex_y = crown_y - rh
+        trunk_h = 12.0 + ratio * 12.0
+        cy_c = cy - trunk_h
+        r = 6.2
+        apex_y = cy_c - r - 1.5
         parts = [
-            f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="4.2" ry="1.5" fill="{pal["ground_shd"]}"/>',
-            f'<polygon points="{cx-1.2:.1f},{cy:.1f} {cx:.1f},{cy+0.5:.1f} {cx:.1f},{crown_y+2:.1f} {cx-0.8:.1f},{crown_y+2:.1f}" fill="{trunk_col}"/>',
-            f'<polygon points="{cx:.1f},{cy+0.5:.1f} {cx+1.2:.1f},{cy:.1f} {cx+0.8:.1f},{crown_y+2:.1f} {cx:.1f},{crown_y+2:.1f}" fill="{trunk_shd}"/>',
-            render_3d_tree_canopy_tier(cx, crown_y, rw, rh, lit, mid, shd, stroke),
+            f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="4.4" ry="1.5" fill="{pal["ground_shd"]}"/>',
+            # Sculpted trunk
+            f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{cx:.1f}" y2="{cy_c+2:.1f}" stroke="{trunk}" stroke-width="2.0" stroke-linecap="round"/>',
+            # Broad 3D shaded rounded canopy dome (shadow underside + mid + sunlit upper-left lobe)
+            f'<ellipse cx="{cx+1.6:.1f}" cy="{cy_c+0.8:.1f}" rx="{r*1.02:.1f}" ry="{r*0.76:.1f}" fill="{shd}" stroke="{stroke}" stroke-width="0.4"/>',
+            f'<ellipse cx="{cx-0.6:.1f}" cy="{cy_c-0.6:.1f}" rx="{r*0.92:.1f}" ry="{r*0.72:.1f}" fill="{mid}"/>',
+            f'<ellipse cx="{cx-1.8:.1f}" cy="{cy_c-2.2:.1f}" rx="{r*0.58:.1f}" ry="{r*0.46:.1f}" fill="{lit}"/>',
+            # Mini internal neural Y-network inside canopy
+            f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{cx:.1f}" y2="{cy_c+1:.1f}" stroke="{net}" stroke-opacity="0.55" stroke-width="0.7"/>',
+            f'<line x1="{cx:.1f}" y1="{cy_c+1:.1f}" x2="{cx-2.6:.1f}" y2="{cy_c-1.8:.1f}" stroke="{net}" stroke-opacity="0.65" stroke-width="0.7"/>',
+            f'<line x1="{cx:.1f}" y1="{cy_c+1:.1f}" x2="{cx+2.6:.1f}" y2="{cy_c-1.6:.1f}" stroke="{net}" stroke-opacity="0.65" stroke-width="0.7"/>',
+            f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.4" fill="{net}"/>',
+            f'<circle cx="{cx-2.6:.1f}" cy="{cy_c-1.8:.1f}" r="1.2" fill="{net}"/>',
+            f'<circle cx="{cx+2.6:.1f}" cy="{cy_c-1.6:.1f}" r="1.2" fill="{net}"/>',
         ]
         return "".join(parts), apex_y
 
     if level == 3:
-        # Mature 3D Tree (sculpted trunk + 2-tier layered monochrome canopy)
-        trunk_h = 16.0 + ratio * 22.0
-        y1 = cy - trunk_h
-        rw1, rh1 = 8.4, 13.5
-        y2 = y1 - 8.2
-        rw2, rh2 = 6.4, 12.0
-        apex_y = y2 - rh2
+        trunk_h = 18.0 + ratio * 20.0
+        cy_c = cy - trunk_h
+        r = 8.4
+        apex_y = cy_c - r - 2.0
         parts = [
-            f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="5.8" ry="2.0" fill="{pal["ground_shd"]}"/>',
-            f'<polygon points="{cx-1.8:.1f},{cy:.1f} {cx:.1f},{cy+0.7:.1f} {cx:.1f},{y1+3:.1f} {cx-1.0:.1f},{y1+3:.1f}" fill="{trunk_col}"/>',
-            f'<polygon points="{cx:.1f},{cy+0.7:.1f} {cx+1.8:.1f},{cy:.1f} {cx+1.0:.1f},{y1+3:.1f} {cx:.1f},{y1+3:.1f}" fill="{trunk_shd}"/>',
-            render_3d_tree_canopy_tier(cx, y1, rw1, rh1, mid, mid, shd, stroke),
-            render_3d_tree_canopy_tier(cx, y2, rw2, rh2, lit, mid, shd, stroke),
+            f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="6.0" ry="2.0" fill="{pal["ground_shd"]}"/>',
+            # Flared 3D trunk
+            f'<polygon points="{cx-2.0:.1f},{cy:.1f} {cx:.1f},{cy+0.7:.1f} {cx:.1f},{cy_c+3:.1f} {cx-1.1:.1f},{cy_c+3:.1f}" fill="{trunk}"/>',
+            f'<polygon points="{cx:.1f},{cy+0.7:.1f} {cx+2.0:.1f},{cy:.1f} {cx+1.1:.1f},{cy_c+3:.1f} {cx:.1f},{cy_c+3:.1f}" fill="{trunk_shd}"/>',
+            # Broad 3-lobe 3D rounded Ancient Canopy matching VISUAL.MAP
+            f'<ellipse cx="{cx+4.2:.1f}" cy="{cy_c+1.0:.1f}" rx="{r*0.78:.1f}" ry="{r*0.58:.1f}" fill="{shd}" stroke="{stroke}" stroke-width="0.4"/>',
+            f'<ellipse cx="{cx-4.2:.1f}" cy="{cy_c+0.6:.1f}" rx="{r*0.78:.1f}" ry="{r*0.60:.1f}" fill="{mid}" stroke="{stroke}" stroke-width="0.4"/>',
+            f'<ellipse cx="{cx:.1f}" cy="{cy_c-1.8:.1f}" rx="{r*0.92:.1f}" ry="{r*0.68:.1f}" fill="{mid}"/>',
+            f'<ellipse cx="{cx-2.0:.1f}" cy="{cy_c-3.4:.1f}" rx="{r*0.62:.1f}" ry="{r*0.46:.1f}" fill="{lit}"/>',
+            # Crisp Seed -> Trunk -> Branch -> Canopy Neural Skeleton!
+            f'<g stroke="{net}" stroke-opacity="0.72" stroke-width="0.8" fill="none">'
+            f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{cx:.1f}" y2="{cy_c+1.5:.1f}"/>'
+            f'<line x1="{cx:.1f}" y1="{cy_c+1.5:.1f}" x2="{cx-4.6:.1f}" y2="{cy_c-0.8:.1f}"/>'
+            f'<line x1="{cx:.1f}" y1="{cy_c+1.5:.1f}" x2="{cx+4.6:.1f}" y2="{cy_c-0.8:.1f}"/>'
+            f'<line x1="{cx:.1f}" y1="{cy_c+1.5:.1f}" x2="{cx:.1f}" y2="{cy_c-4.6:.1f}"/>'
+            f'<line x1="{cx-4.6:.1f}" y1="{cy_c-0.8:.1f}" x2="{cx:.1f}" y2="{cy_c-4.6:.1f}" stroke-opacity="0.42"/>'
+            f'<line x1="{cx+4.6:.1f}" y1="{cy_c-0.8:.1f}" x2="{cx:.1f}" y2="{cy_c-4.6:.1f}" stroke-opacity="0.42"/>'
+            f'</g>',
+            f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.6" fill="{net}"/>',
+            f'<circle cx="{cx-4.6:.1f}" cy="{cy_c-0.8:.1f}" r="1.4" fill="{node_bg}" stroke="{net}" stroke-width="0.9"/>',
+            f'<circle cx="{cx+4.6:.1f}" cy="{cy_c-0.8:.1f}" r="1.4" fill="{node_bg}" stroke="{net}" stroke-width="0.9"/>',
+            f'<circle cx="{cx:.1f}" cy="{cy_c-4.6:.1f}" r="1.6" fill="{net}"/>',
         ]
         return "".join(parts), apex_y
 
-    # Level 4: Towering 3D Ancient Neural Tree (flared trunk + 3-tier grand canopy + glowing apex node!)
-    trunk_h = 22.0 + ratio * 34.0
-    y1 = cy - trunk_h
-    y2 = y1 - 9.2
-    y3 = y2 - 8.6
-    rw1, rh1 = 10.6, 15.0
-    rw2, rh2 = 8.6, 13.5
-    rw3, rh3 = 6.2, 11.8
-    apex_y = y3 - rh3
+    # Level 4: Towering Broad-Canopy 3D Ancient Neural Tree (exact mini twin of VISUAL.MAP!)
+    trunk_h = 26.0 + ratio * 32.0
+    cy_c = cy - trunk_h
+    r = 10.8
+    apex_y = cy_c - r - 3.0
     parts = [
-        f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="7.6" ry="2.5" fill="{pal["ground_shd"]}"/>',
-        f'<polygon points="{cx-2.4:.1f},{cy:.1f} {cx:.1f},{cy+0.9:.1f} {cx:.1f},{y1+4:.1f} {cx-1.2:.1f},{y1+4:.1f}" fill="{trunk_col}"/>',
-        f'<polygon points="{cx:.1f},{cy+0.9:.1f} {cx+2.4:.1f},{cy:.1f} {cx+1.2:.1f},{y1+4:.1f} {cx:.1f},{y1+4:.1f}" fill="{trunk_shd}"/>',
-        render_3d_tree_canopy_tier(cx, y1, rw1, rh1, mid, mid, shd, stroke),
-        render_3d_tree_canopy_tier(cx, y2, rw2, rh2, lit, mid, shd, stroke),
-        render_3d_tree_canopy_tier(cx, y3, rw3, rh3, lit, lit, mid, stroke),
-        # Subtle luminous neural seed/crown star at apex
-        f'<circle cx="{cx:.1f}" cy="{apex_y-1.2:.1f}" r="1.8" fill="{pal["apex"]}"/>',
+        f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="8.0" ry="2.6" fill="{pal["ground_shd"]}"/>',
+        # Gnarled flared roots + sculpted ancient trunk
+        f'<line x1="{cx:.1f}" y1="{cy-1:.1f}" x2="{cx-5.5:.1f}" y2="{cy+1.0:.1f}" stroke="{trunk}" stroke-width="1.4" stroke-linecap="round"/>',
+        f'<line x1="{cx:.1f}" y1="{cy-1:.1f}" x2="{cx+5.5:.1f}" y2="{cy+1.0:.1f}" stroke="{trunk_shd}" stroke-width="1.4" stroke-linecap="round"/>',
+        f'<polygon points="{cx-2.7:.1f},{cy:.1f} {cx:.1f},{cy+0.9:.1f} {cx:.1f},{cy_c+4:.1f} {cx-1.4:.1f},{cy_c+4:.1f}" fill="{trunk}"/>',
+        f'<polygon points="{cx:.1f},{cy+0.9:.1f} {cx+2.7:.1f},{cy:.1f} {cx+1.4:.1f},{cy_c+4:.1f} {cx:.1f},{cy_c+4:.1f}" fill="{trunk_shd}"/>',
+        # Lush 5-lobe 3D volumetric monochrome ancient umbrella canopy
+        f'<ellipse cx="{cx+6.4:.1f}" cy="{cy_c+1.6:.1f}" rx="{r*0.74:.1f}" ry="{r*0.52:.1f}" fill="{shd}" stroke="{stroke}" stroke-width="0.45"/>',
+        f'<ellipse cx="{cx-6.4:.1f}" cy="{cy_c+1.2:.1f}" rx="{r*0.74:.1f}" ry="{r*0.54:.1f}" fill="{mid}" stroke="{stroke}" stroke-width="0.45"/>',
+        f'<ellipse cx="{cx+3.0:.1f}" cy="{cy_c-1.8:.1f}" rx="{r*0.80:.1f}" ry="{r*0.62:.1f}" fill="{shd}"/>',
+        f'<ellipse cx="{cx-1.2:.1f}" cy="{cy_c-2.6:.1f}" rx="{r*0.92:.1f}" ry="{r*0.68:.1f}" fill="{mid}"/>',
+        f'<ellipse cx="{cx-2.6:.1f}" cy="{cy_c-4.6:.1f}" rx="{r*0.64:.1f}" ry="{r*0.48:.1f}" fill="{lit}"/>',
+        # Full internal Neural Network matching VISUAL.MAP (Seed -> Trunk -> Boughs -> Canopy Constellation!)
+        f'<g stroke="{net}" stroke-opacity="0.80" stroke-width="0.9" fill="none">'
+        f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{cx:.1f}" y2="{cy_c+2.2:.1f}"/>'
+        f'<line x1="{cx:.1f}" y1="{cy_c+2.2:.1f}" x2="{cx-6.8:.1f}" y2="{cy_c+0.2:.1f}"/>'
+        f'<line x1="{cx:.1f}" y1="{cy_c+2.2:.1f}" x2="{cx+6.8:.1f}" y2="{cy_c+0.2:.1f}"/>'
+        f'<line x1="{cx:.1f}" y1="{cy_c+2.2:.1f}" x2="{cx-3.2:.1f}" y2="{cy_c-4.4:.1f}"/>'
+        f'<line x1="{cx:.1f}" y1="{cy_c+2.2:.1f}" x2="{cx+3.2:.1f}" y2="{cy_c-4.4:.1f}"/>'
+        f'<line x1="{cx-6.8:.1f}" y1="{cy_c+0.2:.1f}" x2="{cx-3.2:.1f}" y2="{cy_c-4.4:.1f}" stroke-opacity="0.5"/>'
+        f'<line x1="{cx+6.8:.1f}" y1="{cy_c+0.2:.1f}" x2="{cx+3.2:.1f}" y2="{cy_c-4.4:.1f}" stroke-opacity="0.5"/>'
+        f'<line x1="{cx-3.2:.1f}" y1="{cy_c-4.4:.1f}" x2="{cx:.1f}" y2="{cy_c-7.6:.1f}"/>'
+        f'<line x1="{cx+3.2:.1f}" y1="{cy_c-4.4:.1f}" x2="{cx:.1f}" y2="{cy_c-7.6:.1f}"/>'
+        f'</g>',
+        f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="2.0" fill="{net}"/>',
+        f'<circle cx="{cx:.1f}" cy="{cy_c+2.2:.1f}" r="1.5" fill="{node_bg}" stroke="{net}" stroke-width="0.95"/>',
+        f'<circle cx="{cx-6.8:.1f}" cy="{cy_c+0.2:.1f}" r="1.5" fill="{node_bg}" stroke="{net}" stroke-width="0.95"/>',
+        f'<circle cx="{cx+6.8:.1f}" cy="{cy_c+0.2:.1f}" r="1.5" fill="{node_bg}" stroke="{net}" stroke-width="0.95"/>',
+        f'<circle cx="{cx-3.2:.1f}" cy="{cy_c-4.4:.1f}" r="1.5" fill="{node_bg}" stroke="{net}" stroke-width="0.95"/>',
+        f'<circle cx="{cx+3.2:.1f}" cy="{cy_c-4.4:.1f}" r="1.5" fill="{node_bg}" stroke="{net}" stroke-width="0.95"/>',
+        f'<circle cx="{cx:.1f}" cy="{cy_c-7.6:.1f}" r="2.0" fill="{net}"/>',
     ]
     return "".join(parts), apex_y
+
+
+def render_patrolling_tit_cat(is_dark, x_start, y_start, x_end, y_end, dur=24.0):
+    """
+    Render Tít — the chubby British Shorthair guardian cat — patrolling calmly along the
+    front walkway of the 3D Neural Grove, facing the direction he walks!
+    """
+    if is_dark:
+        coat_hi, coat_mid, coat_shd = "#D4D4DC", "#9E9EA8", "#64646E"
+        belly, ear_in, eye_col, eye_hi, outline = "#F4F4F6", "#787882", "#111216", "#FFFFFF", "#FAFAFA"
+        shd_col, lbl_col, lbl_bg, lbl_bd = "rgba(0,0,0,0.55)", "#E4E4E7", "#15171F", "rgba(255,255,255,0.24)"
+    else:
+        coat_hi, coat_mid, coat_shd = "#A8A8B3", "#7C7C88", "#4E4E58"
+        belly, ear_in, eye_col, eye_hi, outline = "#E4E4EA", "#5A5A64", "#09090B", "#FFFFFF", "#27272A"
+        shd_col, lbl_col, lbl_bg, lbl_bd = "rgba(9,9,11,0.18)", "#18181B", "#FFFFFF", "rgba(9,9,11,0.20)"
+
+    p1 = f"{x_start:.1f} {y_start:.1f}"
+    p2 = f"{x_end:.1f} {y_end:.1f}"
+    kt = "0;0.44;0.50;0.94;1"
+    pos_vals = f"{p1};{p2};{p2};{p1};{p1}"
+    flip_vals = "1 1;1 1;-1 1;-1 1;1 1"
+
+    return f'''
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="{pos_vals}" keyTimes="{kt}" dur="{dur:.1f}s" repeatCount="indefinite"/>
+      <!-- Unflipped name badge -->
+      <rect x="-15" y="-41" width="30" height="13" rx="6.5" fill="{lbl_bg}" fill-opacity="0.90" stroke="{lbl_bd}" stroke-width="0.7"/>
+      <text x="0" y="-31.8" text-anchor="middle" class="cat-lbl" fill="{lbl_col}">TÍT</text>
+      <ellipse cx="0" cy="2" rx="16.5" ry="4.0" fill="{shd_col}"/>
+
+      <g>
+        <animateTransform attributeName="transform" type="scale" values="{flip_vals}" keyTimes="{kt}" calcMode="discrete" dur="{dur:.1f}s" repeatCount="indefinite"/>
+        <g>
+          <animateTransform attributeName="transform" type="translate" values="0 0; 0 -1.5; 0 0" dur="0.78s" repeatCount="indefinite"/>
+          <!-- Plush tail -->
+          <path d="M -13 -9 C -21 -12, -23 -21, -17 -23 C -14 -24, -13 -20, -15 -18" fill="none" stroke="{coat_shd}" stroke-width="4.2" stroke-linecap="round">
+            <animateTransform attributeName="transform" type="rotate" values="-6 -13 -9; 8 -13 -9; -6 -13 -9" dur="2.2s" repeatCount="indefinite"/>
+          </path>
+          <path d="M -13 -9 C -21 -12, -23 -21, -17 -23 C -14 -24, -13 -20, -15 -18" fill="none" stroke="{coat_hi}" stroke-width="2.0" stroke-linecap="round">
+            <animateTransform attributeName="transform" type="rotate" values="-6 -13 -9; 8 -13 -9; -6 -13 -9" dur="2.2s" repeatCount="indefinite"/>
+          </path>
+          <!-- Stubby legs -->
+          <ellipse cx="-8" cy="-1.5" rx="3.2" ry="3.6" fill="{coat_shd}">
+            <animate attributeName="cx" values="-9;-6;-9" dur="0.78s" repeatCount="indefinite"/>
+          </ellipse>
+          <ellipse cx="6" cy="-1.5" rx="3.2" ry="3.6" fill="{coat_shd}">
+            <animate attributeName="cx" values="7;4;7" dur="0.78s" repeatCount="indefinite"/>
+          </ellipse>
+          <!-- Chubby British Shorthair round body -->
+          <ellipse cx="-1" cy="-10.8" rx="15.0" ry="10.8" fill="{coat_mid}" stroke="{outline}" stroke-opacity="0.28" stroke-width="0.7"/>
+          <ellipse cx="-1.5" cy="-13.2" rx="12.8" ry="7.2" fill="{coat_hi}"/>
+          <ellipse cx="4.8" cy="-7.4" rx="7.8" ry="5.6" fill="{belly}" fill-opacity="0.82"/>
+          <!-- Front stubby paws -->
+          <ellipse cx="-4.8" cy="-0.8" rx="3.4" ry="3.6" fill="{coat_hi}" stroke="{coat_shd}" stroke-width="0.5">
+            <animate attributeName="cx" values="-3.8;-6.8;-3.8" dur="0.78s" repeatCount="indefinite"/>
+          </ellipse>
+          <ellipse cx="8.2" cy="-0.8" rx="3.4" ry="3.6" fill="{coat_hi}" stroke="{coat_shd}" stroke-width="0.5">
+            <animate attributeName="cx" values="7.2;10.2;7.2" dur="0.78s" repeatCount="indefinite"/>
+          </ellipse>
+          <!-- Small wide-set ears -->
+          <path d="M 4.4 -24 L 2.2 -31 L 9.2 -26.8 Z" fill="{coat_mid}" stroke="{outline}" stroke-opacity="0.28" stroke-width="0.6"/>
+          <path d="M 4.7 -24.8 L 3.4 -29.1 L 7.8 -26.6 Z" fill="{ear_in}"/>
+          <path d="M 14.2 -26.6 L 19.2 -30.6 L 18.0 -23.5 Z" fill="{coat_hi}" stroke="{outline}" stroke-opacity="0.28" stroke-width="0.6"/>
+          <path d="M 15.0 -26.2 L 18.0 -28.9 L 17.3 -24.3 Z" fill="{ear_in}"/>
+          <!-- Big round teddy-bear British Shorthair head -->
+          <ellipse cx="11.2" cy="-18.8" rx="10.8" ry="9.2" fill="{coat_hi}" stroke="{outline}" stroke-opacity="0.30" stroke-width="0.7"/>
+          <ellipse cx="11.8" cy="-16.2" rx="9.8" ry="5.2" fill="{belly}" fill-opacity="0.45"/>
+          <!-- Expressive round eyes -->
+          <circle cx="9.0" cy="-19.8" r="2.0" fill="{eye_col}"/>
+          <circle cx="8.4" cy="-20.4" r="0.68" fill="{eye_hi}"/>
+          <circle cx="16.0" cy="-19.8" r="2.0" fill="{eye_col}"/>
+          <circle cx="15.4" cy="-20.4" r="0.68" fill="{eye_hi}"/>
+          <!-- Tiny nose & :3 smile -->
+          <polygon points="12.4,-17.5 13.8,-17.5 13.1,-16.6" fill="{eye_col}"/>
+          <path d="M 11.1 -15.9 Q 12.1 -14.9 13.1 -15.9 Q 14.1 -14.9 15.1 -15.9" fill="none" stroke="{eye_col}" stroke-width="0.82" stroke-linecap="round"/>
+          <!-- Whiskers -->
+          <g stroke="{outline}" stroke-opacity="0.45" stroke-width="0.52">
+            <line x1="6.4" y1="-16.9" x2="2.2" y2="-17.5"/>
+            <line x1="6.4" y1="-15.5" x2="2.4" y2="-15.1"/>
+            <line x1="19.1" y1="-16.9" x2="23.2" y2="-17.5"/>
+            <line x1="19.1" y1="-15.5" x2="23.0" y2="-15.1"/>
+          </g>
+        </g>
+      </g>
+    </g>'''
 
 
 def build_contrib_svg(data, username, theme="dark"):
@@ -238,15 +349,16 @@ def build_contrib_svg(data, username, theme="dark"):
             "tile_active_top": "#262934",
             "leaf": "#FAFAFA",
             "botanical": {
-                "trunk": "#A1A1AA",
-                "trunk_shd": "#52525B",
-                "ground_shd": "rgba(0,0,0,0.45)",
-                "apex": "#FFFFFF",
+                "trunk": "#8F8F9B",
+                "trunk_shd": "#4A4A54",
+                "ground_shd": "rgba(0,0,0,0.48)",
+                "net": "#FFFFFF",
+                "node_bg": "#0A0B0F",
                 "canopy": {
-                    1: ("#A1A1AA", "#71717A", "#52525B", "rgba(255,255,255,0.14)"),
-                    2: ("#D4D4D8", "#9E9EA8", "#6B6B75", "rgba(255,255,255,0.18)"),
-                    3: ("#ECECF0", "#B4B4BE", "#7A7A86", "rgba(255,255,255,0.22)"),
-                    4: ("#FFFFFF", "#D4D4DC", "#8F8F9C", "rgba(255,255,255,0.32)"),
+                    1: ("#A1A1AA", "#71717A", "#4A4A54", "rgba(255,255,255,0.16)"),
+                    2: ("#A1A1AC", "#72727E", "#484852", "rgba(255,255,255,0.20)"),
+                    3: ("#B8B8C2", "#7E7E8A", "#4C4C56", "rgba(255,255,255,0.24)"),
+                    4: ("#D4D4DC", "#8E8E9B", "#52525E", "rgba(255,255,255,0.32)"),
                 },
             },
         }
@@ -282,15 +394,16 @@ def build_contrib_svg(data, username, theme="dark"):
             "tile_active_top": "#E3E3EA",
             "leaf": "#09090B",
             "botanical": {
-                "trunk": "#52525B",
-                "trunk_shd": "#27272A",
+                "trunk": "#686874",
+                "trunk_shd": "#3F3F48",
                 "ground_shd": "rgba(9,9,11,0.14)",
-                "apex": "#09090B",
+                "net": "#09090B",
+                "node_bg": "#FFFFFF",
                 "canopy": {
-                    1: ("#71717A", "#52525B", "#3F3F46", "rgba(9,9,11,0.14)"),
-                    2: ("#52525B", "#3F3F46", "#27272A", "rgba(9,9,11,0.18)"),
-                    3: ("#3F3F46", "#27272A", "#18181B", "rgba(9,9,11,0.22)"),
-                    4: ("#27272A", "#18181B", "#09090B", "rgba(9,9,11,0.30)"),
+                    1: ("#9A9AA4", "#767680", "#565660", "rgba(9,9,11,0.16)"),
+                    2: ("#B4B4BE", "#8C8C96", "#666670", "rgba(9,9,11,0.18)"),
+                    3: ("#C8C8D0", "#9E9EA8", "#72727C", "rgba(9,9,11,0.22)"),
+                    4: ("#DCDCE3", "#B0B0BA", "#7E7E8A", "rgba(9,9,11,0.28)"),
                 },
             },
         }
@@ -318,7 +431,6 @@ def build_contrib_svg(data, username, theme="dark"):
     p_bl = (p_tl[0] + 7 * dx - 4, p_tl[1] + 7 * dy + 4)
     plinth_pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in [p_tl, p_tr, p_br, p_bl])
 
-    # Painter's Algorithm Order: d ascending, then w ascending
     days_sorted = sorted(days, key=lambda item: (item["day"], item["week"]))
 
     tiles_svg = []
@@ -335,7 +447,6 @@ def build_contrib_svg(data, username, theme="dark"):
         bx = base_x0 + w * wx + d * dx
         by = base_y0 + w * wy + d * dy
 
-        # Crisp thin 3D isometric earth tile
         th = 2.4
         p0 = (bx, by)
         p1 = (bx + ux, by + uy)
@@ -350,18 +461,17 @@ def build_contrib_svg(data, username, theme="dark"):
             f'<polygon points="{t0[0]:.1f},{t0[1]:.1f} {t1[0]:.1f},{t1[1]:.1f} {t2[0]:.1f},{t2[1]:.1f} {t3[0]:.1f},{t3[1]:.1f}" fill="{top_fill}" stroke="{c["tile_stroke"]}" stroke-width="0.45"/>'
         )
 
-        # Grow a 3D Monochrome Botanical Tree on every active day!
         if cnt > 0 or lvl > 0:
             eff_lvl = max(1, lvl)
             cx_tile = (t0[0] + t2[0]) * 0.5
             cy_tile = (t0[1] + t2[1]) * 0.5
-            tree_markup, apex_y = render_botanical_tree(cx_tile, cy_tile, eff_lvl, cnt, max_count, c["botanical"])
+            tree_markup, apex_y = render_neural_broad_tree(cx_tile, cy_tile, eff_lvl, cnt, max_count, c["botanical"])
             trees_svg.append(tree_markup)
             if cnt == data["peak_day"]["count"] and (cy_tile - apex_y) > best_h:
                 best_h = cy_tile - apex_y
                 peak_top = (cx_tile, apex_y)
 
-    # Month labels neatly along front isometric edge
+    # Month labels along front isometric edge
     seen_months = set()
     month_labels_svg = []
     last_label_x = -999.0
@@ -382,7 +492,17 @@ def build_contrib_svg(data, username, theme="dark"):
             f'<text x="{mx:.1f}" y="{my:.1f}" class="axis-lbl" fill="{c["text_muted"]}">{MONTH_ABBR[dt.month - 1].upper()}</text>'
         )
 
-    # 2 Ultra-lightweight drifting monochrome leaves from the tallest tree (ZERO blur filter = 60 FPS!)
+    # Tít patrolling calmly along the front walkway of the 3D Neural Grove!
+    cat_patrol_svg = render_patrolling_tit_cat(
+        is_dark,
+        x_start=p_bl[0] + 64.0,
+        y_start=p_bl[1] + 22.0,
+        x_end=p_br[0] - 88.0,
+        y_end=p_br[1] + 10.0,
+        dur=24.0,
+    )
+
+    # 2 gentle drifting monochrome leaves from the tallest ancient tree
     pk_x, pk_y = peak_top
     leaf_path_1 = f"M {pk_x:.1f} {pk_y + 6:.1f} C {pk_x - 28:.1f} {pk_y + 28:.1f}, {pk_x + 18:.1f} {pk_y + 56:.1f}, {pk_x - 16:.1f} {min(296.0, pk_y + 84):.1f}"
     leaf_path_2 = f"M {pk_x + 8:.1f} {pk_y + 12:.1f} C {pk_x + 34:.1f} {pk_y + 34:.1f}, {pk_x - 10:.1f} {pk_y + 60:.1f}, {pk_x + 22:.1f} {min(296.0, pk_y + 88):.1f}"
@@ -390,10 +510,10 @@ def build_contrib_svg(data, username, theme="dark"):
     # Real Data Telemetry Pills
     peak_label = f'{data["peak_day"]["count"]} ({format_short_date(data["peak_day"]["date"])})' if data["peak_day"]["count"] > 0 else "0"
     stats = [
-        ("YEARLY TOTAL", f'{data["total"]:,}', 36, 200),
-        ("ACTIVE DAYS", f'{data["active_days"]} / {data["total_days"]}', 248, 200),
-        ("LONGEST STREAK", f'{data["longest_streak"]} days', 460, 200),
-        ("PEAK DAY", peak_label, 672, 214),
+        ("YEARLY TOTAL", f'{data["total"]:,}', 36, 198),
+        ("ACTIVE DAYS", f'{data["active_days"]} / {data["total_days"]}', 246, 198),
+        ("LONGEST STREAK", f'{data["longest_streak"]} days', 456, 198),
+        ("PEAK DAY", peak_label, 666, 212),
     ]
     stats_svg = []
     for lbl, val, sx, sw in stats:
@@ -406,18 +526,16 @@ def build_contrib_svg(data, username, theme="dark"):
             f'</g>'
         )
 
-    # Mini Botanical Growth Legend: SEED -> ANCIENT (5 mini tree silhouettes!)
+    # Synchronized Broad-Canopy Neural Tree Legend (SEED -> GROVE)
     legend_svg = []
-    lx0 = 960.0
-    ly_base = 362.0
-    # L0 seed dot
+    lx0 = 954.0
+    ly_base = 363.0
     legend_svg.append(f'<circle cx="{lx0:.1f}" cy="{ly_base-2:.1f}" r="2.0" fill="{c["text_muted"]}"/>')
-    # L1 sprout, L2 sapling, L3 mature, L4 ancient (scaled cleanly for legend)
-    for lv, dx_off, fake_cnt in [(1, 22, 1), (2, 46, 8), (3, 72, 22), (4, 100, 48)]:
-        mini_tree, _ = render_botanical_tree(lx0 + dx_off, ly_base, lv, fake_cnt, 180, c["botanical"])
+    for lv, dx_off, fake_cnt in [(1, 20, 1), (2, 44, 6), (3, 72, 18), (4, 104, 42)]:
+        mini_tree, _ = render_neural_broad_tree(lx0 + dx_off, ly_base, lv, fake_cnt, 260, c["botanical"])
         legend_svg.append(mini_tree)
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="392" viewBox="0 0 1180 392" role="img" aria-label="GitHub 3D Monochrome Growth Grove for {escape(username)}: {data['total']:,} contributions in the last year across {data['active_days']} active days.">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="392" viewBox="0 0 1180 392" role="img" aria-label="GitHub 3D Monochrome Neural Grove for {escape(username)}: {data['total']:,} contributions in the last year, guarded by Tít.">
   <defs>
     <linearGradient id="cBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="{c['bg0']}"/>
@@ -452,6 +570,7 @@ def build_contrib_svg(data, username, theme="dark"):
     .stat-lbl {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 9px; font-weight: 600; letter-spacing: 0.12em; }}
     .stat-val {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13.5px; font-weight: 700; }}
     .leg-txt {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 8.8px; letter-spacing: 0.10em; }}
+    .cat-lbl {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 7.8px; font-weight: 700; letter-spacing: 0.12em; }}
   </style>
 
   <g clip-path="url(#cOuterClip)">
@@ -468,7 +587,7 @@ def build_contrib_svg(data, username, theme="dark"):
     <circle cx="72" cy="34" r="4.6" fill="{c['dot_g']}" fill-opacity="0.85"/>
 
     <text x="98" y="38" class="hdr-txt" fill="{c['text_hi']}">ACTIVITY.MAP</text>
-    <text x="218" y="38" class="hdr-sub" fill="{c['text_muted']}">·  3D.GROWTH.GROVE</text>
+    <text x="218" y="38" class="hdr-sub" fill="{c['text_muted']}">·  3D.NEURAL.GROVE  ·  GUARDIAN: TÍT</text>
 
     <!-- Live Yearly Total Badge -->
     <rect x="854" y="22" width="292" height="24" rx="12" fill="{c['pill']}" fill-opacity="{c['pill_op']}" stroke="{c['border_hi']}" stroke-opacity="{c['border_op']}" stroke-width="0.9"/>
@@ -480,20 +599,23 @@ def build_contrib_svg(data, username, theme="dark"):
     <!-- Isometric Earth Tiles -->
     <g>{"".join(tiles_svg)}</g>
 
-    <!-- 3D Monochrome Botanical Grove (Painter's Order: Sprouts -> Saplings -> Mature -> Ancient Trees!) -->
+    <!-- Synchronized Broad-Canopy 3D Neural Grove -->
     <g>{"".join(trees_svg)}</g>
 
     <!-- Month Markers -->
     {"".join(month_labels_svg)}
 
-    <!-- 2 Gentle Drifting Monochrome Leaves (Lightweight 60 FPS SMIL, zero blur) -->
+    <!-- Tít (Chubby British Shorthair) Patrolling the Neural Grove -->
+    {cat_patrol_svg}
+
+    <!-- 2 Gentle Drifting Monochrome Leaves -->
     <ellipse rx="2.2" ry="1.0" fill="{c['leaf']}" opacity="0">
-      <animateMotion path="{leaf_path_1}" dur="7.5s" repeatCount="indefinite" rotate="auto"/>
-      <animate attributeName="opacity" values="0;0.78;0.60;0" keyTimes="0;0.18;0.80;1" dur="7.5s" repeatCount="indefinite"/>
+      <animateMotion path="{leaf_path_1}" dur="7.8s" repeatCount="indefinite" rotate="auto"/>
+      <animate attributeName="opacity" values="0;0.75;0.55;0" keyTimes="0;0.18;0.80;1" dur="7.8s" repeatCount="indefinite"/>
     </ellipse>
     <ellipse rx="1.8" ry="0.9" fill="{c['leaf']}" opacity="0">
-      <animateMotion path="{leaf_path_2}" dur="8.4s" begin="3.6s" repeatCount="indefinite" rotate="auto"/>
-      <animate attributeName="opacity" values="0;0.68;0.50;0" keyTimes="0;0.18;0.80;1" dur="8.4s" begin="3.6s" repeatCount="indefinite"/>
+      <animateMotion path="{leaf_path_2}" dur="8.6s" begin="3.8s" repeatCount="indefinite" rotate="auto"/>
+      <animate attributeName="opacity" values="0;0.65;0.48;0" keyTimes="0;0.18;0.80;1" dur="8.6s" begin="3.8s" repeatCount="indefinite"/>
     </ellipse>
 
     <!-- Bottom Telemetry Divider -->
@@ -502,10 +624,10 @@ def build_contrib_svg(data, username, theme="dark"):
     <!-- Real Yearly Telemetry Pills -->
     {"".join(stats_svg)}
 
-    <!-- Botanical Growth Legend (SEED -> GROVE) -->
-    <text x="944" y="356" text-anchor="end" class="leg-txt" fill="{c['text_muted']}">SEED</text>
+    <!-- Synchronized Botanical Neural Legend -->
+    <text x="938" y="356" text-anchor="end" class="leg-txt" fill="{c['text_muted']}">SEED</text>
     {"".join(legend_svg)}
-    <text x="1084" y="356" class="leg-txt" fill="{c['text_muted']}">GROVE</text>
+    <text x="1090" y="356" class="leg-txt" fill="{c['text_muted']}">GROVE</text>
   </g>
 
   <rect x="12.5" y="12.5" width="1155" height="367" rx="22" fill="none" stroke="url(#cBorder)" stroke-width="1.2"/>
@@ -539,7 +661,7 @@ def main():
     ET.parse(light_path)
 
     print(
-        f"Updated 3D Monochrome Growth Grove for @{args.username}: "
+        f"Updated 3D Monochrome Neural Grove + Guardian Tít for @{args.username}: "
         f"{data['total']:,} contributions | {data['active_days']}/{data['total_days']} active days | "
         f"streak={data['longest_streak']}d | peak={data['peak_day']['count']} ({data['peak_day']['date']})"
     )
