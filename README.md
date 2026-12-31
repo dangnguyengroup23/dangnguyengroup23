@@ -11,5 +11,5 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/dangnguyengroup23/dangnguyengroup23/main/contrib-dark.svg?v=12" alt="Huong Dang (Ash) — Tít's 3D Oasis Island Activity Map" width="100%" />
+  <img src="https://raw.githubusercontent.com/dangnguyengroup23/dangnguyengroup23/main/contrib-dark.svg?v=13" alt="Huong Dang (Ash) — Tít's 3D Oasis Island Activity Map" width="100%" />
 </p>

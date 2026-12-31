@@ -241,9 +241,12 @@ def render_sleeping_tit(is_dark, cx, cy):
       <rect x="-25" y="-42" width="50" height="14" rx="7" fill="{p['lbl_bg']}" fill-opacity="0.90" stroke="{p['lbl_bd']}" stroke-width="0.75"/>
       <text x="0" y="-32.3" text-anchor="middle" class="cat-lbl" fill="{p['lbl_col']}">TÍT · Zzz</text>
 
-      <!-- Gentle breathing loaf animation -->
+      <!-- Gentle eased breathing loaf animation (cubic spline 60 FPS) -->
       <g>
-        <animateTransform attributeName="transform" type="scale" values="1 1; 1.035 0.965; 1 1" dur="4.2s" repeatCount="indefinite"/>
+        <animateTransform attributeName="transform" type="scale"
+          values="1 1; 1.032 0.968; 1 1" keyTimes="0;0.5;1"
+          calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"
+          dur="4.4s" repeatCount="indefinite"/>
 
         <!-- Plush tail curled cozily around chubby body -->
         <path d="M -18 -4 C -24 -12, -14 -20, -2 -18" fill="none" stroke="{p['coat_shd']}" stroke-width="5.2" stroke-linecap="round"/>
@@ -292,21 +295,21 @@ def render_sleeping_tit(is_dark, cx, cy):
         </g>
       </g>
 
-      <!-- Floating peaceful Z · z · Z rising gently (lightweight 60 FPS SMIL) -->
+      <!-- Floating peaceful Z · z · Z rising gently (eased cubic spline 60 FPS) -->
       <text x="24" y="-18" class="zzz-s" fill="{p['zzz']}" opacity="0">z
-        <animate attributeName="y" values="-18;-38" dur="3.6s" repeatCount="indefinite"/>
-        <animate attributeName="x" values="24;30" dur="3.6s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0;0.85;0" keyTimes="0;0.3;1" dur="3.6s" repeatCount="indefinite"/>
+        <animate attributeName="y" values="-18;-40" keyTimes="0;1" calcMode="spline" keySplines="0.25 0.1 0.25 1" dur="4.2s" repeatCount="indefinite"/>
+        <animate attributeName="x" values="24;31" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.6 1" dur="4.2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.82;0.75;0" keyTimes="0;0.22;0.72;1" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1" dur="4.2s" repeatCount="indefinite"/>
       </text>
       <text x="28" y="-22" class="zzz-m" fill="{p['zzz']}" opacity="0">z
-        <animate attributeName="y" values="-22;-48" dur="3.6s" begin="1.2s" repeatCount="indefinite"/>
-        <animate attributeName="x" values="28;37" dur="3.6s" begin="1.2s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0;0.80;0" keyTimes="0;0.3;1" dur="3.6s" begin="1.2s" repeatCount="indefinite"/>
+        <animate attributeName="y" values="-22;-50" keyTimes="0;1" calcMode="spline" keySplines="0.25 0.1 0.25 1" dur="4.2s" begin="1.4s" repeatCount="indefinite"/>
+        <animate attributeName="x" values="28;38" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.6 1" dur="4.2s" begin="1.4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.78;0.70;0" keyTimes="0;0.22;0.72;1" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1" dur="4.2s" begin="1.4s" repeatCount="indefinite"/>
       </text>
       <text x="33" y="-26" class="zzz-l" fill="{p['zzz']}" opacity="0">Z
-        <animate attributeName="y" values="-26;-58" dur="3.6s" begin="2.4s" repeatCount="indefinite"/>
-        <animate attributeName="x" values="33;44" dur="3.6s" begin="2.4s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0;0.75;0" keyTimes="0;0.3;1" dur="3.6s" begin="2.4s" repeatCount="indefinite"/>
+        <animate attributeName="y" values="-26;-60" keyTimes="0;1" calcMode="spline" keySplines="0.25 0.1 0.25 1" dur="4.2s" begin="2.8s" repeatCount="indefinite"/>
+        <animate attributeName="x" values="33;45" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.6 1" dur="4.2s" begin="2.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.72;0.64;0" keyTimes="0;0.22;0.72;1" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1" dur="4.2s" begin="2.8s" repeatCount="indefinite"/>
       </text>
     </g>'''
 
@@ -355,7 +358,9 @@ def render_awake_roaming_tit(is_dark, pts):
 
     return f'''
     <g>
-      <animateTransform attributeName="transform" type="translate" values="{pos_vals}" keyTimes="{kt}" dur="{dur:.1f}s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="{pos_vals}" keyTimes="{kt}"
+        calcMode="spline" keySplines="0.42 0 0.58 1;0 0 1 1;0.42 0 0.58 1;0 0 1 1;0.42 0 0.58 1;0.42 0 0.58 1;0 0 1 1"
+        dur="{dur:.1f}s" repeatCount="indefinite"/>
 
       <!-- Unflipped floating TÍT badge with subtle live activity label -->
       <rect x="-16" y="-46" width="32" height="13.5" rx="6.75" fill="{p['lbl_bg']}" fill-opacity="0.90" stroke="{p['lbl_bd']}" stroke-width="0.75"/>
@@ -373,20 +378,20 @@ def render_awake_roaming_tit(is_dark, pts):
         <g opacity="1">
           <animate attributeName="opacity" values="{walk_op}" keyTimes="{walk_kt}" calcMode="discrete" dur="{dur:.1f}s" repeatCount="indefinite"/>
           <g>
-            <animateTransform attributeName="transform" type="translate" values="0 0; 0 -1.8; 0 0" dur="0.72s" repeatCount="indefinite"/>
+            <animateTransform attributeName="transform" type="translate" values="0 0; 0 -1.8; 0 0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" dur="0.78s" repeatCount="indefinite"/>
             <!-- Plush swaying British Shorthair tail -->
             <path d="M -14 -10 C -23 -13, -25 -23, -18 -25 C -15 -26, -14 -22, -16 -20" fill="none" stroke="{p['coat_shd']}" stroke-width="4.8" stroke-linecap="round">
-              <animateTransform attributeName="transform" type="rotate" values="-7 -14 -10; 9 -14 -10; -7 -14 -10" dur="2.1s" repeatCount="indefinite"/>
+              <animateTransform attributeName="transform" type="rotate" values="-7 -14 -10; 9 -14 -10; -7 -14 -10" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" dur="2.2s" repeatCount="indefinite"/>
             </path>
             <path d="M -14 -10 C -23 -13, -25 -23, -18 -25 C -15 -26, -14 -22, -16 -20" fill="none" stroke="{p['coat_top']}" stroke-width="2.3" stroke-linecap="round">
-              <animateTransform attributeName="transform" type="rotate" values="-7 -14 -10; 9 -14 -10; -7 -14 -10" dur="2.1s" repeatCount="indefinite"/>
+              <animateTransform attributeName="transform" type="rotate" values="-7 -14 -10; 9 -14 -10; -7 -14 -10" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" dur="2.2s" repeatCount="indefinite"/>
             </path>
             <!-- Back-side stubby legs -->
             <ellipse cx="-8.5" cy="-1.2" rx="3.5" ry="3.8" fill="{p['coat_shd']}">
-              <animate attributeName="cx" values="-9.5;-6.5;-9.5" dur="0.72s" repeatCount="indefinite"/>
+              <animate attributeName="cx" values="-9.5;-6.5;-9.5" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" dur="0.78s" repeatCount="indefinite"/>
             </ellipse>
             <ellipse cx="6.2" cy="-1.2" rx="3.5" ry="3.8" fill="{p['coat_shd']}">
-              <animate attributeName="cx" values="7.2;4.2;7.2" dur="0.72s" repeatCount="indefinite"/>
+              <animate attributeName="cx" values="7.2;4.2;7.2" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" dur="0.78s" repeatCount="indefinite"/>
             </ellipse>
             <!-- Extra-chubby round British Shorthair body -->
             <ellipse cx="-1" cy="-11.5" rx="16.5" ry="12.0" fill="url(#titCoatGrad)" stroke="{p['outline']}" stroke-opacity="{p['out_op']}" stroke-width="0.75"/>
@@ -394,10 +399,10 @@ def render_awake_roaming_tit(is_dark, pts):
             <ellipse cx="5.5" cy="-7.6" rx="8.8" ry="6.2" fill="{p['belly']}" fill-opacity="0.82"/>
             <!-- Front marshmallow paws -->
             <ellipse cx="-4.8" cy="-0.6" rx="3.8" ry="3.8" fill="{p['belly']}" stroke="{p['coat_shd']}" stroke-width="0.55">
-              <animate attributeName="cx" values="-3.8;-6.8;-3.8" dur="0.72s" repeatCount="indefinite"/>
+              <animate attributeName="cx" values="-3.8;-6.8;-3.8" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" dur="0.78s" repeatCount="indefinite"/>
             </ellipse>
             <ellipse cx="8.6" cy="-0.6" rx="3.8" ry="3.8" fill="{p['belly']}" stroke="{p['coat_shd']}" stroke-width="0.55">
-              <animate attributeName="cx" values="7.6;10.6;7.6" dur="0.72s" repeatCount="indefinite"/>
+              <animate attributeName="cx" values="7.6;10.6;7.6" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" dur="0.78s" repeatCount="indefinite"/>
             </ellipse>
             <!-- Wide-set small rounded ears -->
             <path d="M 4.5 -25.8 L 2.2 -33.2 L 10.0 -28.6 Z" fill="{p['coat_mid']}" stroke="{p['outline']}" stroke-opacity="{p['out_op']}" stroke-width="0.65"/>
@@ -446,7 +451,7 @@ def render_awake_roaming_tit(is_dark, pts):
 
           <!-- Gently nodding head while grooming -->
           <g>
-            <animateTransform attributeName="transform" type="rotate" values="0 2 -23; 9 2 -23; 0 2 -23" dur="1.1s" repeatCount="indefinite"/>
+            <animateTransform attributeName="transform" type="rotate" values="0 2 -23; 8 2 -23; 0 2 -23" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" dur="1.25s" repeatCount="indefinite"/>
             <path d="M -5.2 -29.8 L -7.4 -37.2 L 0.4 -32.6 Z" fill="{p['coat_mid']}" stroke="{p['outline']}" stroke-opacity="{p['out_op']}" stroke-width="0.65"/>
             <path d="M -4.8 -30.8 L -6.0 -35.0 L -1.0 -32.4 Z" fill="{p['ear_in']}"/>
             <path d="M 5.4 -32.4 L 11.2 -36.6 L 9.8 -29.0 Z" fill="{p['coat_top']}" stroke="{p['outline']}" stroke-opacity="{p['out_op']}" stroke-width="0.65"/>
@@ -463,7 +468,7 @@ def render_awake_roaming_tit(is_dark, pts):
 
           <!-- Animated grooming front paw sweeping across cheek! -->
           <g>
-            <animateTransform attributeName="transform" type="rotate" values="-18 9 -14; 24 9 -14; -18 9 -14" dur="1.1s" repeatCount="indefinite"/>
+            <animateTransform attributeName="transform" type="rotate" values="-18 9 -14; 24 9 -14; -18 9 -14" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" dur="1.25s" repeatCount="indefinite"/>
             <ellipse cx="10.5" cy="-19.5" rx="4.2" ry="3.2" fill="{p['belly']}" stroke="{p['coat_shd']}" stroke-width="0.6"/>
           </g>
         </g>
@@ -474,7 +479,7 @@ def render_awake_roaming_tit(is_dark, pts):
         <g opacity="0">
           <animate attributeName="opacity" values="{play_op}" keyTimes="{play_kt}" calcMode="discrete" dur="{dur:.1f}s" repeatCount="indefinite"/>
           <g>
-            <animateTransform attributeName="transform" type="translate" values="0 0; 0 -7.5; 0 0" dur="0.95s" repeatCount="indefinite"/>
+            <animateTransform attributeName="transform" type="translate" values="0 0; 0 -7.5; 0 0" keyTimes="0;0.46;1" calcMode="spline" keySplines="0.2 0.8 0.4 1;0.6 0 0.8 0.2" dur="1.05s" repeatCount="indefinite"/>
             <!-- Excited upright tail -->
             <path d="M -13 -12 C -21 -22, -16 -30, -10 -28" fill="none" stroke="{p['coat_shd']}" stroke-width="4.6" stroke-linecap="round"/>
             <path d="M -13 -12 C -21 -22, -16 -30, -10 -28" fill="none" stroke="{p['coat_top']}" stroke-width="2.2" stroke-linecap="round"/>
@@ -546,62 +551,55 @@ def render_ocean_and_dolphins(is_dark, p_tl, p_tr, p_br, p_bl):
     shore1 = offset_poly(14, 7)
     shore2 = offset_poly(30, 15)
 
-    # Gentle ambient ocean wave shimmer arcs in the water surrounding the island
+    # Gentle ambient ocean wave shimmer arcs in the water surrounding the oasis (with slow tide drift!)
     wave_arcs = [
-        (78, 128, 42), (166, 98, 52), (344, 88, 58), (588, 92, 64), (824, 96, 56), (1056, 118, 46),
-        (54, 248, 38), (112, 294, 48), (382, 304, 54), (1088, 256, 44), (1020, 304, 46),
+        (72, 102, 44, 0.0), (196, 84, 54, 1.4), (412, 78, 60, 2.8), (668, 82, 62, 0.8), (918, 92, 54, 2.1), (1074, 114, 42, 3.4),
+        (54, 276, 42, 1.1), (224, 294, 50, 2.5), (534, 302, 58, 0.5), (846, 304, 54, 1.9), (1078, 280, 44, 3.0),
     ]
     waves_svg = []
-    for wx, wy, wl in wave_arcs:
+    for wx, wy, wl, beg in wave_arcs:
         waves_svg.append(
-            f'<path d="M {wx} {wy} Q {wx + wl*0.25:.1f} {wy-3:.1f} {wx + wl*0.5:.1f} {wy} T {wx + wl:.1f} {wy}" '
-            f'fill="none" stroke="{sea_wave}" stroke-opacity="{sea_op}" stroke-width="1.1" stroke-linecap="round"/>'
+            f'<path d="M {wx} {wy} Q {wx + wl*0.25:.1f} {wy-2.8:.1f} {wx + wl*0.5:.1f} {wy} T {wx + wl:.1f} {wy}" '
+            f'fill="none" stroke="{sea_wave}" stroke-opacity="{sea_op}" stroke-width="1.1" stroke-linecap="round">'
+            f'<animateTransform attributeName="transform" type="translate" values="-6 0; 6 0; -6 0" keyTimes="0;0.5;1" '
+            f'calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" dur="7.6s" begin="{beg:.1f}s" repeatCount="indefinite"/>'
+            f'</path>'
         )
 
     # Reusable sleek sculpted Dolphin facing right (+x), centered at (0, 0)
     def dolphin_body(scale=1.0):
         return (
             f'<g transform="scale({scale:.2f})">'
-            # Subtle water wake ripple behind tail
-            f'<path d="M -26 2 Q -19 -1 -14 2" fill="none" stroke="{foam}" stroke-opacity="0.45" stroke-width="1.1" stroke-linecap="round"/>'
-            # Sleek arched dolphin body
+            f'<path d="M -26 2 Q -19 -1 -14 2" fill="none" stroke="{foam}" stroke-opacity="0.42" stroke-width="1.05" stroke-linecap="round"/>'
             f'<path d="M -18 2 C -12 -6, 2 -8, 13 -3 C 17 -1, 21 0, 23 1.5 C 19 3.5, 13 3.2, 6 4.0 C -4 4.8, -12 4.2, -18 2 Z" fill="{d_top}"/>'
-            # Smooth light belly curve
             f'<path d="M -10 2.8 C -2 4.2, 9 3.6, 18 2.0 C 12 1.8, 3 1.4, -10 2.8 Z" fill="{d_belly}" fill-opacity="0.88"/>'
-            # Iconic curved dorsal fin
             f'<path d="M -2 -5.5 C -4 -12.5, 2 -11.5, 5 -5.0 Z" fill="{d_fin}"/>'
-            # Pectoral flipper
             f'<path d="M 5 2.5 C 2 8.2, -1 7.2, 1 2.8 Z" fill="{d_fin}"/>'
-            # Graceful forked fluke tail
             f'<path d="M -17 2 C -23 -3.5, -24 -1.5, -20 2.2 C -24 5.5, -22 7.5, -17 2.8 Z" fill="{d_fin}"/>'
-            # Tiny expressive eye
             f'<circle cx="14.5" cy="-0.4" r="0.95" fill="{d_eye}"/>'
             f'</g>'
         )
 
-    # 3 Graceful Dolphins gliding around the Island Grove (upper sea, left-front channel, right-front sea)
-    # Path 1: Upper ocean patrol gliding left -> right behind the island
-    path_1 = "M 120 116 C 340 72, 740 74, 1020 122 C 1104 138, 1112 186, 1066 218"
-    # Path 2: Front-left graceful dolphin arching across the foreground sea
-    path_2 = "M 48 258 C 142 308, 360 314, 540 296 C 420 312, 180 302, 58 232"
-    # Path 3: Right-side dolphin cruising smoothly around the eastern bay
-    path_3 = "M 1116 244 C 1076 298, 930 312, 770 304 C 890 312, 1054 294, 1118 224"
+    # 3 Graceful Dolphins gliding seamlessly in smooth open ocean channels around the centered Oasis Island!
+    # Path 1: Northern ocean arc gliding smoothly left -> right behind the grove
+    path_1 = "M 92 108 C 320 68, 760 70, 1052 114 C 1114 126, 1126 168, 1094 202"
+    # Path 2: Southern-west graceful arc gliding smoothly across the foreground sea
+    path_2 = "M 64 268 C 210 306, 440 310, 628 302"
+    # Path 3: Eastern bay dolphin gliding smoothly from south-east around the eastern tip
+    path_3 = "M 1112 248 C 1072 296, 932 308, 764 304"
 
     dolphins_svg = [
-        # Dolphin 1 (upper sea)
-        f'<g opacity="0">{dolphin_body(0.92)}'
-        f'<animateMotion path="{path_1}" dur="22s" repeatCount="indefinite" rotate="auto"/>'
-        f'<animate attributeName="opacity" values="0;0.92;0.92;0" keyTimes="0;0.08;0.90;1" dur="22s" repeatCount="indefinite"/>'
+        f'<g opacity="0">{dolphin_body(0.90)}'
+        f'<animateMotion path="{path_1}" dur="26s" repeatCount="indefinite" rotate="auto"/>'
+        f'<animate attributeName="opacity" values="0;0.90;0.90;0" keyTimes="0;0.10;0.88;1" calcMode="spline" keySplines="0.4 0 0.6 1;0 0 1 1;0.4 0 0.6 1" dur="26s" repeatCount="indefinite"/>'
         f'</g>',
-        # Dolphin 2 (front-left sea)
-        f'<g opacity="0">{dolphin_body(0.86)}'
-        f'<animateMotion path="{path_2}" dur="19s" begin="3.0s" repeatCount="indefinite" rotate="auto"/>'
-        f'<animate attributeName="opacity" values="0;0.90;0.90;0" keyTimes="0;0.08;0.90;1" dur="19s" begin="3.0s" repeatCount="indefinite"/>'
+        f'<g opacity="0">{dolphin_body(0.84)}'
+        f'<animateMotion path="{path_2}" dur="18s" begin="2.5s" repeatCount="indefinite" rotate="auto"/>'
+        f'<animate attributeName="opacity" values="0;0.88;0.88;0" keyTimes="0;0.12;0.86;1" calcMode="spline" keySplines="0.4 0 0.6 1;0 0 1 1;0.4 0 0.6 1" dur="18s" begin="2.5s" repeatCount="indefinite"/>'
         f'</g>',
-        # Dolphin 3 (eastern bay)
         f'<g opacity="0">{dolphin_body(0.82)}'
-        f'<animateMotion path="{path_3}" dur="17s" begin="7.5s" repeatCount="indefinite" rotate="auto"/>'
-        f'<animate attributeName="opacity" values="0;0.88;0.88;0" keyTimes="0;0.08;0.90;1" dur="17s" begin="7.5s" repeatCount="indefinite"/>'
+        f'<animateMotion path="{path_3}" dur="16s" begin="7.0s" repeatCount="indefinite" rotate="auto"/>'
+        f'<animate attributeName="opacity" values="0;0.86;0.86;0" keyTimes="0;0.12;0.86;1" calcMode="spline" keySplines="0.4 0 0.6 1;0 0 1 1;0.4 0 0.6 1" dur="16s" begin="7.0s" repeatCount="indefinite"/>'
         f'</g>',
     ]
 
@@ -670,16 +668,15 @@ def render_oasis_island_base(is_dark, p_tl, p_tr, p_br, p_bl):
     def pts_str(arr):
         return " ".join(f"{x:.1f},{y:.1f}" for x, y in arr)
 
-    # Reusable miniature curved oasis palm (facing right if flip=1, left if flip=-1)
-    def mini_palm(px, py, scale=1.0, flip=1.0):
+    # Reusable miniature curved oasis palm (facing right if flip=1, left if flip=-1) with smooth spline breeze
+    def mini_palm(px, py, scale=1.0, flip=1.0, dur=6.4):
         return (
             f'<g transform="translate({px:.1f},{py:.1f}) scale({scale*flip:.2f},{scale:.2f})">'
             f'<ellipse cx="0" cy="1.5" rx="7" ry="2.2" fill="{sand_edge}" fill-opacity="0.65"/>'
-            # Curved ringed palm trunk
             f'<path d="M 0 1 Q -5 -13, 3 -26" fill="none" stroke="{palm_trunk}" stroke-width="3.0" stroke-linecap="round"/>'
-            # Gently swaying palm crown
             f'<g>'
-            f'<animateTransform attributeName="transform" type="rotate" values="-2 3 -26; 3 3 -26; -2 3 -26" dur="5.2s" repeatCount="indefinite"/>'
+            f'<animateTransform attributeName="transform" type="rotate" values="-2.2 3 -26; 2.8 3 -26; -2.2 3 -26" '
+            f'keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" dur="{dur:.1f}s" repeatCount="indefinite"/>'
             f'<path d="M 3 -26 Q -8 -31, -14 -22 Q -6 -25, 3 -26 Z" fill="{palm_leaf}"/>'
             f'<path d="M 3 -26 Q -4 -36, 4 -37 Q 4 -31, 3 -26 Z" fill="{palm_hi}"/>'
             f'<path d="M 3 -26 Q 13 -34, 19 -24 Q 11 -26, 3 -26 Z" fill="{palm_hi}"/>'
@@ -690,16 +687,16 @@ def render_oasis_island_base(is_dark, p_tl, p_tr, p_br, p_bl):
         )
 
     # Cozy oasis beach cove accents on left & eastern tips (strictly outside the contribution grid!)
-    palm_left = mini_palm(s_bl[0] + 22, s_bl[1] - 4, scale=0.95, flip=1.0)
-    palm_right = mini_palm(s_tr[0] - 8, s_tr[1] + 10, scale=0.78, flip=-1.0)
+    palm_left = mini_palm(s_bl[0] + 22, s_bl[1] - 4, scale=0.92, flip=1.0, dur=6.4)
+    palm_right = mini_palm(s_tr[0] - 8, s_tr[1] + 10, scale=0.78, flip=-1.0, dur=7.4)
 
     return f'''
     <g>
       <!-- Shallow turquoise oasis lagoon halo -->
       <polygon points="{pts_str([l_tl, l_tr, l_br, l_bl])}" fill="{lagoon}" fill-opacity="{0.42 if is_dark else 0.36}"/>
-      <!-- Gently pulsing frothy shoreline foam -->
-      <polygon points="{pts_str([l_tl, l_tr, l_br, l_bl])}" fill="none" stroke="{foam}" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="8 6">
-        <animate attributeName="stroke-opacity" values="0.16;0.34;0.16" dur="4.6s" repeatCount="indefinite"/>
+      <!-- Gently pulsing frothy shoreline foam (eased spline) -->
+      <polygon points="{pts_str([l_tl, l_tr, l_br, l_bl])}" fill="none" stroke="{foam}" stroke-opacity="0.26" stroke-width="1.2" stroke-dasharray="8 6">
+        <animate attributeName="stroke-opacity" values="0.16;0.34;0.16" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" dur="5.2s" repeatCount="indefinite"/>
       </polygon>
 
       <!-- 3D Sculpted Island Cliff Underside dipping into the ocean -->
@@ -827,13 +824,15 @@ def build_contrib_svg(data, username, theme="dark", tit_mode="sleep", year_label
     max_week = max((d["week"] for d in days), default=52)
     max_count = max(1, max((d["count"] for d in days), default=1))
 
-    wx, wy = 17.6, 1.55
-    dx, dy = -11.5, 9.6
+    # Balanced, perfectly centered 3D isometric projection (zero clipping at bottom divider y=318!)
+    wx, wy = 16.4, 0.85
+    dx, dy = -10.8, 8.8
 
-    min_rel_x = 6 * dx
-    max_rel_x = max_week * wx + wx * 0.84
+    # Compute exact horizontal center of the full island plinth so it aligns to x = 590.0!
+    min_rel_x = 7 * dx - 12.0
+    max_rel_x = (max_week + 1) * wx + 6.0
     base_x0 = 590.0 - (min_rel_x + max_rel_x) * 0.5
-    base_y0 = 148.0
+    base_y0 = 154.0
 
     ux, uy = wx * 0.82, wy * 0.82
     vx, vy = dx * 0.82, dy * 0.82
@@ -931,11 +930,12 @@ def build_contrib_svg(data, username, theme="dark", tit_mode="sleep", year_label
     leaf_path_2 = f"M {pk_x + 8:.1f} {pk_y + 12:.1f} C {pk_x + 34:.1f} {pk_y + 34:.1f}, {pk_x - 10:.1f} {pk_y + 60:.1f}, {pk_x + 22:.1f} {min(296.0, pk_y + 88):.1f}"
 
     peak_label = f'{data["peak_day"]["count"]} ({format_short_date(data["peak_day"]["date"])})' if data["peak_day"]["count"] > 0 else "0"
+    # Strictly aligned bottom telemetry bar spanning x=36..1144 (exact 24px symmetric side margins!)
     stats = [
-        ("YEARLY TOTAL", f'{data["total"]:,}', 36, 198),
-        ("ACTIVE DAYS", f'{data["active_days"]} / {data["total_days"]}', 246, 198),
-        ("LONGEST STREAK", f'{data["longest_streak"]} days', 456, 198),
-        ("PEAK DAY", peak_label, 666, 212),
+        ("YEARLY TOTAL", f'{data["total"]:,}', 36, 204),
+        ("ACTIVE DAYS", f'{data["active_days"]} / {data["total_days"]}', 252, 204),
+        ("LONGEST STREAK", f'{data["longest_streak"]} days', 468, 204),
+        ("PEAK DAY", peak_label, 684, 212),
     ]
     stats_svg = []
     for lbl, val, sx, sw in stats:
@@ -948,11 +948,15 @@ def build_contrib_svg(data, username, theme="dark", tit_mode="sleep", year_label
             f'</g>'
         )
 
-    legend_svg = []
-    lx0 = 954.0
-    ly_base = 363.0
+    # Matching Glass Legend Card aligned strictly to x=908..1144 (w=236, h=42)!
+    legend_svg = [
+        f'<rect x="908" y="328" width="236" height="42" rx="10" fill="{c["pill"]}" fill-opacity="{c["pill_op"]}" '
+        f'stroke="{c["border_hi"]}" stroke-opacity="{c["border_op"]}" stroke-width="0.9"/>'
+    ]
+    lx0 = 964.0
+    ly_base = 360.0
     legend_svg.append(f'<circle cx="{lx0:.1f}" cy="{ly_base-2:.1f}" r="2.0" fill="{c["text_muted"]}"/>')
-    for lv, dx_off, fake_cnt in [(1, 20, 1), (2, 44, 6), (3, 72, 18), (4, 104, 42)]:
+    for lv, dx_off, fake_cnt in [(1, 18, 1), (2, 42, 6), (3, 70, 18), (4, 102, 42)]:
         mini_tree, _ = render_neural_broad_tree(lx0 + dx_off, ly_base, lv, fake_cnt, 260, c["botanical"])
         legend_svg.append(mini_tree)
 
@@ -1025,9 +1029,9 @@ def build_contrib_svg(data, username, theme="dark", tit_mode="sleep", year_label
     <text x="98" y="38" class="hdr-txt" fill="{c['text_hi']}">ACTIVITY.MAP</text>
     <text x="218" y="38" class="hdr-sub" fill="{c['text_muted']}">·  TÍT'S OASIS ISLAND  ·  {escape(tit_status)}</text>
 
-    <!-- Live Yearly Total Badge -->
-    <rect x="854" y="22" width="292" height="24" rx="12" fill="{c['pill']}" fill-opacity="{c['pill_op']}" stroke="{c['border_hi']}" stroke-opacity="{c['border_op']}" stroke-width="0.9"/>
-    <text x="1000" y="37.5" text-anchor="middle" class="hdr-sub" fill="{c['text_mid']}">{data['total']:,} CONTRIBUTIONS · {escape(year_label)}</text>
+    <!-- Live Yearly Total Badge (strictly right-aligned to x=1144) -->
+    <rect x="852" y="22" width="292" height="24" rx="12" fill="{c['pill']}" fill-opacity="{c['pill_op']}" stroke="{c['border_hi']}" stroke-opacity="{c['border_op']}" stroke-width="0.9"/>
+    <text x="998" y="37.5" text-anchor="middle" class="hdr-sub" fill="{c['text_mid']}">{data['total']:,} CONTRIBUTIONS · {escape(year_label)}</text>
 
     <!-- Serene Ocean Basin Surrounding Tít's 3D Oasis Island (y=56..318) -->
     <rect x="12" y="56" width="1156" height="262" fill="url(#cSeaGrad)"/>
@@ -1052,14 +1056,14 @@ def build_contrib_svg(data, username, theme="dark", tit_mode="sleep", year_label
     <!-- Tít (Chubby Plush British Shorthair) — Napping (10:00-18:00) or Roaming/Grooming/Playing (18:00-10:00) -->
     {tit_svg}
 
-    <!-- 2 Gentle Drifting Monochrome Leaves -->
+    <!-- 2 Gentle Drifting Leaves (eased cubic spline 60 FPS) -->
     <ellipse rx="2.2" ry="1.0" fill="{c['leaf']}" opacity="0">
-      <animateMotion path="{leaf_path_1}" dur="7.8s" repeatCount="indefinite" rotate="auto"/>
-      <animate attributeName="opacity" values="0;0.75;0.55;0" keyTimes="0;0.18;0.80;1" dur="7.8s" repeatCount="indefinite"/>
+      <animateMotion path="{leaf_path_1}" dur="8.4s" repeatCount="indefinite" rotate="auto"/>
+      <animate attributeName="opacity" values="0;0.75;0.55;0" keyTimes="0;0.18;0.80;1" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1" dur="8.4s" repeatCount="indefinite"/>
     </ellipse>
     <ellipse rx="1.8" ry="0.9" fill="{c['leaf']}" opacity="0">
-      <animateMotion path="{leaf_path_2}" dur="8.6s" begin="3.8s" repeatCount="indefinite" rotate="auto"/>
-      <animate attributeName="opacity" values="0;0.65;0.48;0" keyTimes="0;0.18;0.80;1" dur="8.6s" begin="3.8s" repeatCount="indefinite"/>
+      <animateMotion path="{leaf_path_2}" dur="9.2s" begin="4.0s" repeatCount="indefinite" rotate="auto"/>
+      <animate attributeName="opacity" values="0;0.65;0.48;0" keyTimes="0;0.18;0.80;1" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1" dur="9.2s" begin="4.0s" repeatCount="indefinite"/>
     </ellipse>
 
     <!-- Bottom Telemetry Divider -->
@@ -1068,10 +1072,10 @@ def build_contrib_svg(data, username, theme="dark", tit_mode="sleep", year_label
     <!-- Real Yearly Telemetry Pills -->
     {"".join(stats_svg)}
 
-    <!-- Synchronized Botanical Neural Legend -->
-    <text x="938" y="356" text-anchor="end" class="leg-txt" fill="{c['text_muted']}">SEED</text>
+    <!-- Synchronized Botanical Legend Card (x=908..1144) -->
     {"".join(legend_svg)}
-    <text x="1090" y="356" class="leg-txt" fill="{c['text_muted']}">GROVE</text>
+    <text x="950" y="354" text-anchor="end" class="leg-txt" fill="{c['text_muted']}">SEED</text>
+    <text x="1086" y="354" class="leg-txt" fill="{c['text_muted']}">GROVE</text>
   </g>
 
   <rect x="12.5" y="12.5" width="1155" height="367" rx="22" fill="none" stroke="url(#cBorder)" stroke-width="1.2"/>
