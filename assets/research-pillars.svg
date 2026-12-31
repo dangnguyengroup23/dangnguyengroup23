@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 164" width="1100" height="164" role="img" aria-label="Four Research Pillars">
+  <defs>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0D1321"/>
+      <stop offset="100%" stop-color="#080C15"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .t { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; font-weight: 650; }
+    .b { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; }
+    .m { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .blink { animation: bl 3.2s ease-in-out infinite; }
+    @keyframes bl { 0%,100% { opacity: 0.45; } 50% { opacity: 1; } }
+  </style>
+
+  <!-- Card 1: Foundation Models -->
+  <g transform="translate(0, 0)">
+    <rect x="0.5" y="0.5" width="262" height="163" rx="12" fill="url(#cardBg)" stroke="#7DD3FC" stroke-opacity="0.26"/>
+    <text x="18" y="28" fill="#7DD3FC" font-size="10.5" class="m">01 · GENERALIST AI</text>
+    <text x="18" y="54" fill="#F8FAFC" font-size="15.5" class="t">Foundation Models</text>
+    <text x="18" y="78" fill="#94A3B8" font-size="12" class="b">Pre-trained generalist architectures,</text>
+    <text x="18" y="96" fill="#94A3B8" font-size="12" class="b">continual adaptation, and transfer</text>
+    <text x="18" y="114" fill="#94A3B8" font-size="12" class="b">across shifting data distributions.</text>
+    <rect x="18" y="134" width="64" height="5" rx="2.5" fill="#7DD3FC" opacity="0.85"/>
+    <rect x="88" y="134" width="44" height="5" rx="2.5" fill="#7DD3FC" opacity="0.45"/>
+    <rect x="138" y="134" width="26" height="5" rx="2.5" fill="#7DD3FC" opacity="0.22" class="blink"/>
+  </g>
+
+  <!-- Card 2: Representation Learning -->
+  <g transform="translate(279, 0)">
+    <rect x="0.5" y="0.5" width="262" height="163" rx="12" fill="url(#cardBg)" stroke="#6EE7B7" stroke-opacity="0.26"/>
+    <text x="18" y="28" fill="#6EE7B7" font-size="10.5" class="m">02 · LATENT GEOMETRY</text>
+    <text x="18" y="54" fill="#F8FAFC" font-size="15.5" class="t">Representation Learning</text>
+    <text x="18" y="78" fill="#94A3B8" font-size="12" class="b">Structured neural latent spaces,</text>
+    <text x="18" y="96" fill="#94A3B8" font-size="12" class="b">disentangled manifolds &amp; spectral</text>
+    <text x="18" y="114" fill="#94A3B8" font-size="12" class="b">properties of deep features.</text>
+    <circle cx="24" cy="138" r="3" fill="#6EE7B7"/>
+    <circle cx="42" cy="132" r="2.5" fill="#6EE7B7" opacity="0.7"/>
+    <circle cx="56" cy="141" r="2.5" fill="#6EE7B7" opacity="0.5"/>
+    <line x1="24" y1="138" x2="42" y2="132" stroke="#6EE7B7" stroke-opacity="0.55" stroke-width="1.2"/>
+    <line x1="42" y1="132" x2="56" y2="141" stroke="#6EE7B7" stroke-opacity="0.45" stroke-width="1.2"/>
+    <text x="70" y="142" fill="#6EE7B7" font-size="10" class="m" opacity="0.85">z ∈ 𝓜 ⊂ ℝᵈ</text>
+  </g>
+
+  <!-- Card 3: Efficiency -->
+  <g transform="translate(558, 0)">
+    <rect x="0.5" y="0.5" width="262" height="163" rx="12" fill="url(#cardBg)" stroke="#C4B5FD" stroke-opacity="0.26"/>
+    <text x="18" y="28" fill="#C4B5FD" font-size="10.5" class="m">03 · SCALABLE SYSTEMS</text>
+    <text x="18" y="54" fill="#F8FAFC" font-size="15.5" class="t">Model Efficiency</text>
+    <text x="18" y="78" fill="#94A3B8" font-size="12" class="b">Parameter- &amp; compute-efficient</text>
+    <text x="18" y="96" fill="#94A3B8" font-size="12" class="b">learning, adaptive computation,</text>
+    <text x="18" y="114" fill="#94A3B8" font-size="12" class="b">compression &amp; scalable inference.</text>
+    <text x="18" y="142" fill="#C4B5FD" font-size="10" class="m" opacity="0.9">Memory · Compute · Scaling</text>
+  </g>
+
+  <!-- Card 4: Time-Series Analysis -->
+  <g transform="translate(837, 0)">
+    <rect x="0.5" y="0.5" width="262" height="163" rx="12" fill="url(#cardBg)" stroke="#FCD34D" stroke-opacity="0.26"/>
+    <text x="18" y="28" fill="#FCD34D" font-size="10.5" class="m">04 · SEQUENTIAL DYNAMICS</text>
+    <text x="18" y="54" fill="#F8FAFC" font-size="15.5" class="t">Time-Series Analysis</text>
+    <text x="18" y="78" fill="#94A3B8" font-size="12" class="b">Multi-scale sequential modeling,</text>
+    <text x="18" y="96" fill="#94A3B8" font-size="12" class="b">forecasting &amp; non-stationary</text>
+    <text x="18" y="114" fill="#94A3B8" font-size="12" class="b">real-world temporal dynamics.</text>
+    <path d="M 18 140 Q 32 126, 46 140 T 74 140 T 102 138 T 130 140" fill="none" stroke="#FCD34D" stroke-width="1.6" class="blink"/>
+    <text x="142" y="143" fill="#FCD34D" font-size="10" class="m" opacity="0.85">x(t) → ŷ(t+τ)</text>
+  </g>
+</svg>
