@@ -11,6 +11,54 @@
       <stop offset="100%" stop-color="#050507" stop-opacity="0"/>
     </radialGradient>
 
+    <linearGradient id="skyDepthGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#04050A"/>
+      <stop offset="68%" stop-color="#090C14"/>
+      <stop offset="100%" stop-color="#121622"/>
+    </linearGradient>
+
+    <radialGradient id="canopyVolGrad" cx="46%" cy="38%" r="54%">
+      <stop offset="0%" stop-color="#58A86C" stop-opacity="0.22"/>
+      <stop offset="58%" stop-color="#224C36" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#06080D" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="moundTopGrad" cx="50%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#252934"/>
+      <stop offset="56%" stop-color="#161922"/>
+      <stop offset="100%" stop-color="#0D0F16"/>
+    </radialGradient>
+
+    <linearGradient id="moundRimGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0C0E14"/>
+      <stop offset="50%" stop-color="#1E222E"/>
+      <stop offset="100%" stop-color="#0A0C11"/>
+    </linearGradient>
+
+    <radialGradient id="seedBounceGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F5D47A" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#F5D47A" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- True 3D Volumetric Gradients for Plush Chubby Tít -->
+    <radialGradient id="tit3dBody" cx="35%" cy="28%" r="68%">
+      <stop offset="0%" stop-color="#ECECF4"/>
+      <stop offset="48%" stop-color="#A6A9B8"/>
+      <stop offset="100%" stop-color="#4A4D5C"/>
+    </radialGradient>
+
+    <radialGradient id="tit3dHead" cx="36%" cy="28%" r="66%">
+      <stop offset="0%" stop-color="#F2F2F8"/>
+      <stop offset="52%" stop-color="#B0B3C2"/>
+      <stop offset="100%" stop-color="#535666"/>
+    </radialGradient>
+
+    <radialGradient id="tit3dBelly" cx="42%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#DCDEE6"/>
+      <stop offset="100%" stop-color="#8C90A0"/>
+    </radialGradient>
+
     <!-- Selective Botanical Gradients: Mostly Lush Green Canopy + Warm Cedar Wood Bark -->
     <linearGradient id="canopyLeafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#78B87E"/>
@@ -75,6 +123,7 @@
     .card-title { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; font-weight: 600; }
     .future-title { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13.5px; font-weight: 700; letter-spacing: 0.03em; }
     .future-tag { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 9.8px; letter-spacing: 0.10em; }
+    .cat-lbl { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 7.2px; font-weight: 700; letter-spacing: 0.10em; }
   </style>
 
   <g clip-path="url(#outerClip)">
@@ -90,10 +139,9 @@
     <circle cx="74" cy="35" r="5" fill="#5E9475" fill-opacity="0.85"/>
     <text x="100" y="39" class="chrome-txt" fill="#D4D4D8">ash@research:~</text>
 
-    <text x="516" y="39" class="nav-txt" fill="#FAFAFA">PROFILE</text>
-    <line x1="516" y1="56.5" x2="572" y2="56.5" stroke="#FAFAFA" stroke-opacity="0.72" stroke-width="1.5"/>
-    <text x="598" y="39" class="nav-txt" fill="#71717A">RESEARCH</text>
-    <text x="688" y="39" class="nav-txt" fill="#71717A">ACTIVITY</text>
+    <text x="536" y="39" class="nav-txt" fill="#FAFAFA">PROFILE</text>
+    <line x1="536" y1="56.5" x2="592" y2="56.5" stroke="#FAFAFA" stroke-opacity="0.72" stroke-width="1.5"/>
+    <text x="622" y="39" class="nav-txt" fill="#71717A">RESEARCH</text>
 
     <rect x="1044" y="23" width="102" height="24" rx="12" fill="#15171F" fill-opacity="0.80" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="0.9"/>
     <circle cx="1060" cy="35" r="3" fill="#FAFAFA">
@@ -110,16 +158,20 @@
     </g>
 
     <text x="52" y="102" class="sec-hdr" fill="#FAFAFA">VISUAL.MAP</text>
-    <text x="448" y="102" text-anchor="end" class="sec-hdr" fill="#71717A">ANCIENT.TREE</text>
+    <text x="448" y="102" text-anchor="end" class="sec-hdr" fill="#71717A">3D.DIORAMA · TÍT</text>
     <line x1="48" y1="114" x2="452" y2="114" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1"/>
 
-    <!-- Monumental Tall 3D Viewport (408 x 440) -->
+    <!-- Monumental Tall 3D Viewport (408 x 440) with 3D Recessed Top Rim -->
     <rect x="46" y="124" width="408" height="440" rx="12" fill="#07080B" fill-opacity="0.86" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="1"/>
 
     <g clip-path="url(#viewportClip)">
-      <!-- Subtle Monochrome Studio Aura & Starry Night Sky -->
-      <rect x="46" y="124" width="408" height="440" fill="url(#studioAura)"/>
+      <!-- 3D Sky Depth Gradient + Volumetric Canopy Backlight + Starry Night Sky -->
+      <rect x="46" y="124" width="408" height="440" fill="url(#skyDepthGrad)"/>
+      <ellipse cx="250" cy="252" rx="158" ry="126" fill="url(#canopyVolGrad)"/>
       <g><path d="M 80 150 A 10 10 0 1 0 92 162 A 8 8 0 1 1 80 150 Z" fill="#F6E7BE" fill-opacity="0.78"/><circle cx="68" cy="146" r="1.3" fill="#F6D98B" fill-opacity="0.58"/><circle cx="92" cy="178" r="0.9" fill="#FAFAFA" fill-opacity="0.58"/><path d="M 118 139.1 L 118.7 141.3 L 120.9 142 L 118.7 142.7 L 118 144.9 L 117.3 142.7 L 115.1 142 L 117.3 141.3 Z" fill="#FAFAFA" fill-opacity="0.82"><animate attributeName="fill-opacity" values="0.82;0.25;0.82" dur="5.8s" repeatCount="indefinite"/></path><circle cx="144" cy="158" r="0.85" fill="#FAFAFA" fill-opacity="0.58"/><circle cx="172" cy="138" r="1.2" fill="#FAFAFA" fill-opacity="0.58"/><circle cx="206" cy="134" r="0.9" fill="#F6D98B" fill-opacity="0.58"/><circle cx="294" cy="136" r="1.0" fill="#FAFAFA" fill-opacity="0.58"/><path d="M 328 140.6 L 328.8 143.2 L 331.4 144 L 328.8 144.8 L 328 147.4 L 327.2 144.8 L 324.6 144 L 327.2 143.2 Z" fill="#FAFAFA" fill-opacity="0.82"><animate attributeName="fill-opacity" values="0.82;0.25;0.82" dur="4.7s" repeatCount="indefinite"/></path><circle cx="360" cy="138" r="0.9" fill="#FAFAFA" fill-opacity="0.58"/><circle cx="392" cy="152" r="1.4" fill="#FAFAFA" fill-opacity="0.58"/><circle cx="424" cy="144" r="1.0" fill="#F6D98B" fill-opacity="0.58"/><path d="M 434 174.9 L 434.7 177.3 L 437.1 178 L 434.7 178.7 L 434 181.1 L 433.3 178.7 L 430.9 178 L 433.3 177.3 Z" fill="#FAFAFA" fill-opacity="0.82"><animate attributeName="fill-opacity" values="0.82;0.25;0.82" dur="5.8s" repeatCount="indefinite"/></path><circle cx="414" cy="206" r="0.9" fill="#FAFAFA" fill-opacity="0.58"/><circle cx="436" cy="236" r="1.1" fill="#FAFAFA" fill-opacity="0.58"/><circle cx="422" cy="274" r="0.85" fill="#FAFAFA" fill-opacity="0.58"/><circle cx="438" cy="314" r="1.0" fill="#F6D98B" fill-opacity="0.58"/><circle cx="418" cy="348" r="0.9" fill="#FAFAFA" fill-opacity="0.58"/><circle cx="64" cy="198" r="1.0" fill="#FAFAFA" fill-opacity="0.58"/><path d="M 76 230.9 L 76.7 233.3 L 79.1 234 L 76.7 234.7 L 76 237.1 L 75.3 234.7 L 72.9 234 L 75.3 233.3 Z" fill="#FAFAFA" fill-opacity="0.82"><animate attributeName="fill-opacity" values="0.82;0.25;0.82" dur="3.6s" repeatCount="indefinite"/></path><circle cx="60" cy="276" r="0.9" fill="#FAFAFA" fill-opacity="0.58"/><circle cx="82" cy="312" r="1.1" fill="#F6D98B" fill-opacity="0.58"/><circle cx="66" cy="352" r="0.85" fill="#FAFAFA" fill-opacity="0.58"/><circle cx="102" cy="346" r="0.9" fill="#FAFAFA" fill-opacity="0.58"/><circle cx="132" cy="336" r="0.8" fill="#FAFAFA" fill-opacity="0.58"/><circle cx="368" cy="336" r="0.85" fill="#FAFAFA" fill-opacity="0.58"/><circle cx="394" cy="324" r="1.1" fill="#F6D98B" fill-opacity="0.58"/><circle cx="346" cy="166" r="0.85" fill="#FAFAFA" fill-opacity="0.58"/><circle cx="156" cy="182" r="0.8" fill="#FAFAFA" fill-opacity="0.58"/><circle cx="402" cy="180" r="0.9" fill="#FAFAFA" fill-opacity="0.58"/><circle cx="78" cy="162" r="0.75" fill="#FAFAFA" fill-opacity="0.58"/><circle cx="432" cy="204" r="0.8" fill="#F6D98B" fill-opacity="0.58"/><circle cx="108" cy="306" r="0.8" fill="#FAFAFA" fill-opacity="0.58"/><circle cx="386" cy="294" r="0.85" fill="#FAFAFA" fill-opacity="0.58"/><circle cx="318" cy="132" r="0.8" fill="#FAFAFA" fill-opacity="0.58"/><circle cx="232" cy="130" r="0.9" fill="#FAFAFA" fill-opacity="0.58"/><circle cx="272" cy="130" r="0.8" fill="#F6D98B" fill-opacity="0.58"/></g>
+
+      <!-- 3D Perspective Floor Grid into Horizon -->
+      <line x1="48" y1="506" x2="452" y2="506" stroke="#FFFFFF" stroke-opacity="0.041" stroke-width="0.75"/><line x1="48" y1="519" x2="452" y2="519" stroke="#FFFFFF" stroke-opacity="0.065" stroke-width="0.75"/><line x1="48" y1="533" x2="452" y2="533" stroke="#FFFFFF" stroke-opacity="0.089" stroke-width="0.75"/><line x1="48" y1="547" x2="452" y2="547" stroke="#FFFFFF" stroke-opacity="0.108" stroke-width="0.75"/><line x1="48" y1="559" x2="452" y2="559" stroke="#FFFFFF" stroke-opacity="0.120" stroke-width="0.75"/><line x1="144.2" y1="506" x2="-2.0" y2="564" stroke="#FFFFFF" stroke-opacity="0.086" stroke-width="0.75"/><line x1="161.8" y1="506" x2="40.0" y2="564" stroke="#FFFFFF" stroke-opacity="0.086" stroke-width="0.75"/><line x1="179.4" y1="506" x2="82.0" y2="564" stroke="#FFFFFF" stroke-opacity="0.086" stroke-width="0.75"/><line x1="197.1" y1="506" x2="124.0" y2="564" stroke="#FFFFFF" stroke-opacity="0.086" stroke-width="0.75"/><line x1="214.7" y1="506" x2="166.0" y2="564" stroke="#FFFFFF" stroke-opacity="0.086" stroke-width="0.75"/><line x1="232.4" y1="506" x2="208.0" y2="564" stroke="#FFFFFF" stroke-opacity="0.086" stroke-width="0.75"/><line x1="250.0" y1="506" x2="250.0" y2="564" stroke="#FFFFFF" stroke-opacity="0.086" stroke-width="0.75"/><line x1="267.6" y1="506" x2="292.0" y2="564" stroke="#FFFFFF" stroke-opacity="0.086" stroke-width="0.75"/><line x1="285.3" y1="506" x2="334.0" y2="564" stroke="#FFFFFF" stroke-opacity="0.086" stroke-width="0.75"/><line x1="302.9" y1="506" x2="376.0" y2="564" stroke="#FFFFFF" stroke-opacity="0.086" stroke-width="0.75"/><line x1="320.6" y1="506" x2="418.0" y2="564" stroke="#FFFFFF" stroke-opacity="0.086" stroke-width="0.75"/><line x1="338.2" y1="506" x2="460.0" y2="564" stroke="#FFFFFF" stroke-opacity="0.086" stroke-width="0.75"/><line x1="355.8" y1="506" x2="502.0" y2="564" stroke="#FFFFFF" stroke-opacity="0.086" stroke-width="0.75"/>
 
       <!-- Small Distant House on the Far Horizon -->
       
@@ -156,14 +208,26 @@
       </g>
     </g>
 
-      <!-- 3D Perspective Floor Grid -->
-      <line x1="48" y1="506" x2="452" y2="506" stroke="#FFFFFF" stroke-opacity="0.041" stroke-width="0.75"/><line x1="48" y1="519" x2="452" y2="519" stroke="#FFFFFF" stroke-opacity="0.065" stroke-width="0.75"/><line x1="48" y1="533" x2="452" y2="533" stroke="#FFFFFF" stroke-opacity="0.089" stroke-width="0.75"/><line x1="48" y1="547" x2="452" y2="547" stroke="#FFFFFF" stroke-opacity="0.108" stroke-width="0.75"/><line x1="48" y1="559" x2="452" y2="559" stroke="#FFFFFF" stroke-opacity="0.120" stroke-width="0.75"/><line x1="144.2" y1="506" x2="-2.0" y2="564" stroke="#FFFFFF" stroke-opacity="0.086" stroke-width="0.75"/><line x1="161.8" y1="506" x2="40.0" y2="564" stroke="#FFFFFF" stroke-opacity="0.086" stroke-width="0.75"/><line x1="179.4" y1="506" x2="82.0" y2="564" stroke="#FFFFFF" stroke-opacity="0.086" stroke-width="0.75"/><line x1="197.1" y1="506" x2="124.0" y2="564" stroke="#FFFFFF" stroke-opacity="0.086" stroke-width="0.75"/><line x1="214.7" y1="506" x2="166.0" y2="564" stroke="#FFFFFF" stroke-opacity="0.086" stroke-width="0.75"/><line x1="232.4" y1="506" x2="208.0" y2="564" stroke="#FFFFFF" stroke-opacity="0.086" stroke-width="0.75"/><line x1="250.0" y1="506" x2="250.0" y2="564" stroke="#FFFFFF" stroke-opacity="0.086" stroke-width="0.75"/><line x1="267.6" y1="506" x2="292.0" y2="564" stroke="#FFFFFF" stroke-opacity="0.086" stroke-width="0.75"/><line x1="285.3" y1="506" x2="334.0" y2="564" stroke="#FFFFFF" stroke-opacity="0.086" stroke-width="0.75"/><line x1="302.9" y1="506" x2="376.0" y2="564" stroke="#FFFFFF" stroke-opacity="0.086" stroke-width="0.75"/><line x1="320.6" y1="506" x2="418.0" y2="564" stroke="#FFFFFF" stroke-opacity="0.086" stroke-width="0.75"/><line x1="338.2" y1="506" x2="460.0" y2="564" stroke="#FFFFFF" stroke-opacity="0.086" stroke-width="0.75"/><line x1="355.8" y1="506" x2="502.0" y2="564" stroke="#FFFFFF" stroke-opacity="0.086" stroke-width="0.75"/>
+      <!-- Sculpted 3D Floating Earth Diorama Mound -->
+      
+    <g>
+      <!-- Far atmospheric mountain depth plane -->
+      <path d="M 46 506 Q 112 478 188 496 Q 272 476 356 494 Q 412 482 454 506 Z" fill="#10131C" fill-opacity="0.65"/>
+      <!-- Soft 3D diorama floating shadow under the earth mound -->
+      <ellipse cx="250" cy="552" rx="166" ry="18" fill="#000000" fill-opacity="0.62"/>
+      <!-- 3D Beveled Soil/Stone Underside Rim of the Diorama Mound -->
+      <path d="M 86 534 C 86 550, 158 560, 250 560 C 342 560, 414 550, 414 534 L 414 526 C 414 542, 342 552, 250 552 C 158 552, 86 542, 86 526 Z" fill="url(#moundRimGrad)"/>
+      <!-- 3D Curved Top Earth Surface lit warmly near the tree roots -->
+      <ellipse cx="250" cy="528" rx="164" ry="23" fill="url(#moundTopGrad)" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="0.8"/>
+      <!-- Inner 3D warm ambient light bounce from glowing seed & laptop -->
+      <ellipse cx="250" cy="528" rx="92" ry="13" fill="url(#seedBounceGrad)"/>
+    </g>
 
-      <!-- Concentric Monochrome Ground Rings Around Seed -->
-      <ellipse cx="250" cy="526" rx="64" ry="13" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="0.9"/>
-      <ellipse cx="250" cy="526" rx="112" ry="22" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="0.8" stroke-dasharray="3 5"/>
+      <!-- Concentric 3D Ground Rings Around Seed -->
+      <ellipse cx="250" cy="528" rx="64" ry="12" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="0.9"/>
+      <ellipse cx="250" cy="528" rx="112" ry="19" fill="none" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.8" stroke-dasharray="3 5"/>
 
-      <!-- Bed of Fallen Green & Golden-Yellow Leaves on the Ground -->
+      <!-- Bed of Fallen Green & Golden-Yellow Leaves on the 3D Mound -->
       <g><ellipse cx="114" cy="524" rx="4.5" ry="1.9" transform="rotate(-14 114 524)" fill="#F5D47A" fill-opacity="0.72"/><ellipse cx="132" cy="534" rx="3.8" ry="1.6" transform="rotate(18 132 534)" fill="#D9A441" fill-opacity="0.72"/><ellipse cx="148" cy="520" rx="4.2" ry="1.8" transform="rotate(-8 148 520)" fill="#6EB87A" fill-opacity="0.72"/><ellipse cx="166" cy="540" rx="4.8" ry="2.0" transform="rotate(12 166 540)" fill="#3D7E58" fill-opacity="0.72"/><ellipse cx="184" cy="528" rx="3.6" ry="1.5" transform="rotate(-22 184 528)" fill="#E8BE5E" fill-opacity="0.72"/><ellipse cx="198" cy="544" rx="4.4" ry="1.8" transform="rotate(6 198 544)" fill="#F5D47A" fill-opacity="0.72"/><ellipse cx="216" cy="534" rx="4.0" ry="1.7" transform="rotate(-16 216 534)" fill="#D9A441" fill-opacity="0.72"/><ellipse cx="232" cy="548" rx="4.6" ry="1.9" transform="rotate(10 232 548)" fill="#6EB87A" fill-opacity="0.72"/><ellipse cx="254" cy="544" rx="4.2" ry="1.8" transform="rotate(-6 254 544)" fill="#3D7E58" fill-opacity="0.72"/><ellipse cx="274" cy="536" rx="4.5" ry="1.9" transform="rotate(14 274 536)" fill="#E8BE5E" fill-opacity="0.72"/><ellipse cx="290" cy="548" rx="3.9" ry="1.6" transform="rotate(-18 290 548)" fill="#F5D47A" fill-opacity="0.72"/><ellipse cx="308" cy="534" rx="4.4" ry="1.8" transform="rotate(8 308 534)" fill="#D9A441" fill-opacity="0.72"/><ellipse cx="324" cy="546" rx="4.1" ry="1.7" transform="rotate(-12 324 546)" fill="#6EB87A" fill-opacity="0.72"/><ellipse cx="344" cy="548" rx="4.6" ry="1.9" transform="rotate(16 344 548)" fill="#3D7E58" fill-opacity="0.72"/><ellipse cx="366" cy="542" rx="4.0" ry="1.7" transform="rotate(-10 366 542)" fill="#E8BE5E" fill-opacity="0.72"/><ellipse cx="386" cy="534" rx="4.4" ry="1.8" transform="rotate(20 386 534)" fill="#F5D47A" fill-opacity="0.72"/><ellipse cx="402" cy="544" rx="3.6" ry="1.5" transform="rotate(-14 402 544)" fill="#D9A441" fill-opacity="0.72"/><ellipse cx="102" cy="538" rx="3.5" ry="1.5" transform="rotate(12 102 538)" fill="#6EB87A" fill-opacity="0.72"/><ellipse cx="174" cy="516" rx="3.4" ry="1.4" transform="rotate(-10 174 516)" fill="#3D7E58" fill-opacity="0.72"/><ellipse cx="318" cy="520" rx="3.6" ry="1.5" transform="rotate(14 318 520)" fill="#E8BE5E" fill-opacity="0.72"/><ellipse cx="242" cy="532" rx="3.5" ry="1.5" transform="rotate(-8 242 532)" fill="#F5D47A" fill-opacity="0.72"/><ellipse cx="282" cy="522" rx="3.4" ry="1.4" transform="rotate(18 282 522)" fill="#D9A441" fill-opacity="0.72"/><ellipse cx="124" cy="546" rx="4.0" ry="1.7" transform="rotate(-18 124 546)" fill="#6EB87A" fill-opacity="0.72"/><ellipse cx="394" cy="524" rx="3.5" ry="1.5" transform="rotate(8 394 524)" fill="#3D7E58" fill-opacity="0.72"/></g>
 
       <!-- Monumental 3D Ancient Tree (Lush Green Canopy + Interspersed Golden Leaves + Warm Brown Trunk!) -->
@@ -174,6 +238,99 @@
       <g><path d="M 250.0 520.0 Q 223.0 513.0 216.0 514.0" fill="none" stroke="#CCA072" stroke-opacity="0.72" stroke-width="1.3" stroke-linecap="round"/><path d="M 216.0 514.0 Q 185.0 516.0 174.0 522.0" fill="none" stroke="#CCA072" stroke-opacity="0.56" stroke-width="0.9" stroke-linecap="round"/><path d="M 250.0 520.0 Q 277.0 513.0 284.0 514.0" fill="none" stroke="#CCA072" stroke-opacity="0.72" stroke-width="1.3" stroke-linecap="round"/><path d="M 284.0 514.0 Q 314.0 516.0 324.0 522.0" fill="none" stroke="#CCA072" stroke-opacity="0.56" stroke-width="0.9" stroke-linecap="round"/><path d="M 250.0 520.0 Q 243.5 492.0 245.0 464.0" fill="none" stroke="#CCA072" stroke-opacity="0.88" stroke-width="2.1" stroke-linecap="round"/><path d="M 245.0 464.0 Q 244.5 436.0 246.0 408.0" fill="none" stroke="#CCA072" stroke-opacity="0.86" stroke-width="1.9" stroke-linecap="round"/><path d="M 246.0 408.0 Q 250.0 380.0 250.0 352.0" fill="none" stroke="#CCA072" stroke-opacity="0.84" stroke-width="1.75" stroke-linecap="round"/><path d="M 250.0 352.0 Q 209.0 321.0 196.0 310.0" fill="none" stroke="#89C48E" stroke-opacity="0.8" stroke-width="1.5" stroke-linecap="round"/><path d="M 250.0 352.0 Q 250.0 319.0 250.0 294.0" fill="none" stroke="#89C48E" stroke-opacity="0.8" stroke-width="1.5" stroke-linecap="round"/><path d="M 250.0 352.0 Q 291.0 321.0 304.0 310.0" fill="none" stroke="#89C48E" stroke-opacity="0.8" stroke-width="1.5" stroke-linecap="round"/><path d="M 196.0 310.0 Q 158.0 295.0 148.0 292.0" fill="none" stroke="#89C48E" stroke-opacity="0.76" stroke-width="1.2" stroke-linecap="round"/><path d="M 196.0 310.0 Q 185.0 267.0 186.0 248.0" fill="none" stroke="#89C48E" stroke-opacity="0.78" stroke-width="1.2" stroke-linecap="round"/><path d="M 250.0 294.0 Q 226.0 254.0 222.0 234.0" fill="none" stroke="#89C48E" stroke-opacity="0.78" stroke-width="1.2" stroke-linecap="round"/><path d="M 250.0 294.0 Q 274.0 254.0 278.0 234.0" fill="none" stroke="#89C48E" stroke-opacity="0.78" stroke-width="1.2" stroke-linecap="round"/><path d="M 304.0 310.0 Q 315.0 267.0 314.0 248.0" fill="none" stroke="#89C48E" stroke-opacity="0.78" stroke-width="1.2" stroke-linecap="round"/><path d="M 304.0 310.0 Q 342.0 295.0 352.0 292.0" fill="none" stroke="#89C48E" stroke-opacity="0.76" stroke-width="1.2" stroke-linecap="round"/><path d="M 148.0 292.0 Q 122.0 278.0 116.0 276.0" fill="none" stroke="#89C48E" stroke-opacity="0.72" stroke-width="0.88" stroke-linecap="round"/><path d="M 148.0 292.0 Q 139.0 253.0 138.0 238.0" fill="none" stroke="#89C48E" stroke-opacity="0.72" stroke-width="0.88" stroke-linecap="round"/><path d="M 186.0 248.0 Q 169.0 218.0 164.0 208.0" fill="none" stroke="#89C48E" stroke-opacity="0.75" stroke-width="0.92" stroke-linecap="round"/><path d="M 186.0 248.0 Q 192.0 205.0 194.0 186.0" fill="none" stroke="#89C48E" stroke-opacity="0.75" stroke-width="0.92" stroke-linecap="round"/><path d="M 222.0 234.0 Q 219.0 191.0 222.0 172.0" fill="none" stroke="#89C48E" stroke-opacity="0.76" stroke-width="0.95" stroke-linecap="round"/><path d="M 250.0 294.0 Q 250.0 212.0 250.0 162.0" fill="none" stroke="#89C48E" stroke-opacity="0.82" stroke-width="1.02" stroke-linecap="round"/><path d="M 278.0 234.0 Q 281.0 191.0 278.0 172.0" fill="none" stroke="#89C48E" stroke-opacity="0.76" stroke-width="0.95" stroke-linecap="round"/><path d="M 314.0 248.0 Q 308.0 205.0 306.0 186.0" fill="none" stroke="#89C48E" stroke-opacity="0.75" stroke-width="0.92" stroke-linecap="round"/><path d="M 314.0 248.0 Q 331.0 218.0 336.0 208.0" fill="none" stroke="#89C48E" stroke-opacity="0.75" stroke-width="0.92" stroke-linecap="round"/><path d="M 352.0 292.0 Q 361.0 253.0 362.0 238.0" fill="none" stroke="#89C48E" stroke-opacity="0.72" stroke-width="0.88" stroke-linecap="round"/><path d="M 352.0 292.0 Q 378.0 278.0 384.0 276.0" fill="none" stroke="#89C48E" stroke-opacity="0.72" stroke-width="0.88" stroke-linecap="round"/></g>
       <g><circle r="2.5" fill="#F6D98B" opacity="0"><animateMotion path="M 250.0 520.0 Q 243.5 492.0 245.0 464.0 Q 244.5 436.0 246.0 408.0 Q 250.0 380.0 250.0 352.0 Q 209.0 321.0 196.0 310.0 Q 158.0 295.0 148.0 292.0 Q 122.0 278.0 116.0 276.0" dur="5.40s" begin="0.00s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.96;0.96;0" keyTimes="0;0.10;0.88;1" dur="5.40s" begin="0.00s" repeatCount="indefinite"/></circle><circle r="2.5" fill="#F6D98B" opacity="0"><animateMotion path="M 250.0 520.0 Q 243.5 492.0 245.0 464.0 Q 244.5 436.0 246.0 408.0 Q 250.0 380.0 250.0 352.0 Q 209.0 321.0 196.0 310.0 Q 185.0 267.0 186.0 248.0 Q 169.0 218.0 164.0 208.0" dur="5.00s" begin="0.80s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.96;0.96;0" keyTimes="0;0.10;0.88;1" dur="5.00s" begin="0.80s" repeatCount="indefinite"/></circle><circle r="2.5" fill="#F6D98B" opacity="0"><animateMotion path="M 250.0 520.0 Q 243.5 492.0 245.0 464.0 Q 244.5 436.0 246.0 408.0 Q 250.0 380.0 250.0 352.0 Q 250.0 319.0 250.0 294.0 Q 226.0 254.0 222.0 234.0 Q 219.0 191.0 222.0 172.0" dur="4.80s" begin="1.60s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.96;0.96;0" keyTimes="0;0.10;0.88;1" dur="4.80s" begin="1.60s" repeatCount="indefinite"/></circle><circle r="2.5" fill="#F6D98B" opacity="0"><animateMotion path="M 250.0 520.0 Q 243.5 492.0 245.0 464.0 Q 244.5 436.0 246.0 408.0 Q 250.0 380.0 250.0 352.0 Q 250.0 319.0 250.0 294.0 Q 250.0 212.0 250.0 162.0" dur="4.40s" begin="2.40s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.96;0.96;0" keyTimes="0;0.10;0.88;1" dur="4.40s" begin="2.40s" repeatCount="indefinite"/></circle><circle r="2.5" fill="#F6D98B" opacity="0"><animateMotion path="M 250.0 520.0 Q 243.5 492.0 245.0 464.0 Q 244.5 436.0 246.0 408.0 Q 250.0 380.0 250.0 352.0 Q 250.0 319.0 250.0 294.0 Q 274.0 254.0 278.0 234.0 Q 281.0 191.0 278.0 172.0" dur="4.80s" begin="3.20s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.96;0.96;0" keyTimes="0;0.10;0.88;1" dur="4.80s" begin="3.20s" repeatCount="indefinite"/></circle><circle r="2.5" fill="#F6D98B" opacity="0"><animateMotion path="M 250.0 520.0 Q 243.5 492.0 245.0 464.0 Q 244.5 436.0 246.0 408.0 Q 250.0 380.0 250.0 352.0 Q 291.0 321.0 304.0 310.0 Q 315.0 267.0 314.0 248.0 Q 331.0 218.0 336.0 208.0" dur="5.00s" begin="4.00s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.96;0.96;0" keyTimes="0;0.10;0.88;1" dur="5.00s" begin="4.00s" repeatCount="indefinite"/></circle><circle r="2.5" fill="#F6D98B" opacity="0"><animateMotion path="M 250.0 520.0 Q 243.5 492.0 245.0 464.0 Q 244.5 436.0 246.0 408.0 Q 250.0 380.0 250.0 352.0 Q 291.0 321.0 304.0 310.0 Q 342.0 295.0 352.0 292.0 Q 378.0 278.0 384.0 276.0" dur="5.40s" begin="4.80s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.96;0.96;0" keyTimes="0;0.10;0.88;1" dur="5.40s" begin="4.80s" repeatCount="indefinite"/></circle></g>
       <g><g><circle cx="250.0" cy="520.0" r="14" fill="#CCA072" fill-opacity="0.16"><animate attributeName="r" values="10;16;10" dur="4.2s" repeatCount="indefinite"/><animate attributeName="fill-opacity" values="0.22;0.06;0.22" dur="4.2s" repeatCount="indefinite"/></circle><circle cx="250.0" cy="520.0" r="8" fill="none" stroke="#CCA072" stroke-opacity="0.70" stroke-width="1.2"/><circle cx="250.0" cy="520.0" r="4.2" fill="#CCA072"/></g><g><circle cx="216.0" cy="514.0" r="2.2" fill="#090A0D" stroke="#CCA072" stroke-width="1.15"/></g><g><circle cx="174.0" cy="522.0" r="1.8" fill="#090A0D" stroke="#CCA072" stroke-width="1.15"/></g><g><circle cx="284.0" cy="514.0" r="2.2" fill="#090A0D" stroke="#CCA072" stroke-width="1.15"/></g><g><circle cx="324.0" cy="522.0" r="1.8" fill="#090A0D" stroke="#CCA072" stroke-width="1.15"/></g><g><circle cx="245.0" cy="464.0" r="5.7" fill="#CCA072" fill-opacity="0.12"/><circle cx="245.0" cy="464.0" r="2.6" fill="#090A0D" stroke="#CCA072" stroke-width="1.55"/><circle cx="245.0" cy="464.0" r="1.1" fill="#CCA072"/></g><g><circle cx="246.0" cy="408.0" r="5.9" fill="#CCA072" fill-opacity="0.12"/><circle cx="246.0" cy="408.0" r="2.7" fill="#090A0D" stroke="#CCA072" stroke-width="1.55"/><circle cx="246.0" cy="408.0" r="1.2" fill="#CCA072"/></g><g><circle cx="250.0" cy="352.0" r="7.0" fill="#CCA072" fill-opacity="0.12"/><circle cx="250.0" cy="352.0" r="3.2" fill="#090A0D" stroke="#CCA072" stroke-width="1.55"/><circle cx="250.0" cy="352.0" r="1.4" fill="#CCA072"/></g><g><circle cx="196.0" cy="310.0" r="5.9" fill="#89C48E" fill-opacity="0.12"/><circle cx="196.0" cy="310.0" r="2.7" fill="#090A0D" stroke="#89C48E" stroke-width="1.55"/><circle cx="196.0" cy="310.0" r="1.2" fill="#F6D98B"/></g><g><circle cx="250.0" cy="294.0" r="5.9" fill="#89C48E" fill-opacity="0.12"/><circle cx="250.0" cy="294.0" r="2.7" fill="#090A0D" stroke="#89C48E" stroke-width="1.55"/><circle cx="250.0" cy="294.0" r="1.2" fill="#F6D98B"/></g><g><circle cx="304.0" cy="310.0" r="5.9" fill="#89C48E" fill-opacity="0.12"/><circle cx="304.0" cy="310.0" r="2.7" fill="#090A0D" stroke="#89C48E" stroke-width="1.55"/><circle cx="304.0" cy="310.0" r="1.2" fill="#F6D98B"/></g><g><circle cx="148.0" cy="292.0" r="2.3" fill="#090A0D" stroke="#89C48E" stroke-width="1.15"/></g><g><circle cx="186.0" cy="248.0" r="5.3" fill="#89C48E" fill-opacity="0.12"/><circle cx="186.0" cy="248.0" r="2.4" fill="#090A0D" stroke="#89C48E" stroke-width="1.55"/><circle cx="186.0" cy="248.0" r="1.1" fill="#F6D98B"/></g><g><circle cx="222.0" cy="234.0" r="5.3" fill="#89C48E" fill-opacity="0.12"/><circle cx="222.0" cy="234.0" r="2.4" fill="#090A0D" stroke="#89C48E" stroke-width="1.55"/><circle cx="222.0" cy="234.0" r="1.1" fill="#F6D98B"/></g><g><circle cx="278.0" cy="234.0" r="5.3" fill="#89C48E" fill-opacity="0.12"/><circle cx="278.0" cy="234.0" r="2.4" fill="#090A0D" stroke="#89C48E" stroke-width="1.55"/><circle cx="278.0" cy="234.0" r="1.1" fill="#F6D98B"/></g><g><circle cx="314.0" cy="248.0" r="5.3" fill="#89C48E" fill-opacity="0.12"/><circle cx="314.0" cy="248.0" r="2.4" fill="#090A0D" stroke="#89C48E" stroke-width="1.55"/><circle cx="314.0" cy="248.0" r="1.1" fill="#F6D98B"/></g><g><circle cx="352.0" cy="292.0" r="2.3" fill="#090A0D" stroke="#89C48E" stroke-width="1.15"/></g><g><circle cx="116.0" cy="276.0" r="6.0" fill="#D8A648" fill-opacity="0.18"/><circle cx="116.0" cy="276.0" r="2.0" fill="#F6D98B"/></g><g><circle cx="138.0" cy="238.0" r="6.3" fill="#D8A648" fill-opacity="0.18"/><circle cx="138.0" cy="238.0" r="2.1" fill="#F6D98B"/></g><g><circle cx="164.0" cy="208.0" r="6.6" fill="#D8A648" fill-opacity="0.18"/><circle cx="164.0" cy="208.0" r="2.2" fill="#F6D98B"/></g><g><circle cx="194.0" cy="186.0" r="6.6" fill="#D8A648" fill-opacity="0.18"/><circle cx="194.0" cy="186.0" r="2.2" fill="#F6D98B"/></g><g><circle cx="222.0" cy="172.0" r="6.9" fill="#D8A648" fill-opacity="0.18"/><circle cx="222.0" cy="172.0" r="2.3" fill="#F6D98B"/></g><g><circle cx="250.0" cy="162.0" r="8.1" fill="#D8A648" fill-opacity="0.18"/><circle cx="250.0" cy="162.0" r="2.7" fill="#F6D98B"/></g><g><circle cx="278.0" cy="172.0" r="6.9" fill="#D8A648" fill-opacity="0.18"/><circle cx="278.0" cy="172.0" r="2.3" fill="#F6D98B"/></g><g><circle cx="306.0" cy="186.0" r="6.6" fill="#D8A648" fill-opacity="0.18"/><circle cx="306.0" cy="186.0" r="2.2" fill="#F6D98B"/></g><g><circle cx="336.0" cy="208.0" r="6.6" fill="#D8A648" fill-opacity="0.18"/><circle cx="336.0" cy="208.0" r="2.2" fill="#F6D98B"/></g><g><circle cx="362.0" cy="238.0" r="6.3" fill="#D8A648" fill-opacity="0.18"/><circle cx="362.0" cy="238.0" r="2.1" fill="#F6D98B"/></g><g><circle cx="384.0" cy="276.0" r="6.0" fill="#D8A648" fill-opacity="0.18"/><circle cx="384.0" cy="276.0" r="2.0" fill="#F6D98B"/></g></g>
+
+      <!-- 3D Plush Chubby British Shorthair Cat (Tít) sitting cozily beside the roots! -->
+      
+    <g transform="translate(184.0, 535.0)">
+      <!-- 3D Ground Contact Shadow & Soft Ambient Occlusion -->
+      <ellipse cx="0" cy="3.8" rx="17.5" ry="4.8" fill="rgba(0,0,0,0.62)"/>
+      <ellipse cx="1" cy="2.6" rx="12.5" ry="2.8" fill="rgba(0,0,0,0.45)"/>
+
+      <!-- Subtle floating TÍT badge matching monochrome UI -->
+      <rect x="-13.5" y="-44.5" width="27" height="12" rx="6" fill="#13151B" fill-opacity="0.88" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="0.7"/>
+      <text x="0" y="-36.0" text-anchor="middle" class="cat-lbl" fill="#F4F4F6">TÍT</text>
+
+      <!-- Plush 3D Curling British Shorthair Tail swaying smoothly (cubic spline 60 FPS) -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate"
+          values="-5 -11 -6; 7 -11 -6; -5 -11 -6" keyTimes="0;0.5;1"
+          calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"
+          dur="3.6s" repeatCount="indefinite"/>
+        <path d="M -10 -5 C -22 -4, -25 -15, -18 -19 C -15 -21, -12 -18, -14 -15" fill="none" stroke="#4D505E" stroke-width="5.4" stroke-linecap="round"/>
+        <path d="M -10 -5 C -22 -4, -25 -15, -18 -19 C -15 -21, -12 -18, -14 -15" fill="none" stroke="#B6B9C6" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M -11 -6 C -21 -5, -24 -14, -18 -18" fill="none" stroke="#ECECF2" stroke-opacity="0.55" stroke-width="1.0" stroke-linecap="round"/>
+      </g>
+
+      <!-- Gentle 3D Breathing Body + Sitting Chubby Silhouette -->
+      <g>
+        <animateTransform attributeName="transform" type="scale"
+          values="1 1; 1.028 0.974; 1 1" keyTimes="0;0.5;1"
+          calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"
+          dur="4.2s" repeatCount="indefinite"/>
+
+        <!-- 3D Volumetric Round Chubby Body (radial-shaded sphere) -->
+        <ellipse cx="-1.5" cy="-10.5" rx="13.8" ry="12.2" fill="url(#tit3dBody)" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="0.65"/>
+        <!-- Warm golden rim-light along right back/chest from tree seed & laptop -->
+        <path d="M 8.5 -18.5 C 12.6 -14.2, 13.0 -6.5, 9.2 -1.2" fill="none" stroke="#F5DDA0" stroke-opacity="0.34" stroke-width="1.2" stroke-linecap="round"/>
+        <!-- Plush 3D Cream Chest Puff -->
+        <ellipse cx="4.2" cy="-7.6" rx="7.8" ry="7.4" fill="url(#tit3dBelly)" fill-opacity="0.88"/>
+        <!-- Soft neck shadow cast by round head onto chest -->
+        <ellipse cx="3.2" cy="-14.6" rx="8.2" ry="2.6" fill="#2A2C36" fill-opacity="0.42"/>
+
+        <!-- 3D Tucked Marshmallow Front Paws -->
+        <ellipse cx="-3.8" cy="0.6" rx="4.0" ry="2.5" fill="url(#tit3dBelly)" stroke="#5A5D6C" stroke-width="0.55"/>
+        <ellipse cx="6.2" cy="0.9" rx="4.0" ry="2.5" fill="url(#tit3dBelly)" stroke="#5A5D6C" stroke-width="0.55"/>
+
+        <!-- 3D Volumetric Teddy-Bear Head (gentle curious tilt watching human work!) -->
+        <g>
+          <animateTransform attributeName="transform" type="rotate"
+            values="0 2 -21; 4.5 2 -21; 4.5 2 -21; -2 2 -21; 0 2 -21"
+            keyTimes="0;0.32;0.58;0.82;1"
+            calcMode="spline" keySplines="0.45 0 0.55 1;0 0 1 1;0.45 0 0.55 1;0.45 0 0.55 1"
+            dur="8.4s" repeatCount="indefinite"/>
+
+          <!-- Wide-set rounded 3D British Shorthair ears -->
+          <path d="M -5.2 -26.8 L -7.4 -33.6 L 0.2 -29.2 Z" fill="url(#tit3dBody)" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="0.6"/>
+          <path d="M -4.8 -27.7 L -6.1 -31.8 L -1.2 -29.1 Z" fill="#6D7080"/>
+          <path d="M 5.4 -29.0 L 11.2 -33.2 L 10.0 -25.8 Z" fill="url(#tit3dHead)" stroke="#FFFFFF" stroke-opacity="0.26" stroke-width="0.6"/>
+          <path d="M 6.2 -28.4 L 9.6 -31.3 L 8.9 -26.6 Z" fill="#7D8092"/>
+
+          <!-- Round 3D Sphere Head -->
+          <ellipse cx="2.4" cy="-21.4" rx="11.2" ry="9.4" fill="url(#tit3dHead)" stroke="#FFFFFF" stroke-opacity="0.26" stroke-width="0.65"/>
+          <!-- Warm golden rim-light on right cheek facing the researcher -->
+          <path d="M 11.8 -25.2 C 13.8 -22.2, 13.6 -18.0, 10.8 -15.4" fill="none" stroke="#F5DDA0" stroke-opacity="0.45" stroke-width="1.0" stroke-linecap="round"/>
+          <!-- Soft chubby plush jowls -->
+          <ellipse cx="3.2" cy="-18.4" rx="9.4" ry="4.8" fill="url(#tit3dBelly)" fill-opacity="0.48"/>
+
+          <!-- Big Glossy 3D Round British Shorthair Eyes looking warmly toward his human (+in-place natural blink!) -->
+          <g transform="translate(3.2, -22.0)">
+            <g>
+              <animateTransform attributeName="transform" type="scale"
+                values="1 1; 1 1; 1 0.10; 1 1; 1 1"
+                keyTimes="0;0.90;0.93;0.96;1" dur="5.6s" repeatCount="indefinite"/>
+              <circle cx="-3.6" cy="0" r="2.25" fill="#101116"/>
+              <circle cx="-3.0" cy="-0.7" r="0.82" fill="#FFFFFF"/>
+              <circle cx="-4.3" cy="0.8" r="0.35" fill="#F5DDA0"/>
+              <circle cx="3.6" cy="0" r="2.25" fill="#101116"/>
+              <circle cx="4.2" cy="-0.7" r="0.82" fill="#FFFFFF"/>
+              <circle cx="2.9" cy="0.8" r="0.35" fill="#F5DDA0"/>
+            </g>
+          </g>
+
+          <!-- Cute tiny nose & serene :3 smile -->
+          <ellipse cx="3.4" cy="-19.5" rx="1.05" ry="0.72" fill="#14151B"/>
+          <path d="M 2.0 -18.2 Q 2.7 -17.4 3.4 -18.2 Q 4.1 -17.4 4.8 -18.2" fill="none" stroke="#14151B" stroke-width="0.8" stroke-linecap="round"/>
+
+          <!-- Fine whiskers -->
+          <g stroke="#FFFFFF" stroke-opacity="0.40" stroke-width="0.5">
+            <line x1="-3.2" y1="-19.4" x2="-7.2" y2="-20.0"/>
+            <line x1="-3.2" y1="-18.0" x2="-7.0" y2="-17.6"/>
+            <line x1="9.6" y1="-19.4" x2="13.6" y2="-20.0"/>
+            <line x1="9.6" y1="-18.0" x2="13.4" y2="-17.6"/>
+          </g>
+        </g>
+      </g>
+    </g>
 
       <!-- Researcher Sitting Under the Tree with Laptop & Open Book -->
       

@@ -3,9 +3,5 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/dangnguyengroup23/dangnguyengroup23/main/dark.svg?v=12" alt="Huong Dang (Ash) — AI Research Scientist under a starry sky and ancient tree." width="100%" />
-</p>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/dangnguyengroup23/dangnguyengroup23/main/contrib-dark.svg?v=13" alt="Huong Dang (Ash) — Tít's 3D Oasis Island Activity Map" width="100%" />
+  <img src="https://raw.githubusercontent.com/dangnguyengroup23/dangnguyengroup23/main/dark.svg?v=14" alt="Huong Dang (Ash) — AI Research Scientist under a 3D ancient tree with Tít under a starry sky." width="100%" />
 </p>
