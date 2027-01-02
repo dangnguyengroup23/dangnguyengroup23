@@ -1,49 +1,91 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="76" viewBox="0 0 840 76" preserveAspectRatio="xMidYMid meet" role="img" aria-label="&quot;Thank you for stopping by. To you — the one and only version of yourself still chasing your own path — wishing you a wonderful day. Keep going, and never stop being you.&quot; 🤍">
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="84" viewBox="0 0 1180 84" preserveAspectRatio="xMidYMid meet" role="img" aria-label="&quot;Thank you for stopping by. To you — the one and only version of yourself still chasing your own path — wishing you a wonderful day. Keep going, and never stop being you.&quot; 🤍">
   <defs>
     <linearGradient id="qBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0A0B0F"/>
-      <stop offset="100%" stop-color="#11131A"/>
+      <stop offset="0%" stop-color="#08090D"/>
+      <stop offset="50%" stop-color="#0D0F16"/>
+      <stop offset="100%" stop-color="#090A0F"/>
     </linearGradient>
+
     <linearGradient id="qBorder" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.06"/>
-      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.07"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.07"/>
     </linearGradient>
+
+    <linearGradient id="qTopRim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="qTxtGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D4D4D8"/>
+      <stop offset="50%" stop-color="#FAFAFA"/>
+      <stop offset="100%" stop-color="#D4D4D8"/>
+    </linearGradient>
+
+    <clipPath id="qCardClip">
+      <rect x="12" y="6" width="1156" height="72" rx="18"/>
+    </clipPath>
   </defs>
 
   <style>
     .q {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 14px;
+      font-size: 14.8px;
       font-style: italic;
-      fill: #D4D4D8;
+      fill: url(#qTxtGrad);
       letter-spacing: 0.005em;
     }
   </style>
 
-  <!-- Sleek Dark Monochrome Pill (high contrast on both Light & Dark GitHub Mobile/Safari!) -->
-  <rect x="4" y="4" width="832" height="68" rx="16" fill="url(#qBg)" stroke="url(#qBorder)" stroke-width="1"/>
+  <g clip-path="url(#qCardClip)">
+    <!-- Unified Monochrome Obsidian Card matching dark.svg -->
+    <rect x="12" y="6" width="1156" height="72" rx="18" fill="url(#qBg)"/>
+    <!-- Subtle top glass specular highlight -->
+    <line x1="120" y1="6.8" x2="1060" y2="6.8" stroke="url(#qTopRim)" stroke-width="1"/>
 
-  <!-- Line 1 typewriter reveal -->
-  <text x="52.4" y="30.0" xml:space="preserve" class="q"><tspan opacity="0">"Thank <animate attributeName="opacity" from="0" to="1" begin="0.200s" dur="0.08s" fill="freeze"/></tspan><tspan opacity="0">you <animate attributeName="opacity" from="0" to="1" begin="0.410s" dur="0.08s" fill="freeze"/></tspan><tspan opacity="0">for <animate attributeName="opacity" from="0" to="1" begin="0.530s" dur="0.08s" fill="freeze"/></tspan><tspan opacity="0">stopping <animate attributeName="opacity" from="0" to="1" begin="0.650s" dur="0.08s" fill="freeze"/></tspan><tspan opacity="0">by. <animate attributeName="opacity" from="0" to="1" begin="0.920s" dur="0.08s" fill="freeze"/></tspan><tspan opacity="0">To <animate attributeName="opacity" from="0" to="1" begin="1.040s" dur="0.08s" fill="freeze"/></tspan><tspan opacity="0">you <animate attributeName="opacity" from="0" to="1" begin="1.130s" dur="0.08s" fill="freeze"/></tspan><tspan opacity="0">— <animate attributeName="opacity" from="0" to="1" begin="1.250s" dur="0.08s" fill="freeze"/></tspan><tspan opacity="0">the <animate attributeName="opacity" from="0" to="1" begin="1.310s" dur="0.08s" fill="freeze"/></tspan><tspan opacity="0">one <animate attributeName="opacity" from="0" to="1" begin="1.430s" dur="0.08s" fill="freeze"/></tspan><tspan opacity="0">and <animate attributeName="opacity" from="0" to="1" begin="1.550s" dur="0.08s" fill="freeze"/></tspan><tspan opacity="0">only <animate attributeName="opacity" from="0" to="1" begin="1.670s" dur="0.08s" fill="freeze"/></tspan><tspan opacity="0">version <animate attributeName="opacity" from="0" to="1" begin="1.820s" dur="0.08s" fill="freeze"/></tspan><tspan opacity="0">of <animate attributeName="opacity" from="0" to="1" begin="2.060s" dur="0.08s" fill="freeze"/></tspan><tspan opacity="0">yourself <animate attributeName="opacity" from="0" to="1" begin="2.150s" dur="0.08s" fill="freeze"/></tspan><tspan opacity="0">still <animate attributeName="opacity" from="0" to="1" begin="2.420s" dur="0.08s" fill="freeze"/></tspan><tspan opacity="0">chasing<animate attributeName="opacity" from="0" to="1" begin="2.600s" dur="0.08s" fill="freeze"/></tspan></text>
+    <!-- Subtle ambient side accents -->
+    <circle cx="42" cy="42" r="2.2" fill="#F6D98B" fill-opacity="0.55"/>
+    <circle cx="1138" cy="42" r="2.2" fill="#F6D98B" fill-opacity="0.55"/>
 
-  <!-- Line 2 typewriter reveal -->
-  <text x="60.9" y="55.0" xml:space="preserve" class="q"><tspan opacity="0">your <animate attributeName="opacity" from="0" to="1" begin="2.930s" dur="0.08s" fill="freeze"/></tspan><tspan opacity="0">own <animate attributeName="opacity" from="0" to="1" begin="3.080s" dur="0.08s" fill="freeze"/></tspan><tspan opacity="0">path <animate attributeName="opacity" from="0" to="1" begin="3.200s" dur="0.08s" fill="freeze"/></tspan><tspan opacity="0">— <animate attributeName="opacity" from="0" to="1" begin="3.350s" dur="0.08s" fill="freeze"/></tspan><tspan opacity="0">wishing <animate attributeName="opacity" from="0" to="1" begin="3.410s" dur="0.08s" fill="freeze"/></tspan><tspan opacity="0">you <animate attributeName="opacity" from="0" to="1" begin="3.650s" dur="0.08s" fill="freeze"/></tspan><tspan opacity="0">a <animate attributeName="opacity" from="0" to="1" begin="3.770s" dur="0.08s" fill="freeze"/></tspan><tspan opacity="0">wonderful <animate attributeName="opacity" from="0" to="1" begin="3.830s" dur="0.08s" fill="freeze"/></tspan><tspan opacity="0">day. <animate attributeName="opacity" from="0" to="1" begin="4.130s" dur="0.08s" fill="freeze"/></tspan><tspan opacity="0">Keep <animate attributeName="opacity" from="0" to="1" begin="4.280s" dur="0.08s" fill="freeze"/></tspan><tspan opacity="0">going, <animate attributeName="opacity" from="0" to="1" begin="4.430s" dur="0.08s" fill="freeze"/></tspan><tspan opacity="0">and <animate attributeName="opacity" from="0" to="1" begin="4.640s" dur="0.08s" fill="freeze"/></tspan><tspan opacity="0">never <animate attributeName="opacity" from="0" to="1" begin="4.760s" dur="0.08s" fill="freeze"/></tspan><tspan opacity="0">stop <animate attributeName="opacity" from="0" to="1" begin="4.940s" dur="0.08s" fill="freeze"/></tspan><tspan opacity="0">being <animate attributeName="opacity" from="0" to="1" begin="5.090s" dur="0.08s" fill="freeze"/></tspan><tspan opacity="0">you." <animate attributeName="opacity" from="0" to="1" begin="5.270s" dur="0.08s" fill="freeze"/></tspan><tspan opacity="0">🤍<animate attributeName="opacity" from="0" to="1" begin="5.450s" dur="0.08s" fill="freeze"/></tspan></text>
+    <!-- Full Quote Text (always visible at t=0 for static/thumbnail safety!) -->
+    <text x="205.0" y="35.0" xml:space="preserve" class="q">"Thank you for stopping by. To you — the one and only version of yourself still chasing</text>
+    <text x="213.9" y="60.0" xml:space="preserve" class="q">your own path — wishing you a wonderful day. Keep going, and never stop being you." 🤍</text>
 
-  <!-- GPU-Composited Gliding Cursor on Line 1 (pure animateTransform -> 60 FPS on iOS Safari!) -->
-  <g transform="translate(52.4, 17.0)">
-    <rect x="0" y="0" width="2.2" height="16" rx="1" fill="#FAFAFA" opacity="0">
-      <animate attributeName="opacity" values="0;0.92;0.92;0" keyTimes="0;0.01;0.99;1" begin="0.200s" dur="2.690s" fill="freeze"/>
-      <animateTransform attributeName="transform" type="translate" from="0 0" to="738.1 0" begin="0.200s" dur="2.610s" fill="freeze"/>
-    </rect>
+    <!-- GPU-Composited Typewriter Curtain Line 1 (opacity=0 statically; activates at 0.01s in live SMIL!) -->
+    <g transform="translate(201.0, 18.0)">
+      <rect x="0" y="0" width="797.9" height="23" fill="#0C0E14" opacity="0">
+        <set attributeName="opacity" to="1" begin="0.01s" end="2.500s"/>
+        <animateTransform attributeName="transform" type="translate" from="0 0" to="797.9 0" begin="0.050s" dur="2.450s" fill="freeze"/>
+      </rect>
+    </g>
+
+    <!-- GPU-Composited Typewriter Curtain Line 2 -->
+    <g transform="translate(209.9, 43.0)">
+      <rect x="0" y="0" width="786.2" height="23" fill="#0C0E14" opacity="0">
+        <set attributeName="opacity" to="1" begin="0.01s" end="5.040s"/>
+        <animateTransform attributeName="transform" type="translate" from="0 0" to="786.2 0" begin="2.640s" dur="2.400s" fill="freeze"/>
+      </rect>
+    </g>
+
+    <!-- Gliding Typing Cursor Line 1 -->
+    <g transform="translate(205.0, 21.5)">
+      <rect x="0" y="0" width="2.4" height="17" rx="1" fill="#F6D98B" opacity="0">
+        <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.02;0.98;1" begin="0.050s" dur="2.530s" fill="freeze"/>
+        <animateTransform attributeName="transform" type="translate" from="0 0" to="773.9 0" begin="0.050s" dur="2.450s" fill="freeze"/>
+      </rect>
+    </g>
+
+    <!-- Gliding Typing Cursor Line 2 -> calm soft blink at end -->
+    <g transform="translate(213.9, 46.5)">
+      <rect x="0" y="0" width="2.4" height="17" rx="1" fill="#F6D98B" opacity="0">
+        <animate attributeName="opacity" from="0" to="0.95" begin="2.640s" dur="0.01s" fill="freeze"/>
+        <animateTransform attributeName="transform" type="translate" from="0 0" to="757.2 0" begin="2.640s" dur="2.400s" fill="freeze"/>
+        <animate attributeName="opacity" values="0.92;0.92;0;0" keyTimes="0;0.5;0.52;1" begin="5.040s" dur="1.1s" repeatCount="indefinite"/>
+      </rect>
+    </g>
   </g>
 
-  <!-- GPU-Composited Gliding Cursor on Line 2 -> calm blink at end -->
-  <g transform="translate(60.9, 42.0)">
-    <rect x="0" y="0" width="2.2" height="16" rx="1" fill="#FAFAFA" opacity="0">
-      <animate attributeName="opacity" from="0" to="0.92" begin="2.930s" dur="0.01s" fill="freeze"/>
-      <animateTransform attributeName="transform" type="translate" from="0 0" to="721.2 0" begin="2.930s" dur="2.550s" fill="freeze"/>
-      <animate attributeName="opacity" values="0.92;0.92;0;0" keyTimes="0;0.5;0.52;1" begin="5.480s" dur="1.05s" repeatCount="indefinite"/>
-    </rect>
-  </g>
+  <rect x="12.5" y="6.5" width="1155" height="71" rx="18" fill="none" stroke="url(#qBorder)" stroke-width="1.1"/>
 </svg>
