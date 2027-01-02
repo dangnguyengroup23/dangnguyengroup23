@@ -3,11 +3,5 @@
 </p>
 
 <p align="center">
-  <a href="https://dangnguyengroup23.github.io/dangnguyengroup23/" target="_blank">
-    <img src="https://raw.githubusercontent.com/dangnguyengroup23/dangnguyengroup23/main/dark.svg?v=14" alt="Huong Dang (Ash) — AI Research Scientist under a 3D ancient tree with Tít under a starry sky." width="100%" />
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://dangnguyengroup23.github.io/dangnguyengroup23/"><code>▸ Enter Interactive 3D World (360° Camera) ↗</code></a>
+  <img src="https://raw.githubusercontent.com/dangnguyengroup23/dangnguyengroup23/main/dark.svg?v=14" alt="Huong Dang (Ash) — AI Research Scientist under a 3D ancient tree with Tít under a starry sky." width="100%" />
 </p>
